@@ -93,7 +93,7 @@ MEI e Simples Nacional · Reforma Tributária (CBS/IBS, transição 2026–2033)
 
 ### 4.3b Radar da Reforma Tributária como fonte da pauta
 
-O escritório já produz o **Radar da Reforma Tributária**, um boletim interno diário com "Leitura de 60 segundos", "O que mudou" (fato, impacto na empresa, leitura contábil, ação recomendada), "Agenda de prazos" e um grau de confirmação para cada item. A rotina do blog passa a usar o Radar como **principal fonte de temas**.
+O escritório já produz o **Radar da Reforma Tributária**, e terá outros radares por área (ex.: Departamento Pessoal, Agronegócio), um boletim interno diário com "Leitura de 60 segundos", "O que mudou" (fato, impacto na empresa, leitura contábil, ação recomendada), "Agenda de prazos" e um grau de confirmação para cada item. A rotina do blog passa a usar o Radar como **principal fonte de temas**.
 
 **Como cada item do Radar entra na pauta:**
 
@@ -112,7 +112,14 @@ O escritório já produz o **Radar da Reforma Tributária**, um boletim interno 
 
 **Atualização em vez de duplicação:** se o tema do item já tem artigo publicado (ex.: um prazo mudou), a rotina cria um item `atualizacao` para o artigo existente em vez de um artigo novo.
 
-**Onde a rotina lê o Radar:** a definir (ver decisão 6 na seção 8). Recomendado: a rotina do Radar salva cada edição também em formato estruturado (`content/radar/AAAA-MM-DD.json`, com os itens, o grau de confirmação e as fontes), e a rotina do blog lê a edição mais recente e as dos últimos 7 dias.
+**Onde a rotina lê os Radares:** cada Radar é um artefato do Claude, sempre no mesmo link. Os links ficam **só** em variáveis de ambiente, nunca no código, no repositório ou no site:
+
+- Padrão de nome: `RADAR_<AREA>_URL` (ex.: `RADAR_REFORMA_TRIBUTARIA_URL`, `RADAR_DEPARTAMENTO_PESSOAL_URL`). A lista de nomes, sem valores, fica em `.env.example`.
+- Localmente, os valores ficam em `.env`, que o `.gitignore` já exclui do GitHub.
+- Na rotina agendada (sessão nova na nuvem a cada execução), o `.env` local não existe: as mesmas variáveis precisam ser cadastradas nas variáveis do ambiente da nuvem do Claude Code.
+- **Nunca** usar o prefixo `VITE_`: o Vite embutiria o valor no JavaScript público do site. Na Vercel essas variáveis também não são necessárias, porque o site não lê os Radares.
+- A rotina lê cada link com a ferramenta de artefatos do Claude, percorre todas as variáveis `RADAR_*_URL` e marca na pauta de qual radar veio cada tema.
+- Nada do Radar é citado no artigo: a fonte publicada é sempre o ato oficial.
 
 ### 4.4 Regras de qualidade para a rotina
 
@@ -294,4 +301,4 @@ As Fases 1 e 2 não dependem de nenhuma credencial. As Fases 3 e 4b dependem dos
 3. **Quem revisa:** definir uma pessoa da equipe responsável pela fila (o painel tem um único login hoje; usuários individuais podem vir depois).
 4. ~~Nome da série~~: decidido — os textos se chamam simplesmente "artigos"/"posts", sem numeração.
 5. **Mostrar "Revisado por <nome>"** além de "Equipe Domingos"? Ajuda na credibilidade (E-E-A-T), mas o pedido foi assinar tudo em nome da equipe. Por isso, padrão = só a equipe.
-6. **Onde o Radar fica salvo para a rotina do blog ler?** Recomendação: a rotina que gera o Radar passa a gravar também `content/radar/AAAA-MM-DD.json` no repositório (ou num endereço fixo que a rotina do blog consiga ler). Hoje ele só chega em PDF, e a agenda de prazos sai cortada na exportação.
+6. ~~Onde o Radar fica salvo~~: decidido — link fixo do artefato em variável `RADAR_<AREA>_URL` (ver 4.3b). Pendente: cadastrar as variáveis no ambiente da nuvem antes de ativar a rotina, e conferir se os artefatos dos Radares estão restritos (hoje o da Reforma Tributária está público para quem tiver o link).
