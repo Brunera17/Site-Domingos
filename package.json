@@ -5,15 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/generate-sitemap.js",
+    "prebuild": "node scripts/generate-sitemap.js && node scripts/generate-rss.js",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "lint": "eslint .",
-    "test": "node --experimental-test-module-mocks --test api/_lib/__tests__/contact-security.test.mjs api/_lib/__tests__/painel.test.mjs",
+    "test": "node --experimental-test-module-mocks --test api/_lib/__tests__/contact-security.test.mjs api/_lib/__tests__/painel.test.mjs api/_lib/__tests__/blog.test.mjs api/_lib/__tests__/validar-blog.test.mjs",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "test:all": "npm run test && npm run test:unit",
     "preview": "vite preview",
-    "generate-sitemap": "node scripts/generate-sitemap.js"
+    "generate-sitemap": "node scripts/generate-sitemap.js",
+    "blog:indice": "node scripts/gerar-indice-blog.js",
+    "blog:validar": "node scripts/validar-blog.js",
+    "blog:buscar-imagem": "node scripts/buscar-imagem.js",
+    "blog:capa": "node scripts/gerar-capa.js"
   },
   "dependencies": {
     "@svg-maps/brazil": "^2.0.0",
@@ -44,10 +48,12 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
     "jsdom": "^30.0.1",
+    "marked": "^18.4.0",
     "postcss": "^8.5.8",
     "tailwindcss": "^3.4.19",
     "terser": "^5.49.0",
     "vite": "^8.0.1",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.11",
+    "yaml": "^2.9.1"
   }
 }

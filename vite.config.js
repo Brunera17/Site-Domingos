@@ -1,9 +1,23 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { lerArtigo } from './scripts/lib/blog.js'
+
+// Converte content/blog/*.md em dados no build (cabeçalho + HTML do texto).
+// O site recebe só o resultado: nenhum leitor de Markdown vai para o navegador.
+function artigosDoBlog() {
+  return {
+    name: 'artigos-do-blog',
+    enforce: 'pre',
+    transform(codigo, id) {
+      if (!/\/content\/blog\/[^/_][^/]*\.md$/.test(id)) return null
+      return { code: `export default ${JSON.stringify(lerArtigo(codigo, id.split('/').pop()))}`, map: null }
+    },
+  }
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [artigosDoBlog(), react()],
   
   // ── BUILD OPTIMIZATION ──────────────────────────────────────────────────────
   build: {

@@ -1,12 +1,14 @@
 import { useParams, Link } from 'react-router-dom'
 import { Calendar, Clock, ArrowLeft, ArrowRight, Tag, Share2, ExternalLink, Info } from 'lucide-react'
-import { blogPosts, EQUIPE, AVISO_ARTIGO } from '../data/blogData'
+import { artigos, buscarArtigo, formatarData, EQUIPE, AVISO_ARTIGO } from '../data/blog'
+import { BLOG_PUBLICO, SITE_URL } from '../data/empresa'
+import ArticleSchema from '../components/seo/ArticleSchema'
 import { buildWhatsAppLink } from '../utils/whatsapp'
 import SEOHead from '../components/seo/SEOHead'
 
 export default function BlogPost() {
     const { id } = useParams()
-    const post = blogPosts.find(p => p.id === id)
+    const post = buscarArtigo(id)
 
     if (!post) {
         return (
@@ -19,71 +21,31 @@ export default function BlogPost() {
         )
     }
 
-    const related = blogPosts
-        .filter(p => p.id !== post.id && p.category === post.category)
+    const related = artigos
+        .filter(p => p.slug !== post.slug && p.categoria === post.categoria)
         .slice(0, 3)
 
     const otherRelated = related.length < 3
-        ? [...related, ...blogPosts.filter(p => p.id !== post.id && p.category !== post.category)]
+        ? [...related, ...artigos.filter(p => p.slug !== post.slug && p.categoria !== post.categoria)]
             .slice(0, 3)
         : related
-
-    // Renderiza markdown simples (## = h2, ### = h3, \n = parágrafo)
-    const renderContent = (content) => {
-        return content.split('\n\n').map((block, i) => {
-            if (block.startsWith('## Em resumo')) {
-                return <h2 key={i} className="text-orange-500 text-xs font-bold uppercase tracking-widest mt-2 mb-1">Em resumo</h2>
-            }
-            if (block.startsWith('## ')) {
-                return <h2 key={i} className="text-white font-black text-2xl mt-10 mb-4">{block.replace('## ', '')}</h2>
-            }
-            if (block.startsWith('### ')) {
-                return <h3 key={i} className="text-h3 text-white mt-8 mb-3">{block.replace('### ', '')}</h3>
-            }
-            if (block.startsWith('- ')) {
-                const items = block.split('\n').filter(l => l.startsWith('- '))
-                return (
-                    <ul key={i} className="space-y-2 my-4">
-                        {items.map((item, j) => (
-                            <li key={j} className="flex items-start gap-3 text-zinc-400 text-base">
-                                <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
-                                {item.replace('- ', '')}
-                            </li>
-                        ))}
-                    </ul>
-                )
-            }
-            if (block.match(/^\d+\./)) {
-                const items = block.split('\n').filter(l => l.match(/^\d+\./))
-                return (
-                    <ol key={i} className="space-y-2 my-4">
-                        {items.map((item, j) => (
-                            <li key={j} className="flex items-start gap-3 text-zinc-400 text-base">
-                                <span className="text-orange-500 font-bold shrink-0">{j + 1}.</span>
-                                {item.replace(/^\d+\.\s/, '')}
-                            </li>
-                        ))}
-                    </ol>
-                )
-            }
-            return <p key={i} className="text-zinc-400 text-base leading-relaxed my-4">{block}</p>
-        })
-    }
 
     return (
         <div className="bg-black">
             <SEOHead
-                title={post.title}
-                description={post.description}
-                canonicalPath={`/blog/${post.id}`}
-                keywords={`${post.category}, blog, contabilidade, domingos assessoria`}
-                ogImage={post.image}
-                noIndex
+                title={post.titulo}
+                description={post.resumo}
+                canonicalPath={`/blog/${post.slug}`}
+                keywords={`${post.categoria}, blog, contabilidade, domingos assessoria`}
+                ogImage={post.capa ? `${SITE_URL}${post.capa}` : null}
+                ogType="article"
+                noIndex={!BLOG_PUBLICO}
             />
+            <ArticleSchema artigo={post} />
 
             {/* ── HERO DO ARTIGO ── */}
             <section className="relative overflow-hidden" style={{ height: '50vh', minHeight: '380px' }}>
-                <img src={post.image} alt={post.title} className="absolute inset-0 w-full h-full object-cover" />
+                {post.capa && <img src={post.capa} alt="" className="absolute inset-0 w-full h-full object-cover" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30" />
 
                 <div className="absolute bottom-0 left-0 right-0 px-6 md:px-8 lg:px-10 pb-10">
@@ -92,10 +54,10 @@ export default function BlogPost() {
                             <ArrowLeft size={16} /> Voltar ao Blog
                         </Link>
                         <span className="inline-flex items-center gap-1.5 text-orange-500 text-xs font-bold uppercase tracking-wider mb-3 block">
-                            <Tag size={11} /> {post.category}
+                            <Tag size={11} /> {post.categoria}
                         </span>
                         <h1 className="text-white font-black text-2xl md:text-3xl leading-tight max-w-3xl">
-                            {post.title}
+                            {post.titulo}
                         </h1>
                     </div>
                 </div>
@@ -115,10 +77,10 @@ export default function BlogPost() {
                             </div>
                         </div>
                         <div className="flex items-center gap-5 text-zinc-400 text-sm">
-                            <span className="flex items-center gap-1.5"><Calendar size={14} /> {post.date}</span>
-                            <span className="flex items-center gap-1.5"><Clock size={14} /> {post.readTime} de leitura</span>
+                            <span className="flex items-center gap-1.5"><Calendar size={14} /> {formatarData(post.publicadoEm)}</span>
+                            <span className="flex items-center gap-1.5"><Clock size={14} /> {post.leituraMin} min de leitura</span>
                             <button
-                                onClick={() => navigator.share?.({ title: post.title, url: window.location.href })}
+                                onClick={() => navigator.share?.({ title: post.titulo, url: window.location.href })}
                                 className="flex items-center gap-1.5 hover:text-white transition-colors"
                             >
                                 <Share2 size={14} /> Compartilhar
@@ -128,13 +90,16 @@ export default function BlogPost() {
 
                     {/* Descrição em destaque */}
                     <p className="text-zinc-300 text-xl leading-relaxed mb-10 pb-10 border-b border-zinc-900 font-medium">
-                        {post.description}
+                        {post.resumo}
                     </p>
+                    {post.atualizadoEm !== post.publicadoEm && (
+                        <p className="text-zinc-500 text-sm -mt-6 mb-10">Atualizado em {formatarData(post.atualizadoEm)}</p>
+                    )}
 
                     {/* Corpo do artigo */}
-                    <article className="prose prose-invert max-w-none">
-                        {renderContent(post.content)}
-                    </article>
+                    {/* Texto convertido de Markdown no build (scripts/lib/blog.js);
+                        HTML escrito à mão no arquivo é mostrado como texto. */}
+                    <article className="artigo" dangerouslySetInnerHTML={{ __html: post.html }} />
 
                     {/* Fontes oficiais */}
                     {post.fontes?.length > 0 && (
@@ -147,7 +112,7 @@ export default function BlogPost() {
                                             className="inline-flex items-center gap-1.5 text-orange-500 hover:text-orange-400">
                                             {f.titulo} <ExternalLink size={12} />
                                         </a>
-                                        <span className="text-zinc-500"> · consultado em {f.consultadoEm}</span>
+                                        <span className="text-zinc-500"> · consultado em {formatarData(f.consultadoEm)}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -173,7 +138,7 @@ export default function BlogPost() {
                             <p className="text-zinc-400 text-sm">A Equipe Domingos explica como isso se aplica ao seu caso.</p>
                         </div>
                         <a
-                            href={buildWhatsAppLink(`Olá! Li o artigo "${post.title}" no blog e gostaria de saber mais sobre esse assunto.`)}
+                            href={buildWhatsAppLink(`Olá! Li o artigo "${post.titulo}" no blog e gostaria de saber mais sobre esse assunto.`)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-lg transition-colors text-sm whitespace-nowrap shrink-0"
@@ -194,20 +159,20 @@ export default function BlogPost() {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {otherRelated.map((p) => (
                                 <Link
-                                    key={p.id}
-                                    to={`/blog/${p.id}`}
+                                    key={p.slug}
+                                    to={`/blog/${p.slug}`}
                                     className="group bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-2xl overflow-hidden transition-all duration-300 block"
                                 >
                                     <div className="overflow-hidden h-40">
-                                        <img src={p.image} alt={p.title}
+                                        <img src={p.capa} alt={p.titulo}
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                     </div>
                                     <div className="p-5">
-                                        <span className="text-orange-500 text-xs font-bold uppercase tracking-wider">{p.category}</span>
-                                        <h3 className="text-card-title text-white mt-2 mb-2 leading-snug">{p.title}</h3>
+                                        <span className="text-orange-500 text-xs font-bold uppercase tracking-wider">{p.categoria}</span>
+                                        <h3 className="text-card-title text-white mt-2 mb-2 leading-snug">{p.titulo}</h3>
                                         <div className="flex items-center gap-3 text-zinc-400 text-xs">
-                                            <Calendar size={11} /> {p.date}
-                                            <Clock size={11} /> {p.readTime}
+                                            <Calendar size={11} /> {formatarData(p.publicadoEm)}
+                                            <Clock size={11} /> {p.leituraMin} min
                                         </div>
                                     </div>
                                 </Link>

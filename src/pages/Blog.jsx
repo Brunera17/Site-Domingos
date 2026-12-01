@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, Calendar, Clock, ArrowRight, Tag } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { blogPosts, categories, EQUIPE } from '../data/blogData'
+import { artigos, CATEGORIAS, EQUIPE, formatarData } from '../data/blog'
+import { BLOG_PUBLICO } from '../data/empresa'
 import { buildWhatsAppLink } from '../utils/whatsapp'
 import SEOHead from '../components/seo/SEOHead'
 import SectionHeading from '../components/ui/SectionHeading'
@@ -11,15 +12,17 @@ export default function Blog() {
     const [search, setSearch] = useState('')
     const [activeCategory, setActiveCategory] = useState('Todos')
 
-    const filtered = blogPosts.filter((p) => {
-        const matchSearch = p.title.toLowerCase().includes(search.toLowerCase()) ||
-            p.description.toLowerCase().includes(search.toLowerCase())
-        const matchCategory = activeCategory === 'Todos' || p.category === activeCategory
+    const filtered = artigos.filter((p) => {
+        const matchSearch = p.titulo.toLowerCase().includes(search.toLowerCase()) ||
+            p.resumo.toLowerCase().includes(search.toLowerCase())
+        const matchCategory = activeCategory === 'Todos' || p.categoria === activeCategory
         return matchSearch && matchCategory
     })
 
-    const featured = blogPosts.find(p => p.featured)
-    const rest = filtered.filter(p => !p.featured || activeCategory !== 'Todos' || search)
+    // Em destaque (sem filtro nem busca): o marcado com `destaque: true` ou,
+    // na falta dele, o mais recente.
+    const featured = artigos.find(a => a.destaque) || artigos[0]
+    const rest = filtered.filter(p => p !== featured || activeCategory !== 'Todos' || search)
 
     return (
         <div className="bg-black">
@@ -28,7 +31,7 @@ export default function Blog() {
                 description="Artigos práticos semanais da Equipe Domingos sobre MEI, impostos, departamento pessoal e agronegócio."
                 canonicalPath="/blog"
                 keywords="blog contabilidade, dicas fiscais, gestão empresarial, legislação tributária"
-                noIndex
+                noIndex={!BLOG_PUBLICO}
             />
 
             {/* ── HERO ── */}
@@ -69,7 +72,7 @@ export default function Blog() {
             <section className="px-6 md:px-8 lg:px-10 pb-10 bg-black">
                 <div className="max-w-6xl mx-auto">
                     <div className="flex flex-wrap gap-2">
-                        {categories.map((cat) => (
+                        {['Todos', ...CATEGORIAS].map((cat) => (
                             <button
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
@@ -82,7 +85,7 @@ export default function Blog() {
                                 {cat}
                                 {cat !== 'Todos' && (
                                     <span className="ml-1.5 opacity-50">
-                                        {blogPosts.filter(p => p.category === cat).length}
+                                        {artigos.filter(p => p.categoria === cat).length}
                                     </span>
                                 )}
                             </button>
@@ -96,14 +99,14 @@ export default function Blog() {
                 <section className="px-6 md:px-8 lg:px-10 pb-10 bg-black">
                     <div className="max-w-6xl mx-auto">
                         <Link
-                            to={`/blog/${featured.id}`}
+                            to={`/blog/${featured.slug}`}
                             className="group grid grid-cols-1 md:grid-cols-2 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-2xl overflow-hidden transition-all duration-300"
                         >
                             {/* Imagem */}
                             <div className="relative overflow-hidden h-64 md:h-auto">
                                 <img
-                                    src={featured.image}
-                                    alt={featured.title}
+                                    src={featured.capa}
+                                    alt={featured.titulo}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 />
                                 <span className="absolute top-4 left-4 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">
@@ -116,23 +119,23 @@ export default function Blog() {
                                 <div>
                                     <span className="inline-flex items-center gap-1.5 text-orange-500 text-xs font-bold uppercase tracking-wider mb-4">
                                         <Tag size={11} />
-                                        {featured.category}
+                                        {featured.categoria}
                                     </span>
                                     <h2 className="text-white font-black text-2xl mb-3 leading-tight">
-                                        {featured.title}
+                                        {featured.titulo}
                                     </h2>
                                     <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-                                        {featured.description}
+                                        {featured.resumo}
                                     </p>
                                 </div>
 
                                 <div>
                                     <div className="flex items-center gap-4 text-zinc-400 text-xs mb-6">
                                         <span className="flex items-center gap-1.5">
-                                            <Calendar size={12} /> {featured.date}
+                                            <Calendar size={12} /> {formatarData(featured.publicadoEm)}
                                         </span>
                                         <span className="flex items-center gap-1.5">
-                                            <Clock size={12} /> {featured.readTime} de leitura
+                                            <Clock size={12} /> {featured.leituraMin} min de leitura
                                         </span>
                                     </div>
 
@@ -190,7 +193,7 @@ export default function Blog() {
                             <AnimatePresence mode="popLayout">
                                 {rest.map((post) => (
                                     <motion.div
-                                        key={post.id}
+                                        key={post.slug}
                                         layout
                                         initial={{ opacity: 0, scale: 0.96 }}
                                         animate={{ opacity: 1, scale: 1 }}
@@ -198,14 +201,14 @@ export default function Blog() {
                                         transition={{ duration: 0.2 }}
                                     >
                                         <Link
-                                            to={`/blog/${post.id}`}
+                                            to={`/blog/${post.slug}`}
                                             className="group bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-2xl overflow-hidden flex flex-col h-full transition-all duration-300 block"
                                         >
                                             {/* Imagem */}
                                             <div className="overflow-hidden h-48 relative">
                                                 <img
-                                                    src={post.image}
-                                                    alt={post.title}
+                                                    src={post.capa}
+                                                    alt={post.titulo}
                                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                                 />
                                             </div>
@@ -214,13 +217,13 @@ export default function Blog() {
                                             <div className="p-6 flex flex-col flex-1">
                                                 <span className="inline-flex items-center gap-1.5 text-orange-500 text-xs font-bold uppercase tracking-wider mb-3">
                                                     <Tag size={10} />
-                                                    {post.category}
+                                                    {post.categoria}
                                                 </span>
                                                 <h3 className="text-card-title text-white mb-2 leading-snug flex-1">
-                                                    {post.title}
+                                                    {post.titulo}
                                                 </h3>
                                                 <p className="text-zinc-400 text-sm leading-relaxed mb-4 line-clamp-2">
-                                                    {post.description}
+                                                    {post.resumo}
                                                 </p>
 
                                                 <div className="flex items-center justify-between pt-4 border-t border-zinc-800 mt-auto">
@@ -229,9 +232,9 @@ export default function Blog() {
                                                         <div>
                                                             <div className="text-zinc-300 text-xs font-medium">{EQUIPE.nome}</div>
                                                             <div className="flex items-center gap-2 text-zinc-400 text-xs">
-                                                                <Calendar size={10} /> {post.date}
+                                                                <Calendar size={10} /> {formatarData(post.publicadoEm)}
                                                                 <span>·</span>
-                                                                <Clock size={10} /> {post.readTime}
+                                                                <Clock size={10} /> {post.leituraMin} min
                                                             </div>
                                                         </div>
                                                     </div>

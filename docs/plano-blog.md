@@ -1,6 +1,6 @@
 # Plano de implementação: Blog com artigos recorrentes + Painel de Controle
 
-Status: **proposta** — nada aqui foi implementado ainda.
+Status: Fases 1 e 2 concluídas, Fase 3 configurada; protótipo do painel (Fase 4) só com dados de exemplo.
 Data: 01/12/2026
 
 ## 1. Objetivo
@@ -133,6 +133,14 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 
 ### Fase 1 — Fundação do blog (código)
 
+> **Status: concluída.** Como publicar um artigo hoje:
+> 1. Criar `content/blog/AAAA-MM-DD-<slug>.md` com o cabeçalho descrito em `scripts/lib/blog.js` (sem campo de autor; `rascunho: true` esconde, `destaque: true` põe no topo, data futura agenda).
+> 2. Pôr a capa em `public/blog/imagens/` e registrar no `imagens.json`.
+> 3. Rodar `npm run blog:indice` (atualiza `api/_lib/blogSlugs.json`; o teste falha se esquecer).
+> 4. O blog só entra no menu, no sitemap, no RSS e no Google quando `BLOG_PUBLICO = true` em `src/data/empresa.js` (Fase 5).
+>
+> Diferenças em relação ao plano original: o Markdown é convertido no build por um plugin do Vite (`marked` + `yaml`, só no build), então o site não carrega nenhum leitor de Markdown; HTML escrito à mão no arquivo aparece como texto; os componentes 1.4 ficaram dentro de `BlogPost.jsx`.
+
 | # | Tarefa | Arquivos |
 |---|---|---|
 | 1.1 | Pasta `content/blog/` e carregador com `import.meta.glob('/content/blog/*.md', { query: '?raw', eager: true })` + parser de frontmatter (`gray-matter`, ou um parser YAML mínimo próprio para evitar dependência) | `src/data/blog.js` (substitui `blogData.js`) |
@@ -147,6 +155,13 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 
 ### Fase 2 — Validador e modelo para a rotina
 
+> **Status: concluída.** Ferramentas:
+> - `npm run blog:validar` (`scripts/validar-blog.js`): erros barram a CI, avisos só informam. Limites ajustados: abaixo de 200 palavras é erro, de 200 a 699 é aviso. Domínios oficiais aceitos nas fontes: `gov.br`, `leg.br`, `jus.br`, `mp.br`.
+> - `content/blog/pauta.json`, já com os temas do Radar de 01/12/2026; `content/blog/_MODELO.md` e `content/blog/_GUIA-EDITORIAL.md` (arquivos com `_` não são artigos).
+> - `npm run blog:buscar-imagem -- "termos"` (Pixabay) e `npm run blog:capa -- --origem … --nome … --categoria … --alt …` (gera a capa 1200×630 e registra no `imagens.json`). A busca usa `curl` porque o Pixabay recusa o cliente HTTP padrão.
+> - CI: roda `blog:validar` em todo PR e barra PR com label `blog-auto` que altere arquivo fora de `content/blog/`, `public/blog/imagens/` e `api/_lib/blogSlugs.json`.
+> - Categorias num arquivo único: `src/data/categoriasBlog.js`.
+
 | # | Tarefa |
 |---|---|
 | 2.1 | `scripts/validar-blog.js` (`npm run blog:validar`): frontmatter completo, slug único, seções obrigatórias, 700 a 1.400 palavras, todas as `fontes` com URL https de domínio oficial (lista permitida), nenhum campo de autor e nenhuma data no futuro além de 30 dias. Roda também na CI |
@@ -155,6 +170,8 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 | 2.4 | `scripts/gerar-capa.js`: converte a imagem de capa escolhida (biblioteca própria, foto enviada ou banco de imagens) para `public/blog/capas/<slug>.webp` 1200×630, que também serve de `og:image`, usando `sharp` (já é dependência). A biblioteca fica em `public/blog/imagens/` + `imagens.json` (`{ arquivo, categoria, palavrasChave, alt, credito? }`) |
 
 ### Fase 3 — Rotina automática (tarefa agendada do Claude)
+
+> **Status: configurada.** O passo a passo de cada execução está em `docs/rotina-blog.md` (editar lá muda a rotina). A tarefa agendada "Blog — artigo semanal" roda toda terça às 10h41 (Brasília), numa sessão nova no ambiente `site-domingos`, e só manda seguir esse arquivo. Label `blog-auto` criada no repositório. Pré-requisitos para a primeira execução: PR das Fases 1–3 no `main` e `PIXABAY_API_KEY` nas variáveis do ambiente `site-domingos` (sem ela, a rotina usa só a biblioteca de fotos).
 
 **Configuração:**
 

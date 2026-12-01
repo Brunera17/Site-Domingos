@@ -1,0 +1,96 @@
+{
+  "_sobre": "Fila de temas do blog. A rotina escreve o próximo tema 'fila' de maior prioridade (prazos próximos primeiro). Regras em content/blog/_GUIA-EDITORIAL.md. Status: fila, aguardando-confirmacao, em-producao, publicado, descartado, atualizacao. Origem: equipe, radar, rotina.",
+  "temas": [
+    {
+      "id": "simples-desistencia-ibs-cbs",
+      "tema": "Simples Nacional: prazo para desistir do IBS e da CBS fora do DAS",
+      "categoria": "Reforma Tributária",
+      "prioridade": "alta",
+      "status": "publicado",
+      "slug": "simples-nacional-desistir-ibs-cbs-fora-do-das",
+      "origem": "radar",
+      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "oficial", "prazo": "2026-12-20" }
+    },
+    {
+      "id": "cnpj-pessoa-fisica",
+      "tema": "CNPJ para pessoa física: autônomos e locadores a partir de 2027",
+      "categoria": "Reforma Tributária",
+      "prioridade": "alta",
+      "status": "publicado",
+      "slug": "cnpj-pessoa-fisica-autonomos-locadores-2027",
+      "origem": "radar",
+      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "oficial", "prazo": "2027-01-01" },
+      "observacoes": "No Radar como confirmação secundária; atos oficiais conferidos na Receita Federal e no Ministério da Fazenda."
+    },
+    {
+      "id": "mei-teto-110-mil",
+      "tema": "MEI: teto de faturamento sobe para R$ 110 mil em 2027",
+      "categoria": "MEI e Simples Nacional",
+      "prioridade": "alta",
+      "status": "publicado",
+      "slug": "mei-novo-teto-110-mil-2027",
+      "origem": "radar",
+      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "oficial", "prazo": "2027-01-01" },
+      "observacoes": "Conferir o texto publicado da LC 238/2026 antes do lançamento."
+    },
+    {
+      "id": "simples-fim-regime-caixa",
+      "tema": "Simples Nacional: fim do regime de caixa e o novo PGDAS-D",
+      "categoria": "MEI e Simples Nacional",
+      "prioridade": "alta",
+      "status": "fila",
+      "origem": "radar",
+      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "a-verificar", "prazo": "2026-12-20" },
+      "observacoes": "Resolução CGSN 196/2026: reconhecimento de receita pelo faturamento e transição do regime de caixa. Conferir no Portal do Simples Nacional."
+    },
+    {
+      "id": "nfse-simples-ibs-cbs",
+      "tema": "NFS-e do Simples Nacional com IBS e CBS a partir de janeiro de 2027",
+      "categoria": "Reforma Tributária",
+      "prioridade": "alta",
+      "status": "fila",
+      "origem": "radar",
+      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "a-verificar", "prazo": "2027-01-01" }
+    },
+    {
+      "id": "imposto-seletivo-2027",
+      "tema": "Imposto Seletivo começa em fevereiro de 2027: o que muda para o comércio",
+      "categoria": "Reforma Tributária",
+      "prioridade": "baixa",
+      "status": "fila",
+      "origem": "radar",
+      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "a-verificar", "prazo": "2027-02-02" },
+      "observacoes": "MP 1.399/2026. Só vale artigo se houver impacto claro para os clientes do escritório."
+    },
+    {
+      "id": "aliquota-referencia-cbs",
+      "tema": "Alíquota de referência da CBS: o que muda quando o Senado definir",
+      "categoria": "Reforma Tributária",
+      "prioridade": "media",
+      "status": "aguardando-confirmacao",
+      "origem": "radar",
+      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "secundaria", "prazo": "2026-12-15" },
+      "observacoes": "Esperar a resolução do Senado (ou o prazo vencer) antes de escrever."
+    },
+    {
+      "id": "creditos-pis-cofins-2026",
+      "tema": "Créditos de PIS/Cofins na transição para a CBS",
+      "categoria": "Reforma Tributária",
+      "prioridade": "media",
+      "status": "aguardando-confirmacao",
+      "origem": "radar",
+      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "projecao", "prazo": "2026-12-31" },
+      "observacoes": "No Radar é leitura doutrinária a validar. Só escrever com orientação oficial."
+    },
+    {
+      "id": "adiamento-cbs-stf",
+      "tema": "Pedido de adiamento da CBS no STF",
+      "categoria": "Reforma Tributária",
+      "prioridade": "baixa",
+      "status": "descartado",
+      "origem": "radar",
+      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "secundaria" },
+      "observacoes": "Sem decisão do STF. Não publicar expectativa de adiamento; o calendário oficial continua valendo."
+    }
+  ]
+}

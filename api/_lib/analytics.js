@@ -3,7 +3,11 @@
 // (ex.: "estado:SP", "pagina:/servicos", "t:sessoes"). Um HGETALL por dia
 // basta pra montar o painel inteiro. Nenhum IP ou dado pessoal é guardado.
 
+import { createRequire } from 'node:module'
 import { isRedisConfigured, pipeline } from './redis.js'
+
+// Artigos que existem no blog (gerado por `npm run blog:indice`).
+const BLOG_SLUGS = new Set(createRequire(import.meta.url)('./blogSlugs.json').map((a) => a.slug))
 
 export const RETENCAO_DIAS = 400
 const TTL_DIA = RETENCAO_DIAS * 24 * 60 * 60
@@ -152,12 +156,15 @@ const ROTAS = new Set([
     '/', '/sobre', '/servicos', '/blog', '/contato', '/planos', '/proposta',
     '/trabalhe-conosco', '/politica-privacidade', '/termos-uso',
 ])
-const ROTAS_COM_ID = /^\/(servicos|blog)\/[a-z0-9-]{1,80}$/
+const ROTAS_COM_ID = /^\/servicos\/[a-z0-9-]{1,80}$/
 
 export function normalizarPagina(caminho) {
     if (typeof caminho !== 'string') return null
     const p = caminho.toLowerCase().replace(/\/+$/, '') || '/'
     if (ROTAS.has(p) || ROTAS_COM_ID.test(p)) return p
+    // Artigos do blog: só os que existem de verdade (api/_lib/blogSlugs.json).
+    const artigo = p.match(/^\/blog\/([a-z0-9-]{1,80})$/)
+    if (artigo && BLOG_SLUGS.has(artigo[1])) return p
     return '(página não encontrada)'
 }
 

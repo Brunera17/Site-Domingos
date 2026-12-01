@@ -42,7 +42,8 @@ test('classificarOrigem prioriza anúncio, depois utm, depois domínio', () => {
 
 test('normalizarPagina só aceita rotas do site', () => {
     assert.equal(normalizarPagina('/Servicos/'), '/servicos')
-    assert.equal(normalizarPagina('/blog/meu-post'), '/blog/meu-post')
+    assert.equal(normalizarPagina('/blog/mei-novo-teto-110-mil-2027/'), '/blog/mei-novo-teto-110-mil-2027')
+    assert.equal(normalizarPagina('/blog/artigo-inventado'), '(página não encontrada)')
     assert.equal(normalizarPagina('/wp-admin'), '(página não encontrada)')
     assert.equal(normalizarPagina(42), null)
 })

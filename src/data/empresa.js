@@ -5,6 +5,12 @@
 
 export const SITE_URL = 'https://domingosassessoria.com.br'
 
+// Liga o blog para o público: link no menu e no rodapé, entrada no sitemap,
+// RSS e indexação no Google. Enquanto estiver false, o blog funciona pelo
+// link direto (/blog), mas fica fora do menu e do Google. Ver Fase 5 em
+// docs/plano-blog.md.
+export const BLOG_PUBLICO = false
+
 export const empresa = {
     nome: 'Domingos Assessoria Empresarial',
     telefone: '+55 14 99658-0459',
