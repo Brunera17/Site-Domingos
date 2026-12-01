@@ -34,7 +34,7 @@ jobs:
       - name: PR blog-auto só altera arquivos do blog
         if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'blog-auto')
         run: |
-          fora=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -vE '^(content/blog/|public/blog/imagens/|api/_lib/blogSlugs\.json$)' || true)
+          fora=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -vE '^(content/blog/|public/blog/imagens/|api/_lib/blogSlugs\.js$)' || true)
           if [ -n "$fora" ]; then
             echo "PR blog-auto alterou arquivos fora do blog:"
             echo "$fora"

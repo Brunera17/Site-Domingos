@@ -1,4 +1,4 @@
-// Gera api/_lib/blogSlugs.json: a lista de endereços de artigos que existem.
+// Gera api/_lib/blogSlugs.js: a lista de endereços de artigos que existem.
 // O registro de visitas (api/_lib/analytics.js) só conta /blog/<slug> que
 // estejam nessa lista, para ninguém encher o painel com endereços inventados.
 //
@@ -14,6 +14,11 @@ import { lerTodos } from './lib/blog.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
+// Módulo JS (e não .json) para ser empacotado junto com as funções da Vercel.
+export function moduloIndice(indice) {
+    return `// Gerado por \`npm run blog:indice\` (scripts/gerar-indice-blog.js). Não edite à mão.\nexport default ${JSON.stringify(indice, null, 4)}\n`
+}
+
 export function indiceAtual() {
     return lerTodos(ROOT)
         .map((a) => ({ slug: a.slug, categoria: a.categoria }))
@@ -22,6 +27,6 @@ export function indiceAtual() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const indice = indiceAtual()
-    writeFileSync(path.join(ROOT, 'api/_lib/blogSlugs.json'), JSON.stringify(indice, null, 2) + '\n')
-    console.log(`blogSlugs.json: ${indice.length} artigos`)
+    writeFileSync(path.join(ROOT, 'api/_lib/blogSlugs.js'), moduloIndice(indice))
+    console.log(`blogSlugs.js: ${indice.length} artigos`)
 }

@@ -136,7 +136,7 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 > **Status: concluída.** Como publicar um artigo hoje:
 > 1. Criar `content/blog/AAAA-MM-DD-<slug>.md` com o cabeçalho descrito em `scripts/lib/blog.js` (sem campo de autor; `rascunho: true` esconde, `destaque: true` põe no topo, data futura agenda).
 > 2. Pôr a capa em `public/blog/imagens/` e registrar no `imagens.json`.
-> 3. Rodar `npm run blog:indice` (atualiza `api/_lib/blogSlugs.json`; o teste falha se esquecer).
+> 3. Rodar `npm run blog:indice` (atualiza `api/_lib/blogSlugs.js`; o teste falha se esquecer).
 > 4. O blog só entra no menu, no sitemap, no RSS e no Google quando `BLOG_PUBLICO = true` em `src/data/empresa.js` (Fase 5).
 >
 > Diferenças em relação ao plano original: o Markdown é convertido no build por um plugin do Vite (`marked` + `yaml`, só no build), então o site não carrega nenhum leitor de Markdown; HTML escrito à mão no arquivo aparece como texto; os componentes 1.4 ficaram dentro de `BlogPost.jsx`.
@@ -150,7 +150,7 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 | 1.5 | Remover os posts de exemplo, os autores fictícios e as fotos do Unsplash | `src/data/blogData.js`, `Blog.jsx` |
 | 1.6 | SEO: `Article` com `author` e `publisher` = Organization "Domingos Assessoria"; `FAQPage`; `dateModified`; canonical por post | `src/components/seo/ArticleSchema.jsx` |
 | 1.7 | Sitemap e RSS: incluir `/blog` e cada post (lastmod = `atualizadoEm`), gerar `public/blog/rss.xml`. **Fica atrás de uma chave** `BLOG_PUBLICO` em `src/data/empresa.js` até a Fase 5 | `scripts/generate-sitemap.js`, `scripts/generate-rss.js` |
-| 1.8 | Métricas: `normalizarPagina` passa a aceitar só slugs que existem (lista gerada no build em `api/_lib/blogSlugs.json`) | `api/_lib/analytics.js` |
+| 1.8 | Métricas: `normalizarPagina` passa a aceitar só slugs que existem (lista gerada no build em `api/_lib/blogSlugs.js`) | `api/_lib/analytics.js` |
 | 1.9 | Testes: carregador (frontmatter válido e inválido, filtro de data) e validação de slug | `src/data/__tests__/`, `api/_lib/__tests__/` |
 
 ### Fase 2 — Validador e modelo para a rotina
@@ -159,7 +159,7 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 > - `npm run blog:validar` (`scripts/validar-blog.js`): erros barram a CI, avisos só informam. Limites ajustados: abaixo de 200 palavras é erro, de 200 a 699 é aviso. Domínios oficiais aceitos nas fontes: `gov.br`, `leg.br`, `jus.br`, `mp.br`.
 > - `content/blog/pauta.json`, já com os temas do Radar de 01/12/2026; `content/blog/_MODELO.md` e `content/blog/_GUIA-EDITORIAL.md` (arquivos com `_` não são artigos).
 > - `npm run blog:buscar-imagem -- "termos"` (Pixabay) e `npm run blog:capa -- --origem … --nome … --categoria … --alt …` (gera a capa 1200×630 e registra no `imagens.json`). A busca usa `curl` porque o Pixabay recusa o cliente HTTP padrão.
-> - CI: roda `blog:validar` em todo PR e barra PR com label `blog-auto` que altere arquivo fora de `content/blog/`, `public/blog/imagens/` e `api/_lib/blogSlugs.json`.
+> - CI: roda `blog:validar` em todo PR e barra PR com label `blog-auto` que altere arquivo fora de `content/blog/`, `public/blog/imagens/` e `api/_lib/blogSlugs.js`.
 > - Categorias num arquivo único: `src/data/categoriasBlog.js`.
 
 | # | Tarefa |

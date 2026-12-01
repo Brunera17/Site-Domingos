@@ -8,7 +8,7 @@ tarefa agendada só manda seguir este arquivo. Regras de conteúdo ficam em
 **Resultado de cada execução:** no máximo **um** PR rascunho com a label
 `blog-auto`, contendo um artigo novo ou a atualização de um artigo existente.
 A rotina **nunca** faz merge, nunca publica e nunca mexe em arquivos fora de
-`content/blog/`, `public/blog/imagens/` e `api/_lib/blogSlugs.json`.
+`content/blog/`, `public/blog/imagens/` e `api/_lib/blogSlugs.js`.
 
 ## 0. Preparação
 
