@@ -39,9 +39,13 @@ export const MODELO_ARTIGO = `## Em resumo
 
 // ── Seletor de imagem de capa ───────────────────────────────────────────────
 
-// Busca no Pexels pelo backend (/api/painel/controle, acao "buscar-imagens"):
-// a chave PEXELS_API_KEY fica só no servidor, nunca no navegador.
-function BuscaPexels({ escolhida, aoMarcar, termoInicial }) {
+// Banco de imagens externo usado na busca. Hoje é o Pixabay; para trocar de
+// banco, muda só isto e o adaptador do servidor (api/_lib/bancoImagens.js).
+const BANCO_IMAGENS = { id: "pixabay", nome: "Pixabay", site: "https://pixabay.com" };
+
+// Busca pelo backend (/api/painel/controle, acao "buscar-imagens"): a chave
+// do banco (PIXABAY_API_KEY) fica só no servidor, nunca no navegador.
+function BuscaBancoImagens({ escolhida, aoMarcar, termoInicial }) {
     const [termo, setTermo] = useState(termoInicial || "");
     const [fotos, setFotos] = useState(null);
     const [estado, setEstado] = useState("");
@@ -91,15 +95,15 @@ function BuscaPexels({ escolhida, aoMarcar, termoInicial }) {
                         <Miniatura
                             key={f.id}
                             url={f.url}
-                            nome={`${f.autor} · Pexels`}
+                            nome={`${f.autor} · ${BANCO_IMAGENS.nome}`}
                             ativa={escolhida?.url === f.url}
-                            aoClicar={() => aoMarcar({ url: f.url, credito: { autor: f.autor, link: f.link, fonte: "Pexels" } })}
+                            aoClicar={() => aoMarcar({ url: f.url, credito: { autor: f.autor, link: f.link, fonte: BANCO_IMAGENS.nome } })}
                         />
                     ))}
                 </div>
             )}
             <p className="text-[11px] text-zinc-500 mt-4">
-                Fotos do <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" className="underline">Pexels</a>.
+                Fotos do <a href={BANCO_IMAGENS.site} target="_blank" rel="noopener noreferrer" className="underline">{BANCO_IMAGENS.nome}</a>.
                 Ao usar, uma cópia é guardada na biblioteca do site com o crédito do fotógrafo.
             </p>
         </div>
@@ -146,7 +150,7 @@ export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar, termoInici
 
     const abas = [
         ["propria", "Fotos do escritório"],
-        ["pexels", "Buscar no Pexels"],
+        ["banco", `Buscar no ${BANCO_IMAGENS.nome}`],
     ];
 
     return (
@@ -203,7 +207,7 @@ export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar, termoInici
                             </div>
                         </>
                     ) : (
-                        <BuscaPexels escolhida={escolhida} aoMarcar={setEscolhida} termoInicial={termoInicial} />
+                        <BuscaBancoImagens escolhida={escolhida} aoMarcar={setEscolhida} termoInicial={termoInicial} />
                     )}
                 </div>
 
