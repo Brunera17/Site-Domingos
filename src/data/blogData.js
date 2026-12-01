@@ -2,13 +2,10 @@
 // Reforma Tributária (edição de 01/12/2026), usando só itens confirmados em
 // fonte oficial. Ainda precisam da revisão da equipe antes de o blog ir ao ar.
 // Na Fase 1 viram arquivos em content/blog/ (ver docs/plano-blog.md).
+// Capas: public/blog/imagens/ (biblioteca, índice em imagens.json).
 //
 // Todo post é assinado pela Equipe Domingos (ver EQUIPE abaixo): não existe
 // campo de autor por post.
-
-import fotoComercio from '../assets/setor-comercio.webp'
-import fotoServicos from '../assets/setor-servicos.webp'
-import fotoEscritorio from '../assets/espaco/area_trabalho.webp'
 
 export const EQUIPE = {
     nome: 'Equipe Domingos',
@@ -36,7 +33,8 @@ export const blogPosts = [
         description: 'Quem optou por pagar IBS e CBS pelo regime regular em 2027 ainda pode voltar atrás, mas só até 20/12/2026 e sem chance de arrependimento.',
         date: '01/12/2026',
         readTime: '5 min',
-        image: fotoEscritorio,
+        image: '/blog/imagens/simples-ibs-cbs-calculadora.webp',
+        credito: { autor: 'stevepb', link: 'https://pixabay.com/pt/photos/calculadora-c%C3%A1lculo-seguro-finan%C3%A7a-385506/', fonte: 'Pixabay' },
         featured: true,
         fontes: [
             { titulo: 'Receita Federal — Manual da opção pelo regime regular do IBS e da CBS no Simples Nacional', url: 'https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual%20op%C3%A7%C3%A3o%20regime%20regular%20IBS%20e%20CBS%20no%20Simples%20Nacional.pdf', consultadoEm: '01/12/2026' },
@@ -100,7 +98,8 @@ Não para o mesmo período. A Receita Federal informa que, uma vez cancelada, a 
         description: 'Profissionais liberais, autônomos e pessoas físicas com operações com imóveis vão precisar de CNPJ para emitir documentos fiscais do IBS e da CBS.',
         date: '01/12/2026',
         readTime: '5 min',
-        image: fotoServicos,
+        image: '/blog/imagens/cnpj-pessoa-fisica-casa-chaves.webp',
+        credito: { autor: 'OleksandrPidvalnyi', link: 'https://pixabay.com/pt/photos/im%C3%B3veis-casa-pr%C3%B3pria-compra-de-casa-6688945/', fonte: 'Pixabay' },
         featured: false,
         fontes: [
             { titulo: 'Receita Federal — CNPJ da Pessoa Física', url: 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica', consultadoEm: '01/12/2026' },
@@ -163,7 +162,8 @@ A inscrição no CNPJ para pessoa física é gratuita.
         description: 'Nova lei aumenta o limite do MEI, permite até dois empregados e perdoa dívidas federais antigas de quem pagar o DAS em dia.',
         date: '01/12/2026',
         readTime: '4 min',
-        image: fotoComercio,
+        image: '/blog/imagens/mei-maquininha-cartao.webp',
+        credito: { autor: 'Obsahovka', link: 'https://pixabay.com/pt/photos/frota-registros-eletr%C3%B4nicos-vendas-4762567/', fonte: 'Pixabay' },
         featured: false,
         fontes: [
             { titulo: 'Planalto — Lula sanciona lei que amplia benefícios para MEIs', url: 'https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/10/lula-sanciona-lei-que-amplia-beneficios-para-meis-e-envia-ao-congresso-pec-sobre-tarifa-zero-no-transporte-coletivo', consultadoEm: '01/12/2026' },
