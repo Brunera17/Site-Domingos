@@ -9,7 +9,7 @@
 
 import { useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Check, Images, Plus, Save, Send, Trash2, Upload, X } from "lucide-react";
+import { Check, Images, Plus, Save, Search, Send, Trash2, Upload, X } from "lucide-react";
 import { Cartao } from "./componentes";
 import { ComControle } from "./usarControle";
 
@@ -39,9 +39,98 @@ export const MODELO_ARTIGO = `## Em resumo
 
 // ── Seletor de imagem de capa ───────────────────────────────────────────────
 
-export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar }) {
+// Busca no Pexels pelo backend (/api/painel/controle, acao "buscar-imagens"):
+// a chave PEXELS_API_KEY fica só no servidor, nunca no navegador.
+function BuscaPexels({ escolhida, aoMarcar, termoInicial }) {
+    const [termo, setTermo] = useState(termoInicial || "");
+    const [fotos, setFotos] = useState(null);
+    const [estado, setEstado] = useState("");
+
+    async function buscar(e) {
+        e?.preventDefault();
+        if (!termo.trim()) return;
+        setEstado("buscando");
+        try {
+            const r = await fetch("/api/painel/controle", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ acao: "buscar-imagens", termo }),
+            });
+            if (!r.ok) throw new Error();
+            const json = await r.json();
+            setFotos(json.fotos || []);
+            setEstado("");
+        } catch {
+            setEstado("erro");
+        }
+    }
+
+    return (
+        <div>
+            <form onSubmit={buscar} className="flex gap-2">
+                <input
+                    value={termo}
+                    onChange={(e) => setTermo(e.target.value)}
+                    placeholder="Ex.: documentos, calculadora, plantação, nota fiscal"
+                    className="flex-1 rounded-lg bg-zinc-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-amber-500"
+                />
+                <button className="flex items-center gap-2 rounded-lg bg-zinc-100 text-black font-semibold px-4 py-2 text-sm">
+                    <Search size={16} /> Buscar
+                </button>
+            </form>
+            <p className="text-xs text-zinc-500 mt-2">
+                Prefira objetos, documentos e lugares. Fotos com rostos de desconhecidos podem parecer que são a equipe.
+            </p>
+            {estado === "buscando" && <p className="text-sm text-zinc-400 mt-4">Buscando…</p>}
+            {estado === "erro" && <p className="text-sm text-red-400 mt-4">Não foi possível buscar agora.</p>}
+            {fotos && fotos.length === 0 && <p className="text-sm text-zinc-400 mt-4">Nada encontrado. Tente outro termo.</p>}
+            {fotos?.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mt-4">
+                    {fotos.map((f) => (
+                        <Miniatura
+                            key={f.id}
+                            url={f.url}
+                            nome={`${f.autor} · Pexels`}
+                            ativa={escolhida?.url === f.url}
+                            aoClicar={() => aoMarcar({ url: f.url, credito: { autor: f.autor, link: f.link, fonte: "Pexels" } })}
+                        />
+                    ))}
+                </div>
+            )}
+            <p className="text-[11px] text-zinc-500 mt-4">
+                Fotos do <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" className="underline">Pexels</a>.
+                Ao usar, uma cópia é guardada na biblioteca do site com o crédito do fotógrafo.
+            </p>
+        </div>
+    );
+}
+
+function Miniatura({ url, nome, ativa, aoClicar, selo }) {
+    return (
+        <button
+            onClick={aoClicar}
+            aria-pressed={ativa}
+            className={`group relative aspect-[1200/630] rounded-lg overflow-hidden border-2 ${ativa ? "border-amber-500" : "border-transparent hover:border-zinc-600"}`}
+        >
+            <img src={url} alt={nome} className="w-full h-full object-cover" />
+            {selo && <span className="absolute top-2 left-2 rounded-full bg-black/75 px-2 py-0.5 text-[10px]">{selo}</span>}
+            <span className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent text-[11px] text-left px-2 pt-4 pb-1 truncate">
+                {nome}
+            </span>
+            {ativa && (
+                <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-amber-500 text-black flex items-center justify-center">
+                    <Check size={14} />
+                </span>
+            )}
+        </button>
+    );
+}
+
+export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar, termoInicial }) {
+    const [aba, setAba] = useState("propria");
     const [enviadas, setEnviadas] = useState([]);
-    const [escolhida, setEscolhida] = useState(valor);
+    const [escolhida, setEscolhida] = useState(valor ? { url: valor } : null);
     const arquivo = useRef(null);
     const todas = [...enviadas, ...imagens];
 
@@ -52,8 +141,13 @@ export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar }) {
         // converte para WebP 1200×630 e grava em public/blog/imagens/.
         const nova = { id: `nova-${Date.now()}`, url: URL.createObjectURL(f), nome: f.name, nova: true };
         setEnviadas((l) => [nova, ...l]);
-        setEscolhida(nova.url);
+        setEscolhida({ url: nova.url });
     }
+
+    const abas = [
+        ["propria", "Fotos do escritório"],
+        ["pexels", "Buscar no Pexels"],
+    ];
 
     return (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Escolher imagem de capa">
@@ -68,51 +162,65 @@ export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar }) {
                     </button>
                 </div>
 
-                <div className="overflow-y-auto p-5">
-                    <button
-                        onClick={() => arquivo.current?.click()}
-                        className="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-zinc-700 hover:border-amber-500 py-5 text-sm text-zinc-300"
-                    >
-                        <Upload size={18} /> Enviar foto do computador ou celular
-                        <span className="text-zinc-500">(JPG, PNG ou WebP · até 8 MB)</span>
-                    </button>
-                    <input ref={arquivo} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={enviar} />
-
-                    <p className="text-xs uppercase tracking-wider text-zinc-500 mt-6 mb-3">Biblioteca de fotos</p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                        {todas.map((img) => {
-                            const ativa = escolhida === img.url;
-                            return (
-                                <button
-                                    key={img.id}
-                                    onClick={() => setEscolhida(img.url)}
-                                    aria-pressed={ativa}
-                                    className={`group relative aspect-[1200/630] rounded-lg overflow-hidden border-2 ${ativa ? "border-amber-500" : "border-transparent hover:border-zinc-600"}`}
-                                >
-                                    <img src={img.url} alt={img.nome} className="w-full h-full object-cover" />
-                                    <span className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent text-[11px] text-left px-2 pt-4 pb-1 truncate">
-                                        {img.nova ? "Enviada agora · " : ""}{img.nome}
-                                    </span>
-                                    {ativa && (
-                                        <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-amber-500 text-black flex items-center justify-center">
-                                            <Check size={14} />
-                                        </span>
-                                    )}
-                                </button>
-                            );
-                        })}
-                    </div>
+                <div className="flex gap-1 px-5 pt-4" role="tablist">
+                    {abas.map(([id, rotulo]) => (
+                        <button
+                            key={id}
+                            role="tab"
+                            aria-selected={aba === id}
+                            onClick={() => setAba(id)}
+                            className={`rounded-full px-4 py-1.5 text-sm ${aba === id ? "bg-amber-500 text-black font-semibold" : "text-zinc-300 hover:bg-zinc-800"}`}
+                        >
+                            {rotulo}
+                        </button>
+                    ))}
                 </div>
 
-                <div className="flex justify-end gap-2 px-5 py-4 border-t border-zinc-800">
-                    <button onClick={aoFechar} className="rounded-lg px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800">Cancelar</button>
-                    <button
-                        disabled={!escolhida}
-                        onClick={() => aoEscolher(escolhida)}
-                        className="rounded-lg bg-amber-500 text-black font-semibold px-4 py-2 text-sm disabled:opacity-40"
-                    >
-                        Usar esta imagem
-                    </button>
+                <div className="overflow-y-auto p-5">
+                    {aba === "propria" ? (
+                        <>
+                            <button
+                                onClick={() => arquivo.current?.click()}
+                                className="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-zinc-700 hover:border-amber-500 py-5 text-sm text-zinc-300"
+                            >
+                                <Upload size={18} /> Enviar foto do computador ou celular
+                                <span className="text-zinc-500">(JPG, PNG ou WebP · até 8 MB)</span>
+                            </button>
+                            <input ref={arquivo} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={enviar} />
+
+                            <p className="text-xs uppercase tracking-wider text-zinc-500 mt-6 mb-3">Biblioteca de fotos</p>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                                {todas.map((img) => (
+                                    <Miniatura
+                                        key={img.id}
+                                        url={img.url}
+                                        nome={`${img.nova ? "Enviada agora · " : ""}${img.nome}`}
+                                        selo={img.credito ? img.credito.fonte : null}
+                                        ativa={escolhida?.url === img.url}
+                                        aoClicar={() => setEscolhida({ url: img.url, credito: img.credito })}
+                                    />
+                                ))}
+                            </div>
+                        </>
+                    ) : (
+                        <BuscaPexels escolhida={escolhida} aoMarcar={setEscolhida} termoInicial={termoInicial} />
+                    )}
+                </div>
+
+                <div className="flex items-center justify-between gap-2 px-5 py-4 border-t border-zinc-800">
+                    <p className="text-xs text-zinc-500 truncate">
+                        {escolhida?.credito ? `Foto: ${escolhida.credito.autor} / ${escolhida.credito.fonte}` : ""}
+                    </p>
+                    <div className="flex gap-2 shrink-0">
+                        <button onClick={aoFechar} className="rounded-lg px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800">Cancelar</button>
+                        <button
+                            disabled={!escolhida}
+                            onClick={() => aoEscolher(escolhida.url, escolhida.credito || null)}
+                            className="rounded-lg bg-amber-500 text-black font-semibold px-4 py-2 text-sm disabled:opacity-40"
+                        >
+                            Usar esta imagem
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -261,8 +369,9 @@ function Formulario({ controle, acao, inicial, origem }) {
                     imagens={controle.imagens}
                     valor={c.capa}
                     aoFechar={() => setSeletor(false)}
-                    aoEscolher={(url) => {
-                        setC((x) => ({ ...x, capa: url }));
+                    termoInicial={c.titulo}
+                    aoEscolher={(url, credito) => {
+                        setC((x) => ({ ...x, capa: url, credito }));
                         setSeletor(false);
                     }}
                 />

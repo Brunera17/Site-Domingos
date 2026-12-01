@@ -152,7 +152,7 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 | 2.1 | `scripts/validar-blog.js` (`npm run blog:validar`): frontmatter completo, slug único, seções obrigatórias, 700 a 1.400 palavras, todas as `fontes` com URL https de domínio oficial (lista permitida), nenhum campo de autor e nenhuma data no futuro além de 30 dias. Roda também na CI |
 | 2.2 | `content/blog/pauta.json`: fila de temas `{ id, tema, categoria, publico, prioridade, status: "fila"|"aguardando-confirmacao"|"em-producao"|"publicado"|"descartado", origem: "equipe"|"radar"|"rotina", radar: { edicao, confirmacao, prazo }, observacoes }` |
 | 2.3 | `content/blog/MODELO.md` + `content/blog/GUIA-EDITORIAL.md`: o modelo do artigo e as regras da seção 4. A rotina lê esses arquivos a cada execução, e mudar o estilo é só editar o guia |
-| 2.4 | `scripts/gerar-capa.js`: converte a imagem de capa escolhida (biblioteca ou enviada) para `public/blog/capas/<slug>.webp` 1200×630, que também serve de `og:image`, usando `sharp` (já é dependência). Sem imagem escolhida, usa uma foto da biblioteca conforme a categoria |
+| 2.4 | `scripts/gerar-capa.js`: converte a imagem de capa escolhida (biblioteca própria, foto enviada ou Pexels) para `public/blog/capas/<slug>.webp` 1200×630, que também serve de `og:image`, usando `sharp` (já é dependência). A biblioteca fica em `public/blog/imagens/` + `imagens.json` (`{ arquivo, categoria, palavrasChave, alt, credito? }`) |
 
 ### Fase 3 — Rotina automática (tarefa agendada do Claude)
 
@@ -221,6 +221,18 @@ A rotina não é o único caminho. A equipe pode:
 
 Ações novas no `POST /api/painel/controle`: `salvar-rascunho`, `enviar-revisao`, `editar`, `trocar-capa` e `enviar-imagem`. Todas ficam restritas a `content/blog/` e `public/blog/imagens/`.
 
+#### 4.4c Imagens de capa: biblioteca própria + Pexels
+
+Para o site não ficar com cara de banco de imagens, a ordem de escolha é:
+
+1. **Biblioteca própria** (fotos do escritório, da equipe, da região e as enviadas pelo painel), filtrada pela categoria do artigo, sem repetir a capa dos últimos posts.
+2. **Pexels**, só quando a biblioteca não tem foto adequada. A rotina busca com palavras-chave do tema, prefere fotos horizontais de objetos, documentos e lugares, evita rostos em destaque, baixa uma cópia para `public/blog/imagens/` com o crédito (autor, link, "Pexels") e registra no `imagens.json`. A página do artigo mostra "Foto de capa: autor / Pexels".
+3. A equipe pode trocar a capa a qualquer momento: na fila de revisão, no editor ou em **Publicados → Trocar imagem**. O seletor tem duas abas: "Fotos do escritório" (padrão) e "Buscar no Pexels". Trocar a capa de um artigo publicado passa pela fila, como qualquer edição.
+
+**Chave do Pexels (gratuita, em pexels.com/api):**
+- **Vercel:** variável `PEXELS_API_KEY`, lida só pelo `api/painel/controle.js` (ação `buscar-imagens`). Nunca com prefixo `VITE_`.
+- **Rotina na nuvem:** ambiente `site-domingos` do Claude Code, que já libera `api.pexels.com` e `images.pexels.com`. A chave entra pelas configurações do ambiente (Network secrets do host `api.pexels.com` ou variável `PEXELS_API_KEY`). O Pexels espera a chave pura no cabeçalho `Authorization`, sem "Bearer".
+
 #### 4.5 Seção "Blog" (análise), com dados do Redis
 
 Novas dimensões no hash diário (mesmo padrão, sem dado pessoal):
@@ -256,6 +268,7 @@ Novas variáveis na Vercel:
 | `GITHUB_TOKEN_BLOG` | token *fine-grained* restrito a `brunera17/site-domingos`, permissões **Contents: read/write** e **Pull requests: read/write**, com validade de 1 ano |
 | `GITHUB_REPO` | `brunera17/site-domingos` |
 | `ROTINA_BLOG_TOKEN` | segredo aleatório, também cadastrado como credencial do ambiente da rotina |
+| `PEXELS_API_KEY` | chave da API do Pexels, usada só pelo servidor para a busca de imagens no painel (ver 4.4c) |
 
 Segurança do controle:
 - O endpoint só aceita ações sobre PRs com a label `blog-auto` e arquivos dentro de `content/blog/`. Não dá para usar o painel como porta de escrita genérica no repositório.
@@ -301,4 +314,5 @@ As Fases 1 e 2 não dependem de nenhuma credencial. As Fases 3 e 4b dependem dos
 3. **Quem revisa:** definir uma pessoa da equipe responsável pela fila (o painel tem um único login hoje; usuários individuais podem vir depois).
 4. ~~Nome da série~~: decidido — os textos se chamam simplesmente "artigos"/"posts", sem numeração.
 5. **Mostrar "Revisado por <nome>"** além de "Equipe Domingos"? Ajuda na credibilidade (E-E-A-T), mas o pedido foi assinar tudo em nome da equipe. Por isso, padrão = só a equipe.
-6. ~~Onde o Radar fica salvo~~: decidido — link fixo do artefato em variável `RADAR_<AREA>_URL` (ver 4.3b). Pendente: cadastrar as variáveis no ambiente da nuvem antes de ativar a rotina, e conferir se os artefatos dos Radares estão restritos (hoje o da Reforma Tributária está público para quem tiver o link).
+6. ~~Onde o Radar fica salvo~~: decidido — link fixo do artefato em variável `RADAR_<AREA>_URL` (ver 4.3b). `RADAR_REFORMA_TRIBUTARIA_URL` já cadastrada no ambiente `site-domingos` do Claude Code; os próximos radares seguem o mesmo padrão. Pendente: conferir se os artefatos dos Radares estão restritos (hoje o da Reforma Tributária está público para quem tiver o link).
+7. **Chave do Pexels:** criar em pexels.com/api e cadastrar na Vercel (`PEXELS_API_KEY`) e no ambiente `site-domingos` do Claude Code (ver 4.4c). Sem ela, a rotina usa só a biblioteca própria.

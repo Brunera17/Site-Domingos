@@ -154,6 +154,13 @@ export default function BlogPost() {
                         </div>
                     )}
 
+                    {/* Crédito da foto de capa (fotos de banco de imagens) */}
+                    {post.credito && (
+                        <p className="mt-8 text-xs text-zinc-500">
+                            Foto de capa: <a href={post.credito.link} target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-300">{post.credito.autor}</a> / {post.credito.fonte}
+                        </p>
+                    )}
+
                     {/* Aviso fixo do artigo */}
                     <p className="mt-10 flex items-start gap-3 text-zinc-400 text-sm bg-zinc-950 border border-zinc-900 rounded-xl p-4">
                         <Info size={16} className="text-orange-500 shrink-0 mt-0.5" /> {AVISO_ARTIGO}

@@ -10,7 +10,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
     AlertTriangle, ArrowDown, ArrowUp, Bot, CheckCircle2, Clock, ExternalLink,
-    Eye, MessageSquare, PenLine, Plus, Radar, Send, Trash2, Users, XCircle,
+    Eye, Images, MessageSquare, PenLine, Plus, Radar, Send, Trash2, Users, XCircle,
 } from "lucide-react";
 import { Cartao, GraficoBarras, Kpi, Ranking } from "./componentes";
 import { ComControle, EmConstrucao } from "./usarControle";
@@ -212,8 +212,9 @@ function ItemFila({ item, acao, imagens }) {
                     imagens={imagens}
                     valor={item.capa}
                     aoFechar={() => setSeletor(false)}
-                    aoEscolher={(url) => {
-                        acao({ acao: "trocar-capa", pr: item.pr, imagem: url });
+                    termoInicial={item.titulo}
+                    aoEscolher={(url, credito) => {
+                        acao({ acao: "trocar-capa", pr: item.pr, imagem: url, credito });
                         setSeletor(false);
                     }}
                 />
@@ -251,58 +252,84 @@ export function FilaRevisao() {
 
 // ── Controle: Publicados ────────────────────────────────────────────────────
 
+function LinhaPublicado({ p, acao, imagens }) {
+    const [seletor, setSeletor] = useState(false);
+    return (
+        <li className="flex flex-wrap items-center gap-4 py-4">
+            <button
+                onClick={() => setSeletor(true)}
+                className="group relative w-36 aspect-[1200/630] rounded-lg overflow-hidden bg-zinc-800 border border-zinc-700 shrink-0"
+                aria-label={`Trocar imagem de "${p.titulo}"`}
+            >
+                {p.capa && <img src={p.capa} alt="" className="w-full h-full object-cover" />}
+                <span className="absolute inset-0 flex items-center justify-center gap-1.5 bg-black/60 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Images size={14} /> Trocar imagem
+                </span>
+            </button>
+            <div className="flex-1 min-w-[220px]">
+                <a href={`/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 inline-flex items-center gap-1.5 font-medium">
+                    {p.titulo} <ExternalLink size={12} className="text-zinc-500" />
+                </a>
+                <p className="text-xs text-zinc-500 mt-1">
+                    Publicado em {p.publicadoEm} · {numero(p.vistas)} vistas · {numero(p.contatos)} contatos
+                    {p.credito && ` · Foto: ${p.credito.autor} / ${p.credito.fonte}`}
+                </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1">
+                <Link
+                    to={`?secao=escrever&slug=${p.slug}`}
+                    className="flex items-center gap-1.5 text-xs text-zinc-200 px-3 py-1.5 rounded-lg border border-zinc-700 hover:bg-zinc-800"
+                >
+                    <PenLine size={14} /> Editar
+                </Link>
+                <button
+                    onClick={() => setSeletor(true)}
+                    className="flex items-center gap-1.5 text-xs text-zinc-200 px-3 py-1.5 rounded-lg border border-zinc-700 hover:bg-zinc-800"
+                >
+                    <Images size={14} /> Trocar imagem
+                </button>
+                <button
+                    onClick={() => acao({ acao: "atualizar", slug: p.slug })}
+                    className="text-xs text-zinc-300 hover:text-white px-2 py-1.5 rounded hover:bg-zinc-800"
+                >
+                    Pedir à rotina
+                </button>
+                <button
+                    onClick={() => acao({ acao: "despublicar", slug: p.slug }, `Tirar "${p.titulo}" do site?`)}
+                    className="text-xs text-red-400 px-2 py-1.5 rounded hover:bg-red-500/10"
+                >
+                    Despublicar
+                </button>
+            </div>
+            {seletor && (
+                <SeletorImagem
+                    imagens={imagens}
+                    valor={p.capa}
+                    termoInicial={p.titulo}
+                    aoFechar={() => setSeletor(false)}
+                    aoEscolher={(url, credito) => {
+                        acao(
+                            { acao: "trocar-capa", slug: p.slug, imagem: url, credito },
+                            `Trocar a imagem de "${p.titulo}"? A troca passa pela fila de revisão antes de ir para o site.`
+                        );
+                        setSeletor(false);
+                    }}
+                />
+            )}
+        </li>
+    );
+}
+
 export function Publicados() {
     return (
         <ComControle>
             {({ controle, acao }) => (
-                <Cartao titulo="Artigos no ar" descricao="Números dos últimos 30 dias.">
-                    <div className="overflow-x-auto -mx-5 px-5">
-                        <table className="w-full text-sm min-w-[680px]">
-                            <thead className="text-zinc-400 text-xs text-left">
-                                <tr>
-                                    <th className="pb-2 font-normal">Artigo</th>
-                                    <th className="pb-2 font-normal">Publicado</th>
-                                    <th className="pb-2 font-normal text-right">Vistas</th>
-                                    <th className="pb-2 font-normal text-right">Contatos</th>
-                                    <th className="pb-2" />
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-zinc-800">
-                                {controle.publicados.map((p) => (
-                                    <tr key={p.slug}>
-                                        <td className="py-2.5 pr-3">
-                                            <a href={`/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 inline-flex items-center gap-1.5">
-                                                {p.titulo} <ExternalLink size={12} className="text-zinc-500" />
-                                            </a>
-                                        </td>
-                                        <td className="py-2.5 text-zinc-400 whitespace-nowrap">{p.publicadoEm}</td>
-                                        <td className="py-2.5 text-right tabular-nums">{numero(p.vistas)}</td>
-                                        <td className="py-2.5 text-right tabular-nums">{numero(p.contatos)}</td>
-                                        <td className="py-2.5 pl-4 text-right whitespace-nowrap">
-                                            <Link
-                                                to={`?secao=escrever&slug=${p.slug}`}
-                                                className="text-xs text-zinc-300 hover:text-white px-2 py-1 rounded hover:bg-zinc-800"
-                                            >
-                                                Editar
-                                            </Link>
-                                            <button
-                                                onClick={() => acao({ acao: "atualizar", slug: p.slug })}
-                                                className="text-xs text-zinc-300 hover:text-white px-2 py-1 rounded hover:bg-zinc-800"
-                                            >
-                                                Pedir à rotina
-                                            </button>
-                                            <button
-                                                onClick={() => acao({ acao: "despublicar", slug: p.slug }, `Tirar "${p.titulo}" do site?`)}
-                                                className="text-xs text-red-400 px-2 py-1 rounded hover:bg-red-500/10"
-                                            >
-                                                Despublicar
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                <Cartao titulo="Artigos no ar" descricao="Números dos últimos 30 dias. Edite o texto ou troque a imagem de qualquer artigo publicado.">
+                    <ul className="divide-y divide-zinc-800">
+                        {controle.publicados.map((p) => (
+                            <LinhaPublicado key={p.slug} p={p} acao={acao} imagens={controle.imagens} />
+                        ))}
+                    </ul>
                 </Cartao>
             )}
         </ComControle>
