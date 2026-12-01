@@ -1,6 +1,6 @@
 # Plano de implementação: Blog com artigos recorrentes + Painel de Controle
 
-Status: Fase 1 concluída; protótipo do painel (Fase 4) só com dados de exemplo.
+Status: Fases 1 e 2 concluídas; protótipo do painel (Fase 4) só com dados de exemplo.
 Data: 01/12/2026
 
 ## 1. Objetivo
@@ -154,6 +154,13 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 | 1.9 | Testes: carregador (frontmatter válido e inválido, filtro de data) e validação de slug | `src/data/__tests__/`, `api/_lib/__tests__/` |
 
 ### Fase 2 — Validador e modelo para a rotina
+
+> **Status: concluída.** Ferramentas:
+> - `npm run blog:validar` (`scripts/validar-blog.js`): erros barram a CI, avisos só informam. Limites ajustados: abaixo de 200 palavras é erro, de 200 a 699 é aviso. Domínios oficiais aceitos nas fontes: `gov.br`, `leg.br`, `jus.br`, `mp.br`.
+> - `content/blog/pauta.json`, já com os temas do Radar de 01/12/2026; `content/blog/_MODELO.md` e `content/blog/_GUIA-EDITORIAL.md` (arquivos com `_` não são artigos).
+> - `npm run blog:buscar-imagem -- "termos"` (Pixabay) e `npm run blog:capa -- --origem … --nome … --categoria … --alt …` (gera a capa 1200×630 e registra no `imagens.json`). A busca usa `curl` porque o Pixabay recusa o cliente HTTP padrão.
+> - CI: roda `blog:validar` em todo PR e barra PR com label `blog-auto` que altere arquivo fora de `content/blog/`, `public/blog/imagens/` e `api/_lib/blogSlugs.json`.
+> - Categorias num arquivo único: `src/data/categoriasBlog.js`.
 
 | # | Tarefa |
 |---|---|

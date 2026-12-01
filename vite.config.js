@@ -9,7 +9,7 @@ function artigosDoBlog() {
     name: 'artigos-do-blog',
     enforce: 'pre',
     transform(codigo, id) {
-      if (!/\/content\/blog\/[^/]+\.md$/.test(id)) return null
+      if (!/\/content\/blog\/[^/_][^/]*\.md$/.test(id)) return null
       return { code: `export default ${JSON.stringify(lerArtigo(codigo, id.split('/').pop()))}`, map: null }
     },
   }

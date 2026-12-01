@@ -5,7 +5,12 @@
 // Todo artigo é assinado pela Equipe Domingos (ver EQUIPE): não existe campo
 // de autor por artigo.
 
-const modulos = import.meta.glob('/content/blog/*.md', { eager: true, import: 'default' })
+import { CATEGORIAS } from './categoriasBlog'
+
+export { CATEGORIAS }
+
+// Arquivos que começam com "_" (modelo, guia editorial) não são artigos.
+const modulos = import.meta.glob(['/content/blog/*.md', '!/content/blog/_*.md'], { eager: true, import: 'default' })
 
 export const EQUIPE = {
     nome: 'Equipe Domingos',
@@ -14,15 +19,6 @@ export const EQUIPE = {
 
 export const AVISO_ARTIGO =
     'Conteúdo informativo preparado pela Equipe Domingos. Cada caso tem particularidades — fale com a gente antes de tomar uma decisão.'
-
-export const CATEGORIAS = [
-    'MEI e Simples Nacional',
-    'Reforma Tributária',
-    'Departamento Pessoal',
-    'Abertura de Empresas',
-    'Agronegócio',
-    'Gestão Financeira',
-]
 
 // Data de hoje no fuso de Brasília, no formato AAAA-MM-DD.
 export function hojeBrasilia(data = new Date()) {
