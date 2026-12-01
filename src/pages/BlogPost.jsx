@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
-import { Calendar, Clock, ArrowLeft, ArrowRight, Tag, Share2 } from 'lucide-react'
-import { blogPosts } from '../data/blogData'
+import { Calendar, Clock, ArrowLeft, ArrowRight, Tag, Share2, ExternalLink, Info } from 'lucide-react'
+import { blogPosts, EQUIPE, AVISO_CARTILHA } from '../data/blogData'
 import { buildWhatsAppLink } from '../utils/whatsapp'
 import SEOHead from '../components/seo/SEOHead'
 
@@ -11,9 +11,9 @@ export default function BlogPost() {
     if (!post) {
         return (
             <div className="min-h-screen bg-black flex flex-col items-center justify-center gap-4 text-white">
-                <h2 className="text-2xl font-black">Artigo não encontrado</h2>
+                <h2 className="text-2xl font-black">Cartilha não encontrada</h2>
                 <Link to="/blog" className="text-orange-500 hover:text-orange-400 flex items-center gap-2 transition-colors">
-                    <ArrowLeft size={16} /> Voltar ao Blog
+                    <ArrowLeft size={16} /> Voltar à Cartilha
                 </Link>
             </div>
         )
@@ -31,6 +31,9 @@ export default function BlogPost() {
     // Renderiza markdown simples (## = h2, ### = h3, \n = parágrafo)
     const renderContent = (content) => {
         return content.split('\n\n').map((block, i) => {
+            if (block.startsWith('## Em resumo')) {
+                return <h2 key={i} className="text-orange-500 text-xs font-bold uppercase tracking-widest mt-2 mb-1">Em resumo</h2>
+            }
             if (block.startsWith('## ')) {
                 return <h2 key={i} className="text-white font-black text-2xl mt-10 mb-4">{block.replace('## ', '')}</h2>
             }
@@ -85,11 +88,11 @@ export default function BlogPost() {
 
                 <div className="absolute bottom-0 left-0 right-0 px-6 md:px-8 lg:px-10 pb-10">
                     <div className="max-w-4xl mx-auto">
-                        <Link to="/blog" className="inline-flex items-center gap-2 text-zinc-400 hover:text-white text-sm mb-6 transition-colors">
-                            <ArrowLeft size={16} /> Voltar ao Blog
+                        <Link to="/blog" className="flex w-fit items-center gap-2 text-zinc-400 hover:text-white text-sm mb-6 transition-colors">
+                            <ArrowLeft size={16} /> Voltar à Cartilha
                         </Link>
                         <span className="inline-flex items-center gap-1.5 text-orange-500 text-xs font-bold uppercase tracking-wider mb-3 block">
-                            <Tag size={11} /> {post.category}
+                            <Tag size={11} /> Cartilha nº {post.edicao} · {post.category}
                         </span>
                         <h1 className="text-white font-black text-2xl md:text-3xl leading-tight max-w-3xl">
                             {post.title}
@@ -105,11 +108,10 @@ export default function BlogPost() {
                     {/* Meta */}
                     <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-zinc-900">
                         <div className="flex items-center gap-4">
-                            <img src={post.authorAvatar} alt={post.author}
-                                className="w-12 h-12 rounded-full object-cover ring-2 ring-orange-500/30" />
+                            <span aria-hidden="true" className="w-12 h-12 rounded-full bg-orange-500 text-white font-black text-sm flex items-center justify-center shrink-0">D</span>
                             <div>
-                                <div className="text-white font-semibold">{post.author}</div>
-                                <div className="text-zinc-400 text-sm">{post.authorRole}</div>
+                                <div className="text-white font-semibold">{EQUIPE.nome}</div>
+                                <div className="text-zinc-400 text-sm">{EQUIPE.papel}</div>
                             </div>
                         </div>
                         <div className="flex items-center gap-5 text-zinc-400 text-sm">
@@ -134,19 +136,42 @@ export default function BlogPost() {
                         {renderContent(post.content)}
                     </article>
 
+                    {/* Fontes oficiais */}
+                    {post.fontes?.length > 0 && (
+                        <div className="mt-12 pt-8 border-t border-zinc-900">
+                            <h2 className="text-white font-black text-lg mb-4">Fontes oficiais</h2>
+                            <ul className="space-y-2">
+                                {post.fontes.map((f) => (
+                                    <li key={f.url} className="text-sm">
+                                        <a href={f.url} target="_blank" rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1.5 text-orange-500 hover:text-orange-400">
+                                            {f.titulo} <ExternalLink size={12} />
+                                        </a>
+                                        <span className="text-zinc-500"> · consultado em {f.consultadoEm}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    {/* Aviso fixo da cartilha */}
+                    <p className="mt-10 flex items-start gap-3 text-zinc-400 text-sm bg-zinc-950 border border-zinc-900 rounded-xl p-4">
+                        <Info size={16} className="text-orange-500 shrink-0 mt-0.5" /> {AVISO_CARTILHA}
+                    </p>
+
                     {/* CTA inline */}
                     <div className="mt-16 bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
                         <div>
-                            <h3 className="text-card-title text-white mb-2">Precisa de ajuda com isso?</h3>
-                            <p className="text-zinc-400 text-sm">Nosso time está pronto para orientar sua empresa.</p>
+                            <h3 className="text-card-title text-white mb-2">Ficou com dúvida?</h3>
+                            <p className="text-zinc-400 text-sm">A Equipe Domingos explica como isso se aplica ao seu caso.</p>
                         </div>
                         <a
-                            href={buildWhatsAppLink(`Olá! Li o artigo "${post.title}" no blog e gostaria de saber mais sobre esse assunto.`)}
+                            href={buildWhatsAppLink(`Olá! Li a cartilha "${post.title}" no blog e gostaria de saber mais sobre esse assunto.`)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-lg transition-colors text-sm whitespace-nowrap shrink-0"
                         >
-                            Falar com especialista <ArrowRight size={15} />
+                            Falar com a Equipe Domingos <ArrowRight size={15} />
                         </a>
                     </div>
                 </div>
@@ -157,7 +182,7 @@ export default function BlogPost() {
                 <section className="px-6 md:px-8 lg:px-10 py-16 bg-zinc-950 border-t border-zinc-900">
                     <div className="max-w-6xl mx-auto">
                         <h2 className="text-2xl font-black text-white mb-8">
-                            Artigos <span className="text-orange-500">relacionados</span>
+                            Outras <span className="text-orange-500">cartilhas</span>
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {otherRelated.map((p) => (

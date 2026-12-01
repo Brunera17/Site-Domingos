@@ -1,230 +1,159 @@
-// 📝 Substitua esses dados pelos artigos reais
-// Cada post precisa de: id, category, title, description, date, readTime, image, author, authorRole, authorAvatar, content
+// Cartilha Domingos — PROTÓTIPO VISUAL. Os textos abaixo são exemplos para
+// mostrar como o blog vai ficar; serão substituídos pelos arquivos em
+// content/blog/ (ver docs/plano-blog-cartilha.md) e revisados pela equipe.
+//
+// Todo post é assinado pela Equipe Domingos (ver EQUIPE abaixo): não existe
+// campo de autor por post.
+
+import fotoComercio from '../assets/setor-comercio.webp'
+import fotoServicos from '../assets/setor-servicos.webp'
+import fotoRural from '../assets/setor-rural.webp'
+import fotoAtacado from '../assets/setor-atacado.webp'
+import fotoEquipe from '../assets/FOTO_COM_TODOS_GRANDE.webp'
+import fotoEscritorio from '../assets/espaco/area_trabalho.webp'
+import fotoRecepcao from '../assets/espaco/recepcao.webp'
+
+export const EQUIPE = {
+    nome: 'Equipe Domingos',
+    papel: 'Domingos Assessoria · Itaí - SP',
+}
+
+export const AVISO_CARTILHA =
+    'Conteúdo informativo preparado pela Equipe Domingos. Cada caso tem particularidades — fale com a gente antes de tomar uma decisão.'
 
 export const categories = [
     'Todos',
-    'Tributário e Fiscal',
-    'Contabilidade',
+    'MEI e Simples Nacional',
+    'Reforma Tributária',
     'Departamento Pessoal',
-    'Gestão Empresarial',
-    'Legislação',
+    'Abertura de Empresas',
     'Agronegócio',
-    'Empreendedorismo',
+    'Gestão Financeira',
 ]
 
 export const blogPosts = [
     {
-        id: 'reforma-tributaria-2025',
-        category: 'Tributário e Fiscal',
-        title: 'Reforma Tributária 2025: O que muda para sua empresa',
-        description: 'Entenda as principais mudanças da reforma tributária e como sua empresa pode se preparar para as novas regras fiscais.',
-        date: '14/01/2025',
-        readTime: '5 min',
-        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=500&fit=crop',
+        id: 'mei-declaracao-anual-dasn-simei',
+        edicao: 12,
+        category: 'MEI e Simples Nacional',
+        title: 'Declaração anual do MEI (DASN-SIMEI) passo a passo',
+        description: 'Quem precisa entregar, prazo, multa por atraso e como preencher em poucos minutos.',
+        date: '12/01/2027',
+        readTime: '6 min',
+        image: fotoComercio,
         featured: true,
-        author: 'Dr. Domingos Santos',
-        authorRole: 'Contador e Sócio Fundador',
-        authorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face',
+        fontes: [
+            { titulo: 'Portal do Empreendedor — Declaração Anual de Faturamento', url: 'https://www.gov.br/empresas-e-negocios/pt-br/empreendedor', consultadoEm: '05/01/2027' },
+            { titulo: 'Receita Federal — Simples Nacional', url: 'https://www8.receita.fazenda.gov.br/SimplesNacional/', consultadoEm: '05/01/2027' },
+        ],
         content: `
-A reforma tributária aprovada em 2024 traz mudanças significativas para empresas de todos os portes. 
-Neste artigo, explicamos os principais pontos e como se preparar.
+## Em resumo
 
-## O que muda com a reforma
+- Todo MEI entrega a declaração uma vez por ano, mesmo sem ter faturado nada.
+- O prazo vai até 31 de maio, sobre o faturamento do ano anterior.
+- Entregar fora do prazo gera multa.
+- O envio é online, gratuito e leva poucos minutos.
 
-A reforma tributária unifica cinco tributos (PIS, Cofins, IPI, ICMS e ISS) em dois novos: a CBS (federal) e o IBS (estadual e municipal), além de um Imposto Seletivo para produtos prejudiciais à saúde e ao meio ambiente.
+## Para quem é
 
-## Impacto para pequenas e médias empresas
+Microempreendedores individuais (MEI) ativos em qualquer momento do ano anterior — inclusive quem abriu ou fechou o CNPJ no meio do ano.
 
-Para empresas do Simples Nacional, as mudanças são graduais e o regime especial é mantido. No entanto, é importante revisar o enquadramento tributário para garantir que ainda é o mais vantajoso.
+## Passo a passo
 
-## Como se preparar
+1. Separe o total vendido no ano, dividindo comércio/indústria e serviços.
+2. Acesse o Portal do Empreendedor e entre em "Declaração Anual".
+3. Informe o CNPJ e escolha o ano-calendário.
+4. Preencha o faturamento e diga se teve funcionário registrado.
+5. Confira os valores e transmita.
+6. Guarde o recibo de entrega.
 
-1. Faça uma revisão do planejamento tributário atual
-2. Analise se o regime tributário ainda é o mais adequado
-3. Consulte seu contador para simular os novos cenários
-4. Fique atento aos prazos de transição
+## Erros comuns
 
-## Conclusão
+- Achar que quem não faturou está dispensado.
+- Misturar o dinheiro pessoal com o da empresa na hora de somar o faturamento.
+- Deixar para o último dia e enfrentar instabilidade no sistema.
 
-A reforma tributária é uma oportunidade para reorganizar a gestão fiscal da sua empresa. Nossa equipe está preparada para auxiliar nessa transição.
+## Perguntas frequentes
+
+### Passei do limite de faturamento. E agora?
+
+A declaração mostra o excesso e pode ser preciso migrar para Microempresa. Fale com a gente antes de enviar.
+
+### Tive um funcionário. Muda alguma coisa?
+
+Sim: a declaração pergunta isso, e é preciso estar em dia com o eSocial do empregado.
         `.trim(),
     },
     {
-        id: 'reducao-impostos-legalmente',
-        category: 'Tributário e Fiscal',
-        title: '5 estratégias para reduzir impostos legalmente',
-        description: 'Estratégias legais e eficazes para otimizar a carga tributária da sua empresa e aumentar a lucratividade.',
-        date: '09/01/2025',
+        id: 'reforma-tributaria-o-que-muda-2027',
+        edicao: 11,
+        category: 'Reforma Tributária',
+        title: 'Reforma Tributária: o que muda para sua empresa em 2027',
+        description: 'CBS, IBS e o calendário de transição explicados sem juridiquês.',
+        date: '05/01/2027',
         readTime: '7 min',
-        image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=500&fit=crop',
+        image: fotoEscritorio,
         featured: false,
-        author: 'Ricardo Almeida',
-        authorRole: 'Advogado Tributarista',
-        authorAvatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&fit=crop&crop=face',
-        content: `
-Pagar menos impostos de forma legal é possível com planejamento tributário adequado. 
-Confira as principais estratégias utilizadas pelas empresas mais eficientes do mercado.
-
-## 1. Escolha do regime tributário correto
-
-Simples Nacional, Lucro Presumido ou Lucro Real — cada regime tem vantagens dependendo do faturamento e da atividade da empresa. Uma análise anual é essencial.
-
-## 2. Aproveitamento de créditos tributários
-
-Muitas empresas pagam mais impostos do que deveriam por não aproveitar créditos de PIS, Cofins e ICMS disponíveis na legislação.
-
-## 3. Planejamento de distribuição de lucros
-
-A distribuição de lucros é isenta de IR para os sócios, diferente do pró-labore. Estruturar corretamente essa distribuição gera economia significativa.
-
-## 4. Benefícios fiscais setoriais
-
-Existem dezenas de incentivos fiscais por setor e região. Verificar quais se aplicam ao seu negócio pode gerar economia imediata.
-
-## 5. Revisão de classificações fiscais
-
-Produtos e serviços com NCM ou CNAE incorretos geram tributação maior que o necessário. Uma revisão pode gerar créditos retroativos.
-        `.trim(),
+        content: '## Em resumo\n\n- Conteúdo de exemplo do protótipo.',
     },
     {
-        id: 'esocial-checklist',
+        id: 'esocial-pequenas-empresas',
+        edicao: 10,
         category: 'Departamento Pessoal',
-        title: 'eSocial: Checklist completo para sua empresa',
-        description: 'Confira o checklist completo para garantir que sua empresa esteja 100% em dia com as obrigações do eSocial.',
-        date: '04/01/2025',
-        readTime: '6 min',
-        image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=500&fit=crop',
+        title: 'eSocial para pequenas empresas: guia rápido',
+        description: 'O que enviar, quando enviar e como evitar multas na folha de pagamento.',
+        date: '29/12/2026',
+        readTime: '5 min',
+        image: fotoEquipe,
         featured: false,
-        author: 'Juliana Martins',
-        authorRole: 'Gerente de Departamento Pessoal',
-        authorAvatar: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=80&h=80&fit=crop&crop=face',
-        content: `
-O eSocial centralizou as obrigações trabalhistas, previdenciárias e fiscais das empresas. 
-Manter-se em dia evita multas e complicações com a Receita Federal e o Ministério do Trabalho.
-
-## Obrigações mensais do eSocial
-
-- S-1200: Remuneração de trabalhadores
-- S-1210: Pagamentos de rendimentos do trabalho
-- S-1300: Contribuição sindical patronal
-
-## Obrigações por evento
-
-- S-2200: Cadastramento inicial do vínculo
-- S-2206: Alteração de contrato de trabalho
-- S-2230: Afastamento temporário
-- S-2299: Desligamento
-
-## Prazos importantes
-
-Os eventos periódicos devem ser enviados até o dia 15 do mês seguinte. Já os eventos não periódicos têm prazo específico para cada tipo de ocorrência.
-
-## Penalidades por descumprimento
-
-O não envio ou envio incorreto das informações pode gerar multas de R$ 402,53 a R$ 4.025,33 por trabalhador não informado.
-        `.trim(),
+        content: '## Em resumo\n\n- Conteúdo de exemplo do protótipo.',
     },
     {
-        id: 'gestao-financeira-pme',
-        category: 'Gestão Empresarial',
-        title: 'Gestão financeira para pequenas e médias empresas',
-        description: 'Os principais indicadores financeiros que todo empresário precisa acompanhar para tomar decisões assertivas.',
-        date: '28/12/2024',
-        readTime: '8 min',
-        image: 'https://images.unsplash.com/photo-1551135049-8a33b5883817?w=800&h=500&fit=crop',
-        featured: false,
-        author: 'Dra. Fernanda Costa',
-        authorRole: 'Contadora e Consultora',
-        authorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face',
-        content: `
-A gestão financeira eficiente é o que separa empresas que crescem das que fecham nos primeiros anos. 
-Conheça os indicadores essenciais para monitorar sua empresa.
-
-## Fluxo de caixa
-
-O fluxo de caixa mostra todas as entradas e saídas de dinheiro da empresa. Monitorá-lo diariamente evita surpresas e permite planejamento.
-
-## Capital de giro
-
-O capital de giro é o dinheiro disponível para manter a operação do dia a dia. Sua fórmula básica: Ativo Circulante - Passivo Circulante.
-
-## Margem de lucro
-
-Existem três tipos: bruta, operacional e líquida. Cada uma revela um aspecto diferente da saúde financeira do negócio.
-
-## Ponto de equilíbrio
-
-O ponto de equilíbrio indica o faturamento mínimo necessário para cobrir todos os custos sem gerar prejuízo.
-        `.trim(),
-    },
-    {
-        id: 'abertura-empresa-passo-a-passo',
-        category: 'Empreendedorismo',
-        title: 'Como abrir uma empresa: guia passo a passo em 2025',
-        description: 'Tudo que você precisa saber para abrir sua empresa corretamente, escolher o regime tributário ideal e evitar erros comuns.',
-        date: '20/12/2024',
-        readTime: '10 min',
-        image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=500&fit=crop',
-        featured: false,
-        author: 'Rafael Nunes',
-        authorRole: 'Especialista em Legalização',
-        authorAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face',
-        content: `
-Abrir uma empresa pode parecer complicado, mas com as orientações certas o processo é mais simples do que parece. 
-Confira nosso guia atualizado para 2025.
-
-## Passo 1: Escolha o tipo jurídico
-
-MEI, ME, EPP, LTDA ou SA — cada formato tem características específicas de tributação, responsabilidade e obrigações.
-
-## Passo 2: Defina a atividade (CNAE)
-
-O Código Nacional de Atividade Econômica define o que sua empresa pode fazer e impacta diretamente na tributação.
-
-## Passo 3: Escolha o regime tributário
-
-Simples Nacional é a opção mais comum para quem está começando, mas nem sempre é a mais vantajosa. Faça simulações antes de decidir.
-
-## Passo 4: Registre a empresa
-
-O processo envolve Junta Comercial, Receita Federal, Prefeitura e, dependendo da atividade, outros órgãos reguladores.
-
-## Passo 5: Obtenha licenças e alvarás
-
-Alvará de funcionamento, vigilância sanitária, corpo de bombeiros — cada atividade tem suas exigências específicas.
-        `.trim(),
-    },
-    {
-        id: 'produtor-rural-obrigacoes',
+        id: 'itr-produtor-rural',
+        edicao: 9,
         category: 'Agronegócio',
-        title: 'Obrigações fiscais do produtor rural em 2025',
-        description: 'Guia completo sobre ITR, DAE, CAFIR e todas as obrigações fiscais específicas para produtores rurais.',
-        date: '15/12/2024',
-        readTime: '6 min',
-        image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&h=500&fit=crop',
+        title: 'ITR do produtor rural: prazos e cuidados',
+        description: 'Quem declara, como calcular o valor da terra nua e os erros que mais geram autuação.',
+        date: '22/12/2026',
+        readTime: '5 min',
+        image: fotoRural,
         featured: false,
-        author: 'Dr. Domingos Santos',
-        authorRole: 'Contador e Sócio Fundador',
-        authorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face',
-        content: `
-O produtor rural tem obrigações fiscais específicas que diferem das empresas urbanas. 
-Conhecê-las é fundamental para evitar multas e aproveitar benefícios do setor.
-
-## ITR — Imposto Territorial Rural
-
-O ITR é de declaração obrigatória anual para todo imóvel rural. A alíquota varia conforme o grau de utilização e o tamanho da propriedade.
-
-## DAE — Documento de Arrecadação do eSocial
-
-Produtores rurais pessoa física que contratam trabalhadores precisam recolher contribuições previdenciárias via DAE.
-
-## CAFIR — Cadastro de Imóveis Rurais
-
-Todo imóvel rural deve estar cadastrado no CAFIR da Receita Federal, com informações atualizadas sobre área, localização e proprietário.
-
-## Benefícios fiscais do agronegócio
-
-O setor rural tem diversas isenções e reduções de alíquotas. Conhecê-las pode gerar economia significativa no pagamento de impostos.
-        `.trim(),
+        content: '## Em resumo\n\n- Conteúdo de exemplo do protótipo.',
+    },
+    {
+        id: 'abrir-empresa-itai',
+        edicao: 8,
+        category: 'Abertura de Empresas',
+        title: 'Abrir empresa em Itaí: documentos e etapas',
+        description: 'Do contrato social ao alvará: o caminho completo e quanto tempo cada etapa leva.',
+        date: '15/12/2026',
+        readTime: '6 min',
+        image: fotoRecepcao,
+        featured: false,
+        content: '## Em resumo\n\n- Conteúdo de exemplo do protótipo.',
+    },
+    {
+        id: 'pro-labore-ou-distribuicao-de-lucros',
+        edicao: 7,
+        category: 'Gestão Financeira',
+        title: 'Pró-labore ou distribuição de lucros?',
+        description: 'Entenda a diferença, os impostos de cada um e como os sócios devem se remunerar.',
+        date: '08/12/2026',
+        readTime: '5 min',
+        image: fotoAtacado,
+        featured: false,
+        content: '## Em resumo\n\n- Conteúdo de exemplo do protótipo.',
+    },
+    {
+        id: 'decimo-terceiro-como-calcular',
+        edicao: 6,
+        category: 'Departamento Pessoal',
+        title: '13º salário: como calcular e quando pagar',
+        description: 'Datas das duas parcelas, cálculo proporcional e o que entra na conta.',
+        date: '01/12/2026',
+        readTime: '4 min',
+        image: fotoServicos,
+        featured: false,
+        content: '## Em resumo\n\n- Conteúdo de exemplo do protótipo.',
     },
 ]
