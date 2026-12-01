@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { Calendar, Clock, ArrowLeft, ArrowRight, Tag, Share2, ExternalLink, Info } from 'lucide-react'
-import { blogPosts, EQUIPE, AVISO_CARTILHA } from '../data/blogData'
+import { blogPosts, EQUIPE, AVISO_ARTIGO } from '../data/blogData'
 import { buildWhatsAppLink } from '../utils/whatsapp'
 import SEOHead from '../components/seo/SEOHead'
 
@@ -11,9 +11,9 @@ export default function BlogPost() {
     if (!post) {
         return (
             <div className="min-h-screen bg-black flex flex-col items-center justify-center gap-4 text-white">
-                <h2 className="text-2xl font-black">Cartilha não encontrada</h2>
+                <h2 className="text-2xl font-black">Artigo não encontrado</h2>
                 <Link to="/blog" className="text-orange-500 hover:text-orange-400 flex items-center gap-2 transition-colors">
-                    <ArrowLeft size={16} /> Voltar à Cartilha
+                    <ArrowLeft size={16} /> Voltar ao Blog
                 </Link>
             </div>
         )
@@ -89,10 +89,10 @@ export default function BlogPost() {
                 <div className="absolute bottom-0 left-0 right-0 px-6 md:px-8 lg:px-10 pb-10">
                     <div className="max-w-4xl mx-auto">
                         <Link to="/blog" className="flex w-fit items-center gap-2 text-zinc-400 hover:text-white text-sm mb-6 transition-colors">
-                            <ArrowLeft size={16} /> Voltar à Cartilha
+                            <ArrowLeft size={16} /> Voltar ao Blog
                         </Link>
                         <span className="inline-flex items-center gap-1.5 text-orange-500 text-xs font-bold uppercase tracking-wider mb-3 block">
-                            <Tag size={11} /> Cartilha nº {post.edicao} · {post.category}
+                            <Tag size={11} /> {post.category}
                         </span>
                         <h1 className="text-white font-black text-2xl md:text-3xl leading-tight max-w-3xl">
                             {post.title}
@@ -154,9 +154,9 @@ export default function BlogPost() {
                         </div>
                     )}
 
-                    {/* Aviso fixo da cartilha */}
+                    {/* Aviso fixo do artigo */}
                     <p className="mt-10 flex items-start gap-3 text-zinc-400 text-sm bg-zinc-950 border border-zinc-900 rounded-xl p-4">
-                        <Info size={16} className="text-orange-500 shrink-0 mt-0.5" /> {AVISO_CARTILHA}
+                        <Info size={16} className="text-orange-500 shrink-0 mt-0.5" /> {AVISO_ARTIGO}
                     </p>
 
                     {/* CTA inline */}
@@ -166,7 +166,7 @@ export default function BlogPost() {
                             <p className="text-zinc-400 text-sm">A Equipe Domingos explica como isso se aplica ao seu caso.</p>
                         </div>
                         <a
-                            href={buildWhatsAppLink(`Olá! Li a cartilha "${post.title}" no blog e gostaria de saber mais sobre esse assunto.`)}
+                            href={buildWhatsAppLink(`Olá! Li o artigo "${post.title}" no blog e gostaria de saber mais sobre esse assunto.`)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-lg transition-colors text-sm whitespace-nowrap shrink-0"
@@ -182,7 +182,7 @@ export default function BlogPost() {
                 <section className="px-6 md:px-8 lg:px-10 py-16 bg-zinc-950 border-t border-zinc-900">
                     <div className="max-w-6xl mx-auto">
                         <h2 className="text-2xl font-black text-white mb-8">
-                            Outras <span className="text-orange-500">cartilhas</span>
+                            Outros <span className="text-orange-500">artigos</span>
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {otherRelated.map((p) => (

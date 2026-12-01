@@ -1,5 +1,5 @@
-// Seções do blog no painel (ver docs/plano-blog-cartilha.md, Fase 4):
-//   • "Blog" (Análise)      → desempenho das cartilhas, vem de /api/painel/dados (campo `blog`)
+// Seções do blog no painel (ver docs/plano-blog.md, Fase 4):
+//   • "Blog" (Análise)      → desempenho dos artigos, vem de /api/painel/dados (campo `blog`)
 //   • grupo "Controle"      → fila de revisão, publicados, pauta e rotina, vem de /api/painel/controle
 //   • escrita manual e escolha de capa ficam em ./editor.jsx
 //
@@ -53,20 +53,20 @@ export function BlogAnalise({ dados }) {
             <div className="grid gap-4 grid-cols-2 xl:grid-cols-4">
                 <Kpi rotulo="Visualizações do blog" valor={t.vistas} anterior={a.vistas} />
                 <Kpi rotulo="Leitura completa" valor={t.leitura} anterior={a.leitura} formato={pct} ajuda="Rolou 75% do texto e ficou mais de 30 s" />
-                <Kpi rotulo="Contatos vindos do blog" valor={t.contatos} anterior={a.contatos} ajuda="Cliques em WhatsApp/telefone dentro de uma cartilha" />
+                <Kpi rotulo="Contatos vindos do blog" valor={t.contatos} anterior={a.contatos} ajuda="Cliques em WhatsApp/telefone dentro de um artigo" />
                 <Kpi rotulo="Parte do tráfego do site" valor={t.parte} anterior={a.parte} formato={pct} ajuda="Visitas que entraram pelo blog ÷ visitas do site" />
             </div>
 
-            <Cartao titulo="Visualizações por semana" descricao="Passe o mouse para ver qual cartilha saiu em cada semana.">
+            <Cartao titulo="Visualizações por semana" descricao="Passe o mouse para ver qual artigo saiu em cada semana.">
                 <GraficoBarras dados={semanas} rotulo="Visualizações do blog por semana" marcarCada={1} />
             </Cartao>
 
-            <Cartao titulo="Desempenho das cartilhas">
+            <Cartao titulo="Desempenho dos artigos">
                 <div className="overflow-x-auto -mx-5 px-5">
                     <table className="w-full text-sm min-w-[620px]">
                         <thead className="text-zinc-400 text-xs text-left">
                             <tr>
-                                <th className="pb-2 font-normal">Cartilha</th>
+                                <th className="pb-2 font-normal">Artigo</th>
                                 <th className="pb-2 font-normal text-right">Vistas</th>
                                 <th className="pb-2 font-normal text-right">Leitura completa</th>
                                 <th className="pb-2 font-normal text-right">Contatos</th>
@@ -75,9 +75,8 @@ export function BlogAnalise({ dados }) {
                         </thead>
                         <tbody className="divide-y divide-zinc-800">
                             {b.posts.map((p) => (
-                                <tr key={p.edicao}>
+                                <tr key={p.titulo}>
                                     <td className="py-2.5 pr-3">
-                                        <span className="text-zinc-500 mr-2 tabular-nums">nº {p.edicao}</span>
                                         {p.titulo}
                                     </td>
                                     <td className="py-2.5 text-right tabular-nums">{numero(p.vistas)}</td>
@@ -95,15 +94,15 @@ export function BlogAnalise({ dados }) {
                 <Cartao titulo="Visualizações por categoria" descricao="A rotina usa isso para escolher os próximos temas.">
                     <Ranking itens={b.categorias} />
                 </Cartao>
-                <Cartao titulo="Precisam de atualização" descricao="Cartilhas sem leitura completa nos últimos 60 dias.">
+                <Cartao titulo="Precisam de atualização" descricao="Artigos sem leitura completa nos últimos 60 dias.">
                     {b.semLeitura.length === 0 ? (
                         <p className="text-sm text-zinc-400">Nenhuma. Tudo em dia.</p>
                     ) : (
                         <ul className="space-y-3 text-sm">
                             {b.semLeitura.map((p) => (
-                                <li key={p.edicao} className="flex items-center gap-3">
+                                <li key={p.titulo} className="flex items-center gap-3">
                                     <AlertTriangle size={16} className="text-amber-500 shrink-0" />
-                                    <span className="flex-1">nº {p.edicao} · {p.titulo}</span>
+                                    <span className="flex-1">{p.titulo}</span>
                                     <span className="text-zinc-500 text-xs">publicada há {p.dias} dias</span>
                                 </li>
                             ))}
@@ -127,12 +126,11 @@ function ItemFila({ item, acao, imagens }) {
                 <CapaEscolhida url={item.capa} aoTrocar={() => setSeletor(true)} compacta />
                 <div className="flex-1 min-w-[240px]">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-                        <span className="text-amber-400 font-semibold">Cartilha nº {item.edicao}</span>
-                        {item.autoria === "equipe" ? <Selo cor="azul">escrita pela equipe</Selo> : <Selo><Bot size={12} /> rotina</Selo>}
+                                                {item.autoria === "equipe" ? <Selo cor="azul">escrito pela equipe</Selo> : <Selo><Bot size={12} /> rotina</Selo>}
                         <span>·</span>
                         <span>{item.categoria}</span>
                         <span>·</span>
-                        <span>escrita em {item.criadoEm}</span>
+                        <span>escrito em {item.criadoEm}</span>
                     </div>
                     <h3 className="text-lg font-semibold mt-1">{item.titulo}</h3>
                     <p className="text-sm text-zinc-400 mt-1">{item.resumo}</p>
@@ -169,7 +167,7 @@ function ItemFila({ item, acao, imagens }) {
                     </Link>
                     <button
                         disabled={item.ci !== "ok"}
-                        onClick={() => acao({ acao: "publicar", pr: item.pr }, `Publicar a Cartilha nº ${item.edicao} no site?`)}
+                        onClick={() => acao({ acao: "publicar", pr: item.pr }, `Publicar "${item.titulo}" no site?`)}
                         className="flex items-center justify-center gap-2 rounded-lg bg-amber-500 text-black font-semibold px-3 py-2 text-sm disabled:opacity-40"
                     >
                         <Send size={16} /> Publicar
@@ -181,7 +179,7 @@ function ItemFila({ item, acao, imagens }) {
                         <MessageSquare size={16} /> Pedir ajuste
                     </button>
                     <button
-                        onClick={() => acao({ acao: "recusar", pr: item.pr }, `Recusar a Cartilha nº ${item.edicao}? O tema vai para "descartado" na pauta.`)}
+                        onClick={() => acao({ acao: "recusar", pr: item.pr }, `Recusar "${item.titulo}"? O tema vai para "descartado" na pauta.`)}
                         className="flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm text-red-400 hover:bg-red-500/10"
                     >
                         <XCircle size={16} /> Recusar
@@ -237,11 +235,11 @@ export function FilaRevisao() {
                             to="?secao=escrever"
                             className="flex items-center gap-2 rounded-lg bg-zinc-100 text-black font-semibold px-4 py-2 text-sm"
                         >
-                            <PenLine size={16} /> Escrever cartilha
+                            <PenLine size={16} /> Escrever artigo
                         </Link>
                     </div>
                     {controle.fila.length === 0 ? (
-                        <Cartao><p className="text-sm text-zinc-400">Nenhuma cartilha esperando revisão.</p></Cartao>
+                        <Cartao><p className="text-sm text-zinc-400">Nenhum artigo esperando revisão.</p></Cartao>
                     ) : (
                         controle.fila.map((item) => <ItemFila key={item.pr} item={item} acao={acao} imagens={controle.imagens} />)
                     )}
@@ -257,13 +255,13 @@ export function Publicados() {
     return (
         <ComControle>
             {({ controle, acao }) => (
-                <Cartao titulo="Cartilhas no ar" descricao="Números dos últimos 30 dias.">
+                <Cartao titulo="Artigos no ar" descricao="Números dos últimos 30 dias.">
                     <div className="overflow-x-auto -mx-5 px-5">
                         <table className="w-full text-sm min-w-[680px]">
                             <thead className="text-zinc-400 text-xs text-left">
                                 <tr>
-                                    <th className="pb-2 font-normal">Cartilha</th>
-                                    <th className="pb-2 font-normal">Publicada</th>
+                                    <th className="pb-2 font-normal">Artigo</th>
+                                    <th className="pb-2 font-normal">Publicado</th>
                                     <th className="pb-2 font-normal text-right">Vistas</th>
                                     <th className="pb-2 font-normal text-right">Contatos</th>
                                     <th className="pb-2" />
@@ -274,7 +272,7 @@ export function Publicados() {
                                     <tr key={p.slug}>
                                         <td className="py-2.5 pr-3">
                                             <a href={`/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 inline-flex items-center gap-1.5">
-                                                <span className="text-zinc-500 tabular-nums">nº {p.edicao}</span> {p.titulo} <ExternalLink size={12} className="text-zinc-500" />
+                                                {p.titulo} <ExternalLink size={12} className="text-zinc-500" />
                                             </a>
                                         </td>
                                         <td className="py-2.5 text-zinc-400 whitespace-nowrap">{p.publicadoEm}</td>
@@ -294,7 +292,7 @@ export function Publicados() {
                                                 Pedir à rotina
                                             </button>
                                             <button
-                                                onClick={() => acao({ acao: "despublicar", slug: p.slug }, `Tirar a Cartilha nº ${p.edicao} do site?`)}
+                                                onClick={() => acao({ acao: "despublicar", slug: p.slug }, `Tirar "${p.titulo}" do site?`)}
                                                 className="text-xs text-red-400 px-2 py-1 rounded hover:bg-red-500/10"
                                             >
                                                 Despublicar

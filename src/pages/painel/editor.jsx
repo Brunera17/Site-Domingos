@@ -1,9 +1,9 @@
-// Escrita manual de cartilhas e escolha da imagem de capa (ver
-// docs/plano-blog-cartilha.md, seção 4.6). A equipe pode:
-//   • escrever uma cartilha do zero, sem a rotina;
+// Escrita manual de artigos e escolha da imagem de capa (ver
+// docs/plano-blog.md, seção 4.4b). A equipe pode:
+//   • escrever um artigo do zero, sem a rotina;
 //   • editar um texto da rotina (fila de revisão) ou um já publicado;
 //   • escolher a capa na biblioteca de fotos ou enviar uma foto nova.
-// Toda cartilha continua assinada só pela "Equipe Domingos".
+// Todo artigo continua assinado só pela "Equipe Domingos".
 //
 // PROTÓTIPO DE INTERFACE: usa /api/painel/controle, que ainda não existe.
 
@@ -13,7 +13,7 @@ import { Check, Images, Plus, Save, Send, Trash2, Upload, X } from "lucide-react
 import { Cartao } from "./componentes";
 import { ComControle } from "./usarControle";
 
-export const MODELO_CARTILHA = `## Em resumo
+export const MODELO_ARTIGO = `## Em resumo
 
 -
 
@@ -61,7 +61,7 @@ export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar }) {
                 <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-800">
                     <div>
                         <h2 className="font-semibold">Imagem de capa</h2>
-                        <p className="text-xs text-zinc-400">Aparece no card do blog, no topo da cartilha e na prévia do WhatsApp.</p>
+                        <p className="text-xs text-zinc-400">Aparece no card do blog, no topo do artigo e na prévia do WhatsApp.</p>
                     </div>
                     <button onClick={aoFechar} className="p-1 text-zinc-400 hover:text-white" aria-label="Fechar">
                         <X size={20} />
@@ -124,7 +124,7 @@ export function CapaEscolhida({ url, aoTrocar, compacta = false }) {
         <div className={compacta ? "w-full sm:w-44" : ""}>
             <div className="relative aspect-[1200/630] rounded-lg overflow-hidden bg-zinc-800 border border-zinc-700">
                 {url ? (
-                    <img src={url} alt="Capa da cartilha" className="w-full h-full object-cover" />
+                    <img src={url} alt="Capa do artigo" className="w-full h-full object-cover" />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center text-zinc-500 text-xs">Sem imagem</div>
                 )}
@@ -138,7 +138,7 @@ export function CapaEscolhida({ url, aoTrocar, compacta = false }) {
 
 // ── Editor ──────────────────────────────────────────────────────────────────
 
-const VAZIA = { titulo: "", categoria: "", resumo: "", conteudo: MODELO_CARTILHA, capa: "", fontes: [{ titulo: "", url: "" }], publicarEm: "" };
+const VAZIA = { titulo: "", categoria: "", resumo: "", conteudo: MODELO_ARTIGO, capa: "", fontes: [{ titulo: "", url: "" }], publicarEm: "" };
 
 function Campo({ rotulo, ajuda, children }) {
     return (
@@ -191,7 +191,7 @@ function Formulario({ controle, acao, inicial, origem }) {
                     </div>
                 </Cartao>
 
-                <Cartao titulo="Texto" descricao="Use ## para títulos de seção, - para listas e 1. para passo a passo. O modelo da cartilha já vem preenchido.">
+                <Cartao titulo="Texto" descricao="Use ## para títulos de seção, - para listas e 1. para passo a passo. O modelo do artigo já vem preenchido.">
                     <textarea
                         value={c.conteudo}
                         onChange={mudar("conteudo")}
@@ -237,14 +237,14 @@ function Formulario({ controle, acao, inicial, origem }) {
                     </p>
                     <div className="space-y-2">
                         <button
-                            onClick={() => acao({ acao: "salvar-rascunho", cartilha: c })}
+                            onClick={() => acao({ acao: "salvar-rascunho", artigo: c })}
                             className="w-full flex items-center justify-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm hover:bg-zinc-800"
                         >
                             <Save size={16} /> Salvar rascunho
                         </button>
                         <button
                             disabled={!pronto}
-                            onClick={() => acao({ acao: "enviar-revisao", cartilha: c }, "Enviar para a fila de revisão? Ela ganha uma prévia antes de ir para o site.")}
+                            onClick={() => acao({ acao: "enviar-revisao", artigo: c }, "Enviar para a fila de revisão? Ele ganha uma prévia antes de ir para o site.")}
                             className="w-full flex items-center justify-center gap-2 rounded-lg bg-amber-500 text-black font-semibold px-3 py-2 text-sm disabled:opacity-40"
                         >
                             <Send size={16} /> Enviar para revisão
@@ -271,7 +271,7 @@ function Formulario({ controle, acao, inicial, origem }) {
     );
 }
 
-export function EscreverCartilha() {
+export function EscreverArtigo() {
     const [params] = useSearchParams();
     const slug = params.get("slug");
     const pr = params.get("pr");
@@ -284,9 +284,9 @@ export function EscreverCartilha() {
                     null;
                 const origem = existente
                     ? slug
-                        ? `Editando a Cartilha nº ${existente.edicao}, que já está no ar. A alteração passa pela fila de revisão antes de substituir a versão publicada.`
-                        : `Editando o texto da rotina para a Cartilha nº ${existente.edicao}.`
-                    : "Nova cartilha escrita pela equipe. Ela segue o mesmo caminho da rotina: fila de revisão, prévia e Publicar.";
+                        ? `Editando "${existente.titulo}", que já está no ar. A alteração passa pela fila de revisão antes de substituir a versão publicada.`
+                        : `Editando o texto que a rotina escreveu: "${existente.titulo}".`
+                    : "Novo artigo escrito pela equipe. Ele segue o mesmo caminho da rotina: fila de revisão, prévia e Publicar.";
                 return <Formulario key={slug || pr || "nova"} controle={controle} acao={acao} inicial={existente || {}} origem={origem} />;
             }}
         </ComControle>

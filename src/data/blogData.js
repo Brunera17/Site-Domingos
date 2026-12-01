@@ -1,6 +1,6 @@
-// Cartilha Domingos — PROTÓTIPO VISUAL. Os textos abaixo são exemplos para
+// Blog — PROTÓTIPO VISUAL. Os textos abaixo são exemplos para
 // mostrar como o blog vai ficar; serão substituídos pelos arquivos em
-// content/blog/ (ver docs/plano-blog-cartilha.md) e revisados pela equipe.
+// content/blog/ (ver docs/plano-blog.md) e revisados pela equipe.
 //
 // Todo post é assinado pela Equipe Domingos (ver EQUIPE abaixo): não existe
 // campo de autor por post.
@@ -18,7 +18,7 @@ export const EQUIPE = {
     papel: 'Domingos Assessoria · Itaí - SP',
 }
 
-export const AVISO_CARTILHA =
+export const AVISO_ARTIGO =
     'Conteúdo informativo preparado pela Equipe Domingos. Cada caso tem particularidades — fale com a gente antes de tomar uma decisão.'
 
 export const categories = [
@@ -34,7 +34,6 @@ export const categories = [
 export const blogPosts = [
     {
         id: 'mei-declaracao-anual-dasn-simei',
-        edicao: 12,
         category: 'MEI e Simples Nacional',
         title: 'Declaração anual do MEI (DASN-SIMEI) passo a passo',
         description: 'Quem precisa entregar, prazo, multa por atraso e como preencher em poucos minutos.',
@@ -86,7 +85,6 @@ Sim: a declaração pergunta isso, e é preciso estar em dia com o eSocial do em
     },
     {
         id: 'reforma-tributaria-o-que-muda-2027',
-        edicao: 11,
         category: 'Reforma Tributária',
         title: 'Reforma Tributária: o que muda para sua empresa em 2027',
         description: 'CBS, IBS e o calendário de transição explicados sem juridiquês.',
@@ -98,7 +96,6 @@ Sim: a declaração pergunta isso, e é preciso estar em dia com o eSocial do em
     },
     {
         id: 'esocial-pequenas-empresas',
-        edicao: 10,
         category: 'Departamento Pessoal',
         title: 'eSocial para pequenas empresas: guia rápido',
         description: 'O que enviar, quando enviar e como evitar multas na folha de pagamento.',
@@ -110,7 +107,6 @@ Sim: a declaração pergunta isso, e é preciso estar em dia com o eSocial do em
     },
     {
         id: 'itr-produtor-rural',
-        edicao: 9,
         category: 'Agronegócio',
         title: 'ITR do produtor rural: prazos e cuidados',
         description: 'Quem declara, como calcular o valor da terra nua e os erros que mais geram autuação.',
@@ -122,7 +118,6 @@ Sim: a declaração pergunta isso, e é preciso estar em dia com o eSocial do em
     },
     {
         id: 'abrir-empresa-itai',
-        edicao: 8,
         category: 'Abertura de Empresas',
         title: 'Abrir empresa em Itaí: documentos e etapas',
         description: 'Do contrato social ao alvará: o caminho completo e quanto tempo cada etapa leva.',
@@ -134,7 +129,6 @@ Sim: a declaração pergunta isso, e é preciso estar em dia com o eSocial do em
     },
     {
         id: 'pro-labore-ou-distribuicao-de-lucros',
-        edicao: 7,
         category: 'Gestão Financeira',
         title: 'Pró-labore ou distribuição de lucros?',
         description: 'Entenda a diferença, os impostos de cada um e como os sócios devem se remunerar.',
@@ -146,7 +140,6 @@ Sim: a declaração pergunta isso, e é preciso estar em dia com o eSocial do em
     },
     {
         id: 'decimo-terceiro-como-calcular',
-        edicao: 6,
         category: 'Departamento Pessoal',
         title: '13º salário: como calcular e quando pagar',
         description: 'Datas das duas parcelas, cálculo proporcional e o que entra na conta.',

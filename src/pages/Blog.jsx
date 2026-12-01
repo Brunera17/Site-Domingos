@@ -24,8 +24,8 @@ export default function Blog() {
     return (
         <div className="bg-black">
             <SEOHead
-                title="Cartilha Domingos"
-                description="Guias práticos semanais da Equipe Domingos sobre MEI, impostos, departamento pessoal e agronegócio."
+                title="Blog"
+                description="Artigos práticos semanais da Equipe Domingos sobre MEI, impostos, departamento pessoal e agronegócio."
                 canonicalPath="/blog"
                 keywords="blog contabilidade, dicas fiscais, gestão empresarial, legislação tributária"
                 noIndex
@@ -35,7 +35,7 @@ export default function Blog() {
             <section className="pt-hero-top pb-section px-6 md:px-8 lg:px-10 bg-black">
                 <div className="max-w-6xl mx-auto">
                     <span className="text-orange-500 text-xs font-bold uppercase tracking-widest mb-3 block">
-                        Cartilha Domingos
+                        Blog Domingos
                     </span>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-end">
                         <div>
@@ -55,7 +55,7 @@ export default function Blog() {
                             <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
                             <input
                                 type="text"
-                                placeholder="Buscar na cartilha..."
+                                placeholder="Buscar artigos..."
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 className="w-full bg-zinc-900 border border-zinc-800 focus:border-zinc-600 text-white placeholder-zinc-600 rounded-xl py-3.5 pl-11 pr-4 outline-none transition-colors text-sm"
@@ -107,7 +107,7 @@ export default function Blog() {
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 />
                                 <span className="absolute top-4 left-4 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-                                    Nova · Cartilha nº {featured.edicao}
+                                    Novo artigo
                                 </span>
                             </div>
 
@@ -146,7 +146,7 @@ export default function Blog() {
                                             </div>
                                         </div>
                                         <span className="flex items-center gap-1.5 text-orange-500 text-sm font-semibold group-hover:gap-2.5 transition-all">
-                                            Ler cartilha <ArrowRight size={14} />
+                                            Ler artigo <ArrowRight size={14} />
                                         </span>
                                     </div>
                                 </div>
@@ -163,7 +163,7 @@ export default function Blog() {
                     {/* Contador */}
                     <div className="flex items-center justify-between mb-8">
                         <p className="text-zinc-400 text-sm">
-                            <span className="text-white font-semibold">{filtered.length}</span> cartilhas
+                            <span className="text-white font-semibold">{filtered.length}</span> artigos
                         </p>
                         {(activeCategory !== 'Todos' || search) && (
                             <button
@@ -177,12 +177,12 @@ export default function Blog() {
 
                     {filtered.length === 0 ? (
                         <div className="text-center py-24">
-                            <p className="text-zinc-400 text-lg mb-2">Nenhuma cartilha encontrada.</p>
+                            <p className="text-zinc-400 text-lg mb-2">Nenhum artigo encontrado.</p>
                             <button
                                 onClick={() => { setActiveCategory('Todos'); setSearch('') }}
                                 className="text-orange-500 hover:text-orange-400 text-sm font-medium transition-colors"
                             >
-                                Ver todas as cartilhas →
+                                Ver todos os artigos →
                             </button>
                         </div>
                     ) : (
@@ -208,9 +208,6 @@ export default function Blog() {
                                                     alt={post.title}
                                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                                 />
-                                                <span className="absolute top-3 left-3 bg-black/75 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full">
-                                                    Cartilha nº {post.edicao}
-                                                </span>
                                             </div>
 
                                             {/* Conteúdo */}
@@ -255,13 +252,13 @@ export default function Blog() {
                 <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <SectionHeading
                         eyebrow="Toda semana"
-                        title={<>Receba a cartilha<br /><span className="text-orange-500">da semana</span></>}
+                        title={<>Receba o artigo<br /><span className="text-orange-500">da semana</span></>}
                         subtitle="Um guia novo por semana, direto no seu WhatsApp. Curto, prático e sem spam."
                         subtitleSize="sm"
                     />
                     <div className="flex md:justify-end">
                         <a
-                            href={buildWhatsAppLink('Olá! Quero receber a Cartilha Domingos da semana.')}
+                            href={buildWhatsAppLink('Olá! Quero receber o artigo da semana do blog da Domingos.')}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3.5 rounded-xl transition-colors text-sm whitespace-nowrap"

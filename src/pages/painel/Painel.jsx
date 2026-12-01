@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { Conversoes, Dispositivos, Horarios, Origens, Paginas, RaioAtuacao, Regioes, Seguranca, VisaoGeral } from "./secoes";
 import { BlogAnalise, FilaRevisao, Pauta, Publicados, Rotina } from "./controle";
-import { EscreverCartilha } from "./editor";
+import { EscreverArtigo } from "./editor";
 
 const GRUPOS = [
     {
@@ -31,7 +31,7 @@ const GRUPOS = [
         titulo: "Controle do blog",
         itens: [
             { id: "fila", rotulo: "Fila de revisão", icone: Inbox, Componente: FilaRevisao, semPeriodo: true },
-            { id: "escrever", rotulo: "Escrever cartilha", icone: PenLine, Componente: EscreverCartilha, semPeriodo: true },
+            { id: "escrever", rotulo: "Escrever artigo", icone: PenLine, Componente: EscreverArtigo, semPeriodo: true },
             { id: "publicados", rotulo: "Publicados", icone: LibraryBig, Componente: Publicados, semPeriodo: true },
             { id: "pauta", rotulo: "Pauta", icone: ListOrdered, Componente: Pauta, semPeriodo: true },
             { id: "rotina", rotulo: "Rotina automática", icone: Bot, Componente: Rotina, semPeriodo: true },

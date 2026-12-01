@@ -1,11 +1,11 @@
-# Plano de implementação: Blog "Cartilha Domingos" + Painel de Controle
+# Plano de implementação: Blog com artigos recorrentes + Painel de Controle
 
 Status: **proposta** — nada aqui foi implementado ainda.
 Data: 01/12/2026
 
 ## 1. Objetivo
 
-1. Reativar o blog do site como uma **cartilha recorrente**: guias práticos, curtos e numerados, sempre assinados pela **Equipe Domingos**.
+1. Reativar o blog do site com **artigos (posts) recorrentes** em formato de guia prático, sempre assinados pela **Equipe Domingos**.
 2. Os textos são escritos por uma **rotina automática do Claude** (tarefa agendada na nuvem). A rotina pesquisa, escreve, valida e abre um Pull Request. **A equipe aprova antes de qualquer publicação.**
 3. Criar um **Painel de Controle** dentro do painel que já existe em `/painel`. Nele a equipe revisa, publica e recusa textos, cuida da pauta e acompanha o desempenho de cada post. Os dados vêm das métricas que o site já coleta.
 
@@ -27,7 +27,7 @@ Data: 01/12/2026
  toda semana     │  Tarefa agendada do Claude (nuvem) │
  (cron) ───────▶ │  1. lê a pauta e o desempenho      │
                  │  2. pesquisa fontes oficiais       │
-                 │  3. escreve a cartilha (Markdown)  │
+                 │  3. escreve o artigo (Markdown)    │
                  │  4. roda `npm run blog:validar`    │
                  │  5. abre PR rascunho "blog-auto"   │
                  └──────────────┬─────────────────────┘
@@ -48,7 +48,7 @@ Data: 01/12/2026
 
 **Fonte da verdade do conteúdo: o próprio repositório.** Os posts ficam em Markdown, versionados, revisáveis em PR e sem custo de infraestrutura. O Redis continua só com métricas.
 
-## 4. Formato "Cartilha"
+## 4. Formato dos artigos
 
 ### 4.1 Arquivo de cada post
 
@@ -57,10 +57,9 @@ Data: 01/12/2026
 ```markdown
 ---
 slug: mei-declaracao-anual-dasn-simei
-titulo: "Cartilha nº 12 — Declaração anual do MEI (DASN-SIMEI) passo a passo"
+titulo: "Declaração anual do MEI (DASN-SIMEI) passo a passo"
 resumo: "Quem precisa entregar, prazo, multa por atraso e como preencher em 10 minutos."
 categoria: "MEI e Simples Nacional"
-edicao: 12
 publicadoEm: 2027-01-12
 atualizadoEm: 2027-01-12
 leitura: "6 min"
@@ -98,7 +97,7 @@ MEI e Simples Nacional · Reforma Tributária (CBS/IBS, transição 2026–2033)
 - Não citar clientes, não inventar casos nem depoimentos, não prometer economia de imposto.
 - Português claro, sem juridiquês, de 700 a 1.400 palavras.
 - Não repetir tema publicado nos últimos 6 meses. Para atualizar um post antigo, usar `atualizadoEm` no mesmo arquivo em vez de criar outro.
-- Capa gerada por script a partir de um modelo com as cores da marca (ver 5.4). Nada de banco de imagens genérico.
+- Capa: foto escolhida pela equipe (biblioteca ou enviada) ou sugerida pela rotina conforme a categoria (ver 4.4b e 2.4). Nada de banco de imagens genérico.
 
 ## 5. Fases de implementação
 
@@ -109,7 +108,7 @@ MEI e Simples Nacional · Reforma Tributária (CBS/IBS, transição 2026–2033)
 | 1.1 | Pasta `content/blog/` e carregador com `import.meta.glob('/content/blog/*.md', { query: '?raw', eager: true })` + parser de frontmatter (`gray-matter`, ou um parser YAML mínimo próprio para evitar dependência) | `src/data/blog.js` (substitui `blogData.js`) |
 | 1.2 | Filtrar posts com `publicadoEm` no futuro (permite deixar texto agendado já aprovado) | `src/data/blog.js` |
 | 1.3 | Renderizar Markdown com `marked` + sanitização (ou estender o renderizador atual de `BlogPost.jsx` com tabelas, links, negrito e citações) | `src/pages/BlogPost.jsx` |
-| 1.4 | Componentes da cartilha: `CaixaResumo`, `ListaFontes`, `AvisoCartilha`, `AssinaturaEquipe` (logo da Domingos + "Equipe Domingos") | `src/components/blog/` |
+| 1.4 | Componentes do artigo: `CaixaResumo`, `ListaFontes`, `AvisoArtigo`, `AssinaturaEquipe` (logo da Domingos + "Equipe Domingos") | `src/components/blog/` |
 | 1.5 | Remover os posts de exemplo, os autores fictícios e as fotos do Unsplash | `src/data/blogData.js`, `Blog.jsx` |
 | 1.6 | SEO: `Article` com `author` e `publisher` = Organization "Domingos Assessoria"; `FAQPage`; `dateModified`; canonical por post | `src/components/seo/ArticleSchema.jsx` |
 | 1.7 | Sitemap e RSS: incluir `/blog` e cada post (lastmod = `atualizadoEm`), gerar `public/blog/rss.xml`. **Fica atrás de uma chave** `BLOG_PUBLICO` em `src/data/empresa.js` até a Fase 5 | `scripts/generate-sitemap.js`, `scripts/generate-rss.js` |
@@ -120,17 +119,17 @@ MEI e Simples Nacional · Reforma Tributária (CBS/IBS, transição 2026–2033)
 
 | # | Tarefa |
 |---|---|
-| 2.1 | `scripts/validar-blog.js` (`npm run blog:validar`): frontmatter completo, slug único, edição sequencial, seções obrigatórias, 700 a 1.400 palavras, todas as `fontes` com URL https de domínio oficial (lista permitida), nenhum campo de autor e nenhuma data no futuro além de 30 dias. Roda também na CI |
+| 2.1 | `scripts/validar-blog.js` (`npm run blog:validar`): frontmatter completo, slug único, seções obrigatórias, 700 a 1.400 palavras, todas as `fontes` com URL https de domínio oficial (lista permitida), nenhum campo de autor e nenhuma data no futuro além de 30 dias. Roda também na CI |
 | 2.2 | `content/blog/pauta.json`: fila de temas `{ id, tema, categoria, publico, prioridade, status: "fila"|"em-producao"|"publicado"|"descartado", observacoes }` |
-| 2.3 | `content/blog/MODELO.md` + `content/blog/GUIA-EDITORIAL.md`: o modelo da cartilha e as regras da seção 4. A rotina lê esses arquivos a cada execução, e mudar o estilo é só editar o guia |
-| 2.4 | `scripts/gerar-capa.js`: cria `public/blog/capas/<slug>.webp` (1200×630, que também serve de `og:image`) a partir de um SVG modelo com título e número da edição, usando `sharp` (já é dependência) |
+| 2.3 | `content/blog/MODELO.md` + `content/blog/GUIA-EDITORIAL.md`: o modelo do artigo e as regras da seção 4. A rotina lê esses arquivos a cada execução, e mudar o estilo é só editar o guia |
+| 2.4 | `scripts/gerar-capa.js`: converte a imagem de capa escolhida (biblioteca ou enviada) para `public/blog/capas/<slug>.webp` 1200×630, que também serve de `og:image`, usando `sharp` (já é dependência). Sem imagem escolhida, usa uma foto da biblioteca conforme a categoria |
 
 ### Fase 3 — Rotina automática (tarefa agendada do Claude)
 
 **Configuração:**
 
 - Tarefa agendada na nuvem do Claude Code, criando **uma sessão nova a cada execução**, com o repositório `brunera17/site-domingos`.
-- Frequência sugerida: **1 cartilha por semana**, terça-feira por volta das 10h40 (horário de Brasília) → `CRON_TZ=America/Sao_Paulo 41 10 * * 2`. Dá para subir para 2 por semana depois que o fluxo de revisão estiver rodando bem.
+- Frequência sugerida: **1 artigo por semana**, terça-feira por volta das 10h40 (horário de Brasília) → `CRON_TZ=America/Sao_Paulo 41 10 * * 2`. Dá para subir para 2 por semana depois que o fluxo de revisão estiver rodando bem.
 - Notificação por push quando o PR estiver pronto.
 
 **O que a rotina faz em cada execução (prompt autossuficiente):**
@@ -153,7 +152,7 @@ Mesmo app (`/painel`), mesmo login e mesma barra lateral. Entra um grupo novo, *
 ```
 Análise      Visão geral · Regiões · Raio · Páginas · Origem · Dispositivos · Horários · Blog (novo)
 Resultados   Conversões
-Controle     Fila de revisão · Escrever cartilha · Publicados · Pauta · Rotina   (novo)
+Controle     Fila de revisão · Escrever artigo · Publicados · Pauta · Rotina   (novo)
 Sistema      Segurança
 ```
 
@@ -166,7 +165,7 @@ Sistema      Segurança
 - Toda ação vai para o registro de segurança que já existe (`seg:acessos`).
 
 #### 4.2 Publicados
-- Tabela dos posts no ar: edição, título, data, visualizações (30 dias), leituras completas e contatos gerados.
+- Tabela dos posts no ar: título, data, visualizações (30 dias), leituras completas e contatos gerados.
 - Ações: **Despublicar** (commit que coloca `rascunho: true`) e **Pedir atualização** (vira item de pauta do tipo `atualizacao` com o slug).
 
 #### 4.3 Pauta
@@ -176,13 +175,13 @@ Sistema      Segurança
 - Mostra a próxima execução, o resultado da última e o link do último PR (lidos da API do GitHub: último PR `blog-auto` e status da CI).
 - Pausar ou retomar a rotina **não** é feito pelo painel: isso fica na conta do Claude, e o painel mostra o atalho.
 
-#### 4.4b Escrever cartilha (manual) e imagem de capa
+#### 4.4b Escrever artigo (manual) e imagem de capa
 
 A rotina não é o único caminho. A equipe pode:
 
-- **Escrever uma cartilha do zero** em "Escrever cartilha": título, categoria, data de publicação (opcional), resumo, texto já com o modelo da cartilha preenchido, fontes oficiais e capa. "Salvar rascunho" grava sem enviar para revisão. "Enviar para revisão" abre um PR igual ao da rotina, marcado como "escrita pela equipe", que passa pela mesma fila, prévia e botão Publicar.
+- **Escrever um artigo do zero** em "Escrever artigo": título, categoria, data de publicação (opcional), resumo, texto já com o modelo do artigo preenchido, fontes oficiais e capa. "Salvar rascunho" grava sem enviar para revisão. "Enviar para revisão" abre um PR igual ao da rotina, marcado como "escrito pela equipe", que passa pela mesma fila, prévia e botão Publicar.
 - **Editar o texto da rotina** antes de publicar ("Editar texto" em cada item da fila). A alteração vira um commit no mesmo PR.
-- **Editar uma cartilha já publicada** ("Editar" em Publicados). Abre um PR novo, e a versão no ar só muda quando ele for publicado.
+- **Editar um artigo já publicado** ("Editar" em Publicados). Abre um PR novo, e a versão no ar só muda quando ele for publicado.
 - **Escolher a imagem de capa** em qualquer um desses pontos:
   - Biblioteca: fotos do escritório, da equipe e dos setores que já estão no site, mais as fotos enviadas antes (`public/blog/imagens/`).
   - Enviar foto: JPG, PNG ou WebP de até 8 MB. O servidor converte para WebP 1200×630 com `sharp` e grava na biblioteca.
@@ -207,7 +206,7 @@ Painel:
 - Cards: visualizações do blog, % do tráfego total que vem do blog, taxa de leitura completa, contatos com origem no blog, e comparação com o período anterior (o mesmo componente que a Visão geral usa).
 - Ranking de posts (vistas, leitura completa, contatos, origem principal).
 - Desempenho por categoria, que alimenta a escolha de pauta.
-- Gráfico de vistas por semana, marcando o dia de publicação de cada cartilha.
+- Gráfico de vistas por semana, marcando o dia de publicação de cada artigo.
 - Alerta de "posts sem leitura há 60 dias", candidatos a atualizar.
 
 Endpoints novos:
@@ -235,7 +234,7 @@ Segurança do controle:
 
 ### Fase 5 — Lançamento
 
-1. Produzir de 4 a 6 cartilhas iniciais (rotina executada manualmente), revisadas pela equipe.
+1. Produzir de 4 a 6 artigos iniciais (rotina executada manualmente), revisadas pela equipe.
 2. Ligar `BLOG_PUBLICO`: descomentar o link no `Header`/`Footer`, colocar o blog no sitemap e no RSS e remover o aviso de "em desenvolvimento" do comentário do `generate-sitemap.js`.
 3. Enviar o sitemap no Google Search Console.
 4. Ativar a tarefa agendada semanal.
@@ -247,7 +246,7 @@ Segurança do controle:
 |---|---|---|
 | 1 | Blog em Markdown, autoria fixa "Equipe Domingos", SEO, sitemap/RSS atrás de chave | 1 PR médio |
 | 2 | Validador, pauta, modelo, gerador de capa | 1 PR pequeno |
-| 3 | Tarefa agendada + primeira cartilha via PR | configuração + 1 execução de teste |
+| 3 | Tarefa agendada + primeiro artigo via PR | configuração + 1 execução de teste |
 | 4a | Seção "Blog" (análise) + novas métricas | 1 PR médio |
 | 4b | Grupo "Controle" (fila, publicados, pauta, rotina) + integração com o GitHub | 1 PR grande |
 | 5 | Lançamento | 1 PR pequeno + Search Console |
@@ -269,5 +268,5 @@ As Fases 1 e 2 não dependem de nenhuma credencial. As Fases 3 e 4b dependem dos
 1. **Revisão humana obrigatória ou publicação automática?** Recomendação: obrigatória, pelo menos nos primeiros 3 meses.
 2. **Frequência:** 1 por semana (recomendado) ou 2.
 3. **Quem revisa:** definir uma pessoa da equipe responsável pela fila (o painel tem um único login hoje; usuários individuais podem vir depois).
-4. **Nome da série:** "Cartilha Domingos" (sugestão) ou outro.
+4. ~~Nome da série~~: decidido — os textos se chamam simplesmente "artigos"/"posts", sem numeração.
 5. **Mostrar "Revisado por <nome>"** além de "Equipe Domingos"? Ajuda na credibilidade (E-E-A-T), mas o pedido foi assinar tudo em nome da equipe. Por isso, padrão = só a equipe.
