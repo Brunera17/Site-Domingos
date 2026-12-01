@@ -4,12 +4,14 @@ import { Menu, X, ChevronRight, Phone } from 'lucide-react'
 import logo from "../../assets/logo_domingos_transparente.webp"
 import WhatsAppIcon from '../icons/WhatsAppIcon'
 import { buildWhatsAppLink, getWhatsAppMessageForPath } from '../../utils/whatsapp'
+import { BLOG_PUBLICO } from '../../data/empresa'
 
 const navLinks = [
     { to: '/', label: 'Início' },
     { to: '/sobre', label: 'Sobre' },
     { to: '/servicos', label: 'Serviços' },
-//    { to: '/blog', label: 'Blog' },
+    // Blog só aparece no menu quando BLOG_PUBLICO = true (src/data/empresa.js).
+    ...(BLOG_PUBLICO ? [{ to: '/blog', label: 'Blog' }] : []),
 //    { to: '/trabalhe-conosco', label: 'Trabalhe Conosco' },
     { to: '/contato', label: 'Contato' },
 ]

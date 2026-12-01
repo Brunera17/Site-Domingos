@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Phone, Mail, MapPin, ChevronRight } from 'lucide-react'
 import logo from "../../assets/logo_domingos_transparente.webp"
 import { featuredServices } from '../../data/services'
-import { empresa } from '../../data/empresa'
+import { empresa, BLOG_PUBLICO } from '../../data/empresa'
 
 const socialLinks = [
     {
@@ -27,7 +27,7 @@ const quickLinks = [
     { to: '/sobre', label: 'Sobre' },
     { to: '/servicos', label: 'Serviços' },
     { to: '/contabilidade-itai-sp', label: 'Contabilidade em Itaí' },
-    //{ to: '/blog', label: 'Blog' },
+    ...(BLOG_PUBLICO ? [{ to: '/blog', label: 'Blog' }] : []),
     //{ to: '/trabalhe-conosco', label: 'Trabalhe Conosco' },
     { to: '/contato', label: 'Contato' },
 ]

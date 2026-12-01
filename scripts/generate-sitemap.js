@@ -5,9 +5,9 @@
 //
 // Rodado automaticamente antes de cada build (ver "prebuild" em package.json).
 //
-// Blog, posts do blog e Trabalhe Conosco são propositalmente OMITIDOS: essas
-// páginas existem no código mas ainda estão em desenvolvimento e não devem
-// ser indexadas nem descobertas via sitemap (decisão do dono do site).
+// Blog e artigos só entram quando BLOG_PUBLICO = true em src/data/empresa.js
+// (lançamento do blog, Fase 5 de docs/plano-blog.md). Trabalhe Conosco segue
+// propositalmente OMITIDO (decisão do dono do site).
 
 import { execSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
@@ -36,6 +36,9 @@ function lastModDate(...relativeFiles) {
 
 async function main() {
     const { services } = await import(pathToFileURL(path.join(ROOT, 'src/data/services.js')))
+    const { BLOG_PUBLICO } = await import(pathToFileURL(path.join(ROOT, 'src/data/empresa.js')))
+    const { lerTodos, visivel } = await import(pathToFileURL(path.join(ROOT, 'scripts/lib/blog.js')))
+    const artigos = BLOG_PUBLICO ? lerTodos(ROOT).filter((a) => visivel(a)) : []
 
     const servicosListDate = lastModDate('src/pages/Servicos.jsx', 'src/data/services.js')
     const servicoDetalheDate = lastModDate('src/pages/ServicoDetalhe.jsx', 'src/data/services.js')
@@ -54,6 +57,12 @@ async function main() {
         { loc: '/contato', lastmod: lastModDate('src/pages/Contato.jsx'), changefreq: 'monthly', priority: '0.8' },
         { loc: '/planos', lastmod: lastModDate('src/pages/Planos.jsx'), changefreq: 'monthly', priority: '0.7' },
         { loc: '/proposta', lastmod: lastModDate('src/pages/Proposta.jsx'), changefreq: 'monthly', priority: '0.7' },
+        ...(BLOG_PUBLICO
+            ? [
+                  { loc: '/blog', lastmod: artigos.map((a) => a.atualizadoEm).sort().pop() || lastModDate('src/pages/Blog.jsx'), changefreq: 'weekly', priority: '0.8' },
+                  ...artigos.map((a) => ({ loc: `/blog/${a.slug}`, lastmod: a.atualizadoEm, changefreq: 'monthly', priority: '0.7' })),
+              ]
+            : []),
         { loc: '/politica-privacidade', lastmod: lastModDate('src/pages/PoliticaPrivacidade.jsx'), changefreq: 'yearly', priority: '0.3' },
         { loc: '/termos-uso', lastmod: lastModDate('src/pages/TermosUso.jsx'), changefreq: 'yearly', priority: '0.3' },
     ]

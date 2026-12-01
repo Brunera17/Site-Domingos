@@ -1,6 +1,6 @@
 # Plano de implementação: Blog com artigos recorrentes + Painel de Controle
 
-Status: **proposta** — nada aqui foi implementado ainda.
+Status: Fase 1 concluída; protótipo do painel (Fase 4) só com dados de exemplo.
 Data: 01/12/2026
 
 ## 1. Objetivo
@@ -132,6 +132,14 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 ## 5. Fases de implementação
 
 ### Fase 1 — Fundação do blog (código)
+
+> **Status: concluída.** Como publicar um artigo hoje:
+> 1. Criar `content/blog/AAAA-MM-DD-<slug>.md` com o cabeçalho descrito em `scripts/lib/blog.js` (sem campo de autor; `rascunho: true` esconde, `destaque: true` põe no topo, data futura agenda).
+> 2. Pôr a capa em `public/blog/imagens/` e registrar no `imagens.json`.
+> 3. Rodar `npm run blog:indice` (atualiza `api/_lib/blogSlugs.json`; o teste falha se esquecer).
+> 4. O blog só entra no menu, no sitemap, no RSS e no Google quando `BLOG_PUBLICO = true` em `src/data/empresa.js` (Fase 5).
+>
+> Diferenças em relação ao plano original: o Markdown é convertido no build por um plugin do Vite (`marked` + `yaml`, só no build), então o site não carrega nenhum leitor de Markdown; HTML escrito à mão no arquivo aparece como texto; os componentes 1.4 ficaram dentro de `BlogPost.jsx`.
 
 | # | Tarefa | Arquivos |
 |---|---|---|

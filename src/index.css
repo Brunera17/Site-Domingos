@@ -6,3 +6,23 @@
 html, body { max-width: 100vw; overflow-x: hidden; }
 body { background-color: #0a0a0a; color: #ffffff; font-family: 'Inter', sans-serif; }
 html { scroll-behavior: smooth; }
+/* ── Texto dos artigos do blog (HTML gerado do Markdown no build) ───────── */
+.artigo { color: #a1a1aa; font-size: 1rem; line-height: 1.75; }
+.artigo > * + * { margin-top: 1rem; }
+.artigo h2 { color: #fff; font-weight: 900; font-size: 1.5rem; line-height: 1.25; margin-top: 2.5rem; }
+.artigo h2.em-resumo { color: #f97316; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0; }
+.artigo h3 { color: #fff; font-weight: 900; font-size: 1.125rem; margin-top: 2rem; }
+.artigo strong { color: #e4e4e7; }
+.artigo a { color: #f97316; text-decoration: underline; text-underline-offset: 2px; }
+.artigo a:hover { color: #fb923c; }
+.artigo ul, .artigo ol { padding-left: 1.25rem; }
+.artigo li + li { margin-top: 0.5rem; }
+.artigo ul { list-style: none; }
+.artigo ul > li { position: relative; }
+.artigo ul > li::before { content: ''; position: absolute; left: -1rem; top: 0.7em; width: 6px; height: 6px; border-radius: 9999px; background: #f97316; }
+.artigo ol { list-style: decimal; }
+.artigo ol > li::marker { color: #f97316; font-weight: 700; }
+.artigo table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.artigo th, .artigo td { border-bottom: 1px solid #27272a; padding: 0.5rem 0.75rem; text-align: left; }
+.artigo th { color: #fff; }
+.artigo blockquote { border-left: 3px solid #f97316; padding-left: 1rem; color: #d4d4d8; }
