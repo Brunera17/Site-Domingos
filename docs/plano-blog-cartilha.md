@@ -153,7 +153,7 @@ Mesmo app (`/painel`), mesmo login e mesma barra lateral. Entra um grupo novo, *
 ```
 Análise      Visão geral · Regiões · Raio · Páginas · Origem · Dispositivos · Horários · Blog (novo)
 Resultados   Conversões
-Controle     Fila de revisão · Publicados · Pauta · Rotina   (novo)
+Controle     Fila de revisão · Escrever cartilha · Publicados · Pauta · Rotina   (novo)
 Sistema      Segurança
 ```
 
@@ -175,6 +175,21 @@ Sistema      Segurança
 #### 4.4 Rotina
 - Mostra a próxima execução, o resultado da última e o link do último PR (lidos da API do GitHub: último PR `blog-auto` e status da CI).
 - Pausar ou retomar a rotina **não** é feito pelo painel: isso fica na conta do Claude, e o painel mostra o atalho.
+
+#### 4.4b Escrever cartilha (manual) e imagem de capa
+
+A rotina não é o único caminho. A equipe pode:
+
+- **Escrever uma cartilha do zero** em "Escrever cartilha": título, categoria, data de publicação (opcional), resumo, texto já com o modelo da cartilha preenchido, fontes oficiais e capa. "Salvar rascunho" grava sem enviar para revisão. "Enviar para revisão" abre um PR igual ao da rotina, marcado como "escrita pela equipe", que passa pela mesma fila, prévia e botão Publicar.
+- **Editar o texto da rotina** antes de publicar ("Editar texto" em cada item da fila). A alteração vira um commit no mesmo PR.
+- **Editar uma cartilha já publicada** ("Editar" em Publicados). Abre um PR novo, e a versão no ar só muda quando ele for publicado.
+- **Escolher a imagem de capa** em qualquer um desses pontos:
+  - Biblioteca: fotos do escritório, da equipe e dos setores que já estão no site, mais as fotos enviadas antes (`public/blog/imagens/`).
+  - Enviar foto: JPG, PNG ou WebP de até 8 MB. O servidor converte para WebP 1200×630 com `sharp` e grava na biblioteca.
+  - A rotina sugere uma capa da biblioteca pela categoria, e a equipe pode trocar na fila ("Trocar imagem"), o que vira um commit no PR.
+- A assinatura continua fixa em "Equipe Domingos", inclusive nos textos escritos à mão.
+
+Ações novas no `POST /api/painel/controle`: `salvar-rascunho`, `enviar-revisao`, `editar`, `trocar-capa` e `enviar-imagem`. Todas ficam restritas a `content/blog/` e `public/blog/imagens/`.
 
 #### 4.5 Seção "Blog" (análise), com dados do Redis
 

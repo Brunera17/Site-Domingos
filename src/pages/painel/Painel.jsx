@@ -3,10 +3,11 @@ import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
 import {
     BarChart3, Bot, Clock, FileText, Inbox, LibraryBig, ListOrdered, LogOut, Map, Menu, MonitorSmartphone,
-    MousePointerClick, Newspaper, Radar, RefreshCw, Share2, ShieldCheck, X,
+    MousePointerClick, Newspaper, PenLine, Radar, RefreshCw, Share2, ShieldCheck, X,
 } from "lucide-react";
 import { Conversoes, Dispositivos, Horarios, Origens, Paginas, RaioAtuacao, Regioes, Seguranca, VisaoGeral } from "./secoes";
 import { BlogAnalise, FilaRevisao, Pauta, Publicados, Rotina } from "./controle";
+import { EscreverCartilha } from "./editor";
 
 const GRUPOS = [
     {
@@ -30,6 +31,7 @@ const GRUPOS = [
         titulo: "Controle do blog",
         itens: [
             { id: "fila", rotulo: "Fila de revisão", icone: Inbox, Componente: FilaRevisao, semPeriodo: true },
+            { id: "escrever", rotulo: "Escrever cartilha", icone: PenLine, Componente: EscreverCartilha, semPeriodo: true },
             { id: "publicados", rotulo: "Publicados", icone: LibraryBig, Componente: Publicados, semPeriodo: true },
             { id: "pauta", rotulo: "Pauta", icone: ListOrdered, Componente: Pauta, semPeriodo: true },
             { id: "rotina", rotulo: "Rotina automática", icone: Bot, Componente: Rotina, semPeriodo: true },

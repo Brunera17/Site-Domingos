@@ -1,35 +1,23 @@
 // Seções do blog no painel (ver docs/plano-blog-cartilha.md, Fase 4):
 //   • "Blog" (Análise)      → desempenho das cartilhas, vem de /api/painel/dados (campo `blog`)
 //   • grupo "Controle"      → fila de revisão, publicados, pauta e rotina, vem de /api/painel/controle
+//   • escrita manual e escolha de capa ficam em ./editor.jsx
 //
 // PROTÓTIPO DE INTERFACE: os endpoints ainda não existem. Enquanto isso, cada
 // seção mostra um aviso de "em construção" em vez de quebrar o painel.
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
-    AlertTriangle, ArrowDown, ArrowUp, Bot, CheckCircle2, CircleDashed, Clock, ExternalLink,
-    Eye, MessageSquare, Plus, Send, Trash2, XCircle,
+    AlertTriangle, ArrowDown, ArrowUp, Bot, CheckCircle2, Clock, ExternalLink,
+    Eye, MessageSquare, PenLine, Plus, Send, Trash2, XCircle,
 } from "lucide-react";
 import { Cartao, GraficoBarras, Kpi, Ranking } from "./componentes";
+import { ComControle, EmConstrucao } from "./usarControle";
+import { CapaEscolhida, SeletorImagem } from "./editor";
 
 const numero = (v) => new Intl.NumberFormat("pt-BR").format(v || 0);
 const pct = (v) => `${Math.round(v || 0)}%`;
-
-function EmConstrucao({ titulo = "Em construção" }) {
-    return (
-        <Cartao>
-            <div className="flex items-start gap-3 text-sm text-zinc-300">
-                <CircleDashed className="text-amber-500 shrink-0 mt-0.5" size={18} />
-                <div>
-                    <p className="font-semibold">{titulo}</p>
-                    <p className="text-zinc-400 mt-1">
-                        Esta área passa a funcionar quando o blog e a rotina automática forem ativados (Fase 4 do plano).
-                    </p>
-                </div>
-            </div>
-        </Cartao>
-    );
-}
 
 function Selo({ cor = "zinc", children }) {
     const cores = {
@@ -46,64 +34,6 @@ function SeloCi({ ci }) {
     if (ci === "ok") return <Selo cor="verde"><CheckCircle2 size={12} /> Verificações ok</Selo>;
     if (ci === "falhou") return <Selo cor="vermelho"><XCircle size={12} /> Verificação falhou</Selo>;
     return <Selo cor="ambar"><Clock size={12} /> Verificando…</Selo>;
-}
-
-// ── Dados do controle ───────────────────────────────────────────────────────
-
-function useControle() {
-    const [controle, setControle] = useState(null);
-    const [estado, setEstado] = useState("carregando"); // carregando | pronto | indisponivel
-    const [aviso, setAviso] = useState("");
-
-    const carregar = useCallback(async () => {
-        try {
-            const r = await fetch("/api/painel/controle", { credentials: "same-origin" });
-            if (!r.ok) throw new Error();
-            setControle(await r.json());
-            setEstado("pronto");
-        } catch {
-            setEstado("indisponivel");
-        }
-    }, []);
-
-    useEffect(() => {
-        carregar();
-    }, [carregar]);
-
-    const acao = useCallback(
-        async (corpo, confirmacao) => {
-            if (confirmacao && !window.confirm(confirmacao)) return;
-            setAviso("");
-            try {
-                const r = await fetch("/api/painel/controle", {
-                    method: "POST",
-                    credentials: "same-origin",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(corpo),
-                });
-                const json = await r.json().catch(() => ({}));
-                setAviso(r.ok ? json.mensagem || "Feito." : json.error || "Não foi possível concluir.");
-                if (r.ok) carregar();
-            } catch {
-                setAviso("Falha de conexão.");
-            }
-        },
-        [carregar]
-    );
-
-    return { controle, estado, aviso, acao };
-}
-
-function ComControle({ children }) {
-    const ctx = useControle();
-    if (ctx.estado === "carregando") return <p className="text-zinc-400 text-sm">Carregando…</p>;
-    if (ctx.estado === "indisponivel") return <EmConstrucao />;
-    return (
-        <div className="space-y-4">
-            {ctx.aviso && <p className="text-sm text-amber-400">{ctx.aviso}</p>}
-            {children(ctx)}
-        </div>
-    );
 }
 
 // ── Análise: Blog ───────────────────────────────────────────────────────────
@@ -187,15 +117,18 @@ export function BlogAnalise({ dados }) {
 
 // ── Controle: Fila de revisão ───────────────────────────────────────────────
 
-function ItemFila({ item, acao }) {
+function ItemFila({ item, acao, imagens }) {
     const [ajuste, setAjuste] = useState("");
     const [pedindo, setPedindo] = useState(false);
+    const [seletor, setSeletor] = useState(false);
     return (
         <Cartao>
-            <div className="flex flex-wrap items-start gap-3">
+            <div className="flex flex-wrap items-start gap-4">
+                <CapaEscolhida url={item.capa} aoTrocar={() => setSeletor(true)} compacta />
                 <div className="flex-1 min-w-[240px]">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                         <span className="text-amber-400 font-semibold">Cartilha nº {item.edicao}</span>
+                        {item.autoria === "equipe" ? <Selo cor="azul">escrita pela equipe</Selo> : <Selo><Bot size={12} /> rotina</Selo>}
                         <span>·</span>
                         <span>{item.categoria}</span>
                         <span>·</span>
@@ -228,6 +161,12 @@ function ItemFila({ item, acao }) {
                     >
                         <Eye size={16} /> Ver prévia
                     </a>
+                    <Link
+                        to={`?secao=escrever&pr=${item.pr}`}
+                        className="flex items-center justify-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm hover:bg-zinc-800"
+                    >
+                        <PenLine size={16} /> Editar texto
+                    </Link>
                     <button
                         disabled={item.ci !== "ok"}
                         onClick={() => acao({ acao: "publicar", pr: item.pr }, `Publicar a Cartilha nº ${item.edicao} no site?`)}
@@ -270,6 +209,17 @@ function ItemFila({ item, acao }) {
                     </button>
                 </form>
             )}
+            {seletor && (
+                <SeletorImagem
+                    imagens={imagens}
+                    valor={item.capa}
+                    aoFechar={() => setSeletor(false)}
+                    aoEscolher={(url) => {
+                        acao({ acao: "trocar-capa", pr: item.pr, imagem: url });
+                        setSeletor(false);
+                    }}
+                />
+            )}
         </Cartao>
     );
 }
@@ -279,13 +229,21 @@ export function FilaRevisao() {
         <ComControle>
             {({ controle, acao }) => (
                 <>
-                    <p className="text-sm text-zinc-400">
-                        Textos escritos pela rotina automática. Nada vai para o site sem alguém clicar em <strong className="text-zinc-200">Publicar</strong>.
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-sm text-zinc-400">
+                            Textos da rotina automática e da equipe. Nada vai para o site sem alguém clicar em <strong className="text-zinc-200">Publicar</strong>.
+                        </p>
+                        <Link
+                            to="?secao=escrever"
+                            className="flex items-center gap-2 rounded-lg bg-zinc-100 text-black font-semibold px-4 py-2 text-sm"
+                        >
+                            <PenLine size={16} /> Escrever cartilha
+                        </Link>
+                    </div>
                     {controle.fila.length === 0 ? (
                         <Cartao><p className="text-sm text-zinc-400">Nenhuma cartilha esperando revisão.</p></Cartao>
                     ) : (
-                        controle.fila.map((item) => <ItemFila key={item.pr} item={item} acao={acao} />)
+                        controle.fila.map((item) => <ItemFila key={item.pr} item={item} acao={acao} imagens={controle.imagens} />)
                     )}
                 </>
             )}
@@ -323,11 +281,17 @@ export function Publicados() {
                                         <td className="py-2.5 text-right tabular-nums">{numero(p.vistas)}</td>
                                         <td className="py-2.5 text-right tabular-nums">{numero(p.contatos)}</td>
                                         <td className="py-2.5 pl-4 text-right whitespace-nowrap">
+                                            <Link
+                                                to={`?secao=escrever&slug=${p.slug}`}
+                                                className="text-xs text-zinc-300 hover:text-white px-2 py-1 rounded hover:bg-zinc-800"
+                                            >
+                                                Editar
+                                            </Link>
                                             <button
                                                 onClick={() => acao({ acao: "atualizar", slug: p.slug })}
                                                 className="text-xs text-zinc-300 hover:text-white px-2 py-1 rounded hover:bg-zinc-800"
                                             >
-                                                Pedir atualização
+                                                Pedir à rotina
                                             </button>
                                             <button
                                                 onClick={() => acao({ acao: "despublicar", slug: p.slug }, `Tirar a Cartilha nº ${p.edicao} do site?`)}
