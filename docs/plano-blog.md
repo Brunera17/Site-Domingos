@@ -1,6 +1,6 @@
 # Plano de implementação: Blog com artigos recorrentes + Painel de Controle
 
-Status: Fases 1 e 2 concluídas; protótipo do painel (Fase 4) só com dados de exemplo.
+Status: Fases 1 e 2 concluídas, Fase 3 configurada; protótipo do painel (Fase 4) só com dados de exemplo.
 Data: 01/12/2026
 
 ## 1. Objetivo
@@ -170,6 +170,8 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 | 2.4 | `scripts/gerar-capa.js`: converte a imagem de capa escolhida (biblioteca própria, foto enviada ou banco de imagens) para `public/blog/capas/<slug>.webp` 1200×630, que também serve de `og:image`, usando `sharp` (já é dependência). A biblioteca fica em `public/blog/imagens/` + `imagens.json` (`{ arquivo, categoria, palavrasChave, alt, credito? }`) |
 
 ### Fase 3 — Rotina automática (tarefa agendada do Claude)
+
+> **Status: configurada.** O passo a passo de cada execução está em `docs/rotina-blog.md` (editar lá muda a rotina). A tarefa agendada "Blog — artigo semanal" roda toda terça às 10h41 (Brasília), numa sessão nova no ambiente `site-domingos`, e só manda seguir esse arquivo. Label `blog-auto` criada no repositório. Pré-requisitos para a primeira execução: PR das Fases 1–3 no `main` e `PIXABAY_API_KEY` nas variáveis do ambiente `site-domingos` (sem ela, a rotina usa só a biblioteca de fotos).
 
 **Configuração:**
 
