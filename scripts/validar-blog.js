@@ -16,7 +16,7 @@
 //   - capa ausente ou arquivo de capa inexistente
 //   - capa de banco de imagens (imagens.json com crédito) sem crédito no artigo
 //   - publicação mais de 30 dias no futuro
-//   - api/_lib/blogSlugs.json desatualizado
+//   - api/_lib/blogSlugs.js desatualizado
 //   - pauta.json inválida
 // AVISOS (não barram):
 //   - menos de 700 ou mais de 1.400 palavras
@@ -30,6 +30,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { lerArtigo, PASTA_ARTIGOS } from './lib/blog.js'
 import { CATEGORIAS } from '../src/data/categoriasBlog.js'
+import { indiceAtual, moduloIndice } from './gerar-indice-blog.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -187,10 +188,9 @@ function principal() {
         totalErros += errosPauta.length
     }
 
-    const indiceSalvo = JSON.parse(readFileSync(path.join(ROOT, 'api/_lib/blogSlugs.json'), 'utf8'))
-    const indiceAtual = [...slugs.keys()].sort()
-    if (JSON.stringify(indiceSalvo.map((i) => i.slug)) !== JSON.stringify(indiceAtual)) {
-        console.log('\napi/_lib/blogSlugs.json\n  ✖ desatualizado: rode `npm run blog:indice`')
+    const indiceSalvo = readFileSync(path.join(ROOT, 'api/_lib/blogSlugs.js'), 'utf8')
+    if (indiceSalvo !== moduloIndice(indiceAtual())) {
+        console.log('\napi/_lib/blogSlugs.js\n  ✖ desatualizado: rode `npm run blog:indice`')
         totalErros++
     }
 

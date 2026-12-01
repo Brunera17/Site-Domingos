@@ -65,5 +65,5 @@ Os Radares do escritório (links em variáveis `RADAR_<AREA>_URL`, nunca no cód
 
 1. `npm run blog:indice` (atualiza a lista de artigos usada pelo painel de acessos).
 2. `npm run blog:validar`, `npm run lint` e `npm run test:all`. Corrija todos os erros; explique os avisos no PR.
-3. O PR da rotina só pode mexer em `content/blog/`, `public/blog/imagens/` e `api/_lib/blogSlugs.json`, e leva a label `blog-auto`.
+3. O PR da rotina só pode mexer em `content/blog/`, `public/blog/imagens/` e `api/_lib/blogSlugs.js`, e leva a label `blog-auto`.
 4. Na descrição do PR: tema, público, fontes, checklist de revisão para a equipe e os pontos em que houve dúvida.

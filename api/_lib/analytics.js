@@ -3,11 +3,14 @@
 // (ex.: "estado:SP", "pagina:/servicos", "t:sessoes"). Um HGETALL por dia
 // basta pra montar o painel inteiro. Nenhum IP ou dado pessoal é guardado.
 
-import { createRequire } from 'node:module'
 import { isRedisConfigured, pipeline } from './redis.js'
+// Artigos que existem no blog (gerado por `npm run blog:indice`). Import
+// estático de módulo JS de propósito: vai empacotado junto com a função na
+// Vercel. Ler um .json em tempo de execução derrubou as rotas em produção,
+// porque o arquivo não era incluído no pacote da função.
+import BLOG_INDICE from './blogSlugs.js'
 
-// Artigos que existem no blog (gerado por `npm run blog:indice`).
-const BLOG_SLUGS = new Set(createRequire(import.meta.url)('./blogSlugs.json').map((a) => a.slug))
+const BLOG_SLUGS = new Set(BLOG_INDICE.map((a) => a.slug))
 
 export const RETENCAO_DIAS = 400
 const TTL_DIA = RETENCAO_DIAS * 24 * 60 * 60
@@ -162,7 +165,7 @@ export function normalizarPagina(caminho) {
     if (typeof caminho !== 'string') return null
     const p = caminho.toLowerCase().replace(/\/+$/, '') || '/'
     if (ROTAS.has(p) || ROTAS_COM_ID.test(p)) return p
-    // Artigos do blog: só os que existem de verdade (api/_lib/blogSlugs.json).
+    // Artigos do blog: só os que existem de verdade (api/_lib/blogSlugs.js).
     const artigo = p.match(/^\/blog\/([a-z0-9-]{1,80})$/)
     if (artigo && BLOG_SLUGS.has(artigo[1])) return p
     return '(página não encontrada)'

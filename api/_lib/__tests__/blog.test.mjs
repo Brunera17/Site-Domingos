@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { lerArtigo, lerTodos, visivel } from '../../../scripts/lib/blog.js'
-import { indiceAtual } from '../../../scripts/gerar-indice-blog.js'
+import { indiceAtual, moduloIndice } from '../../../scripts/gerar-indice-blog.js'
 
 const cabecalho = (extra = '') => `---
 slug: exemplo-de-artigo
@@ -84,7 +84,7 @@ test('todos os artigos de content/blog são válidos e têm slug único', () => 
     assert.equal(new Set(slugs).size, slugs.length)
 })
 
-test('api/_lib/blogSlugs.json está atualizado (rode `npm run blog:indice`)', () => {
-    const salvo = JSON.parse(readFileSync(new URL('../blogSlugs.json', import.meta.url), 'utf8'))
-    assert.deepEqual(salvo, indiceAtual())
+test('api/_lib/blogSlugs.js está atualizado (rode `npm run blog:indice`)', () => {
+    const salvo = readFileSync(new URL('../blogSlugs.js', import.meta.url), 'utf8')
+    assert.equal(salvo, moduloIndice(indiceAtual()))
 })
