@@ -91,6 +91,29 @@ O campo de autor **não existe no arquivo**. O site sempre mostra "Equipe Doming
 
 MEI e Simples Nacional · Reforma Tributária (CBS/IBS, transição 2026–2033) · Departamento Pessoal e eSocial · Abertura e alteração de empresas · Agronegócio e produtor rural (forte na região de Itaí) · Gestão financeira para pequenos negócios · Calendário de obrigações do mês.
 
+### 4.3b Radar da Reforma Tributária como fonte da pauta
+
+O escritório já produz o **Radar da Reforma Tributária**, um boletim interno diário com "Leitura de 60 segundos", "O que mudou" (fato, impacto na empresa, leitura contábil, ação recomendada), "Agenda de prazos" e um grau de confirmação para cada item. A rotina do blog passa a usar o Radar como **principal fonte de temas**.
+
+**Como cada item do Radar entra na pauta:**
+
+| Grau de confirmação no Radar | O que a rotina faz |
+|---|---|
+| **Fonte oficial** (Receita Federal, Comitê Gestor do IBS, Diário Oficial, Congresso) | Pode virar artigo. A rotina vai ao ato oficial citado e usa **ele** como fonte do artigo, nunca o Radar. |
+| **Confirmação secundária** (imprensa técnica, entidades) | Entra na pauta com status `aguardando-confirmacao`. Não é escrito até aparecer o ato oficial. A rotina reconfere a cada execução. |
+| **Projeção de mercado** | Nunca vira afirmação no artigo. No máximo é citada como estimativa, com a fonte. |
+
+**O que o artigo pode aproveitar do Radar:** o fato (já confirmado no ato oficial) e o "Impacto na empresa", reescritos para o cliente em linguagem simples. **O que fica sempre de fora:** "Leitura contábil", "Ação recomendada", orientações internas (ex.: "não comunicar à carteira…"), números de entidades ou da imprensa sem fonte oficial, nomes de pessoas e qualquer menção ao Radar.
+
+**Prioridade:**
+1. Prazos da "Agenda de prazos" que vencem em até 45 dias e afetam clientes (ex.: CNPJ técnico obrigatório em 01/01/2027, teto do MEI, desistência do regime de IBS/CBS no Simples) → prioridade **alta**, com `publicarEm` antes do prazo.
+2. Mudanças com impacto direto em MEI, Simples Nacional, produtor rural e prestadores de serviço (o público do site) → **média**.
+3. Mudanças técnicas de bastidor (ex.: APIs da NFS-e) → normalmente não viram artigo; no máximo entram num artigo-resumo mensal.
+
+**Atualização em vez de duplicação:** se o tema do item já tem artigo publicado (ex.: um prazo mudou), a rotina cria um item `atualizacao` para o artigo existente em vez de um artigo novo.
+
+**Onde a rotina lê o Radar:** a definir (ver decisão 6 na seção 8). Recomendado: a rotina do Radar salva cada edição também em formato estruturado (`content/radar/AAAA-MM-DD.json`, com os itens, o grau de confirmação e as fontes), e a rotina do blog lê a edição mais recente e as dos últimos 7 dias.
+
 ### 4.4 Regras de qualidade para a rotina
 
 - Só afirmar números, prazos e alíquotas que tenham **fonte oficial** listada (gov.br, Receita Federal, Planalto, Sefaz-SP, eSocial).
@@ -120,7 +143,7 @@ MEI e Simples Nacional · Reforma Tributária (CBS/IBS, transição 2026–2033)
 | # | Tarefa |
 |---|---|
 | 2.1 | `scripts/validar-blog.js` (`npm run blog:validar`): frontmatter completo, slug único, seções obrigatórias, 700 a 1.400 palavras, todas as `fontes` com URL https de domínio oficial (lista permitida), nenhum campo de autor e nenhuma data no futuro além de 30 dias. Roda também na CI |
-| 2.2 | `content/blog/pauta.json`: fila de temas `{ id, tema, categoria, publico, prioridade, status: "fila"|"em-producao"|"publicado"|"descartado", observacoes }` |
+| 2.2 | `content/blog/pauta.json`: fila de temas `{ id, tema, categoria, publico, prioridade, status: "fila"|"aguardando-confirmacao"|"em-producao"|"publicado"|"descartado", origem: "equipe"|"radar"|"rotina", radar: { edicao, confirmacao, prazo }, observacoes }` |
 | 2.3 | `content/blog/MODELO.md` + `content/blog/GUIA-EDITORIAL.md`: o modelo do artigo e as regras da seção 4. A rotina lê esses arquivos a cada execução, e mudar o estilo é só editar o guia |
 | 2.4 | `scripts/gerar-capa.js`: converte a imagem de capa escolhida (biblioteca ou enviada) para `public/blog/capas/<slug>.webp` 1200×630, que também serve de `og:image`, usando `sharp` (já é dependência). Sem imagem escolhida, usa uma foto da biblioteca conforme a categoria |
 
@@ -135,8 +158,9 @@ MEI e Simples Nacional · Reforma Tributária (CBS/IBS, transição 2026–2033)
 **O que a rotina faz em cada execução (prompt autossuficiente):**
 
 1. Ler `GUIA-EDITORIAL.md`, `MODELO.md`, `pauta.json` e a lista de posts publicados.
+1b. Ler as edições do **Radar da Reforma Tributária** dos últimos 7 dias e atualizar a pauta conforme a seção 4.3b: incluir temas novos com `origem: "radar"`, promover para `fila` os que estavam `aguardando-confirmacao` e já têm ato oficial, e criar itens `atualizacao` quando um prazo de artigo publicado mudar.
 2. Ler o resumo de desempenho (`GET https://domingosassessoria.com.br/api/blog/resumo`, ver 4.4 do painel) para pesar a escolha. Por exemplo: priorizar categorias que geram contato e evitar temas que não tiveram leitura.
-3. Escolher o próximo tema `fila` de maior prioridade. Se a fila estiver vazia, propor um tema do calendário fiscal do mês seguinte e marcar `"origem": "sugerido"`.
+3. Escolher o próximo tema `fila` de maior prioridade (prazos próximos do Radar primeiro). Se a fila estiver vazia, propor um tema do calendário fiscal do mês seguinte e marcar `"origem": "rotina"`.
 4. Pesquisar só em fontes oficiais e registrar cada uma em `fontes` com a data da consulta.
 5. Escrever o Markdown, gerar a capa e atualizar `pauta.json` (status `em-producao`, slug).
 6. Rodar `npm run blog:validar`, `npm run lint` e `npm run test:all`, e corrigir o que falhar.
@@ -169,7 +193,7 @@ Sistema      Segurança
 - Ações: **Despublicar** (commit que coloca `rascunho: true`) e **Pedir atualização** (vira item de pauta do tipo `atualizacao` com o slug).
 
 #### 4.3 Pauta
-- Lista ordenável da `pauta.json`: adicionar tema, mudar prioridade, descartar. Cada alteração é um commit na `main` com a mensagem `pauta: <ação>` (só esse arquivo, sem rebuild pesado).
+- Lista ordenável da `pauta.json`: adicionar tema, mudar prioridade, descartar. Cada tema mostra a origem (equipe, Radar da Reforma com a data da edição, ou sugestão da rotina) e, quando vier do Radar, o prazo relacionado. Temas `aguardando-confirmacao` aparecem separados, com o motivo. Cada alteração é um commit na `main` com a mensagem `pauta: <ação>` (só esse arquivo, sem rebuild pesado).
 
 #### 4.4 Rotina
 - Mostra a próxima execução, o resultado da última e o link do último PR (lidos da API do GitHub: último PR `blog-auto` e status da CI).
@@ -270,3 +294,4 @@ As Fases 1 e 2 não dependem de nenhuma credencial. As Fases 3 e 4b dependem dos
 3. **Quem revisa:** definir uma pessoa da equipe responsável pela fila (o painel tem um único login hoje; usuários individuais podem vir depois).
 4. ~~Nome da série~~: decidido — os textos se chamam simplesmente "artigos"/"posts", sem numeração.
 5. **Mostrar "Revisado por <nome>"** além de "Equipe Domingos"? Ajuda na credibilidade (E-E-A-T), mas o pedido foi assinar tudo em nome da equipe. Por isso, padrão = só a equipe.
+6. **Onde o Radar fica salvo para a rotina do blog ler?** Recomendação: a rotina que gera o Radar passa a gravar também `content/radar/AAAA-MM-DD.json` no repositório (ou num endereço fixo que a rotina do blog consiga ler). Hoje ele só chega em PDF, e a agenda de prazos sai cortada na exportação.

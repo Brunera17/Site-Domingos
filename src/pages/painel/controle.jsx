@@ -10,7 +10,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
     AlertTriangle, ArrowDown, ArrowUp, Bot, CheckCircle2, Clock, ExternalLink,
-    Eye, MessageSquare, PenLine, Plus, Send, Trash2, XCircle,
+    Eye, MessageSquare, PenLine, Plus, Radar, Send, Trash2, Users, XCircle,
 } from "lucide-react";
 import { Cartao, GraficoBarras, Kpi, Ranking } from "./componentes";
 import { ComControle, EmConstrucao } from "./usarControle";
@@ -314,6 +314,7 @@ export function Publicados() {
 const STATUS_PAUTA = {
     "em-producao": ["Em produção", "azul"],
     fila: ["Na fila", "zinc"],
+    "aguardando-confirmacao": ["Aguardando ato oficial", "ambar"],
     publicado: ["Publicado", "verde"],
     descartado: ["Descartado", "vermelho"],
 };
@@ -351,12 +352,32 @@ function NovoTema({ categorias, acao }) {
     );
 }
 
+const CONFIRMACAO = {
+    oficial: ["fonte oficial", "verde"],
+    secundaria: ["confirmação secundária", "ambar"],
+    projecao: ["projeção de mercado", "vermelho"],
+};
+
+function Origem({ p }) {
+    if (p.origem === "radar") {
+        const [rotulo, cor] = CONFIRMACAO[p.radar?.confirmacao] || ["", "zinc"];
+        return (
+            <>
+                <Selo cor="azul"><Radar size={12} /> Radar da Reforma · {p.radar?.edicao}</Selo>
+                {rotulo && <Selo cor={cor}>{rotulo}</Selo>}
+            </>
+        );
+    }
+    if (p.origem === "rotina") return <Selo><Bot size={12} /> sugerido pela rotina</Selo>;
+    return <Selo><Users size={12} /> equipe</Selo>;
+}
+
 export function Pauta() {
     return (
         <ComControle>
             {({ controle, acao }) => (
                 <>
-                    <Cartao titulo="Adicionar tema" descricao="A rotina escreve primeiro os temas no topo da fila.">
+                    <Cartao titulo="Adicionar tema" descricao="A rotina escreve primeiro os temas no topo da fila. Temas do Radar da Reforma entram sozinhos; os que ainda não têm ato oficial ficam aguardando.">
                         <NovoTema categorias={controle.categorias} acao={acao} />
                     </Cartao>
                     <Cartao titulo="Pauta">
@@ -371,7 +392,11 @@ export function Pauta() {
                                             <p className="text-sm">{p.tema}</p>
                                             <p className="text-xs text-zinc-500 mt-0.5">
                                                 {p.categoria} · prioridade {PRIORIDADES[p.prioridade].toLowerCase()}
-                                                {p.sugerido && " · sugerido pela rotina"}
+                                                {p.radar?.prazo && <span className="text-amber-400"> · prazo {p.radar.prazo}</span>}
+                                            </p>
+                                            <p className="text-xs text-zinc-500 mt-1 flex flex-wrap items-center gap-2">
+                                                <Origem p={p} />
+                                                {p.observacoes && <span>{p.observacoes}</span>}
                                             </p>
                                         </div>
                                         <Selo cor={cor}>{rotulo}</Selo>
