@@ -2,10 +2,12 @@ import { useCallback, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
 import {
-    BarChart3, Clock, FileText, LogOut, Map, Menu, MonitorSmartphone,
-    MousePointerClick, Radar, RefreshCw, Share2, ShieldCheck, X,
+    BarChart3, Bot, Clock, FileText, Inbox, LibraryBig, ListOrdered, LogOut, Map, Menu, MonitorSmartphone,
+    MousePointerClick, Newspaper, PenLine, Radar, RefreshCw, Share2, ShieldCheck, X,
 } from "lucide-react";
 import { Conversoes, Dispositivos, Horarios, Origens, Paginas, RaioAtuacao, Regioes, Seguranca, VisaoGeral } from "./secoes";
+import { BlogAnalise, FilaRevisao, Pauta, Publicados, Rotina } from "./controle";
+import { EscreverArtigo } from "./editor";
 
 const GRUPOS = [
     {
@@ -18,11 +20,22 @@ const GRUPOS = [
             { id: "origens", rotulo: "Origem do tráfego", icone: Share2, Componente: Origens },
             { id: "dispositivos", rotulo: "Dispositivos", icone: MonitorSmartphone, Componente: Dispositivos },
             { id: "horarios", rotulo: "Horários", icone: Clock, Componente: Horarios },
+            { id: "blog", rotulo: "Blog", icone: Newspaper, Componente: BlogAnalise },
         ],
     },
     {
         titulo: "Resultados",
         itens: [{ id: "conversoes", rotulo: "Conversões", icone: MousePointerClick, Componente: Conversoes }],
+    },
+    {
+        titulo: "Controle do blog",
+        itens: [
+            { id: "fila", rotulo: "Fila de revisão", icone: Inbox, Componente: FilaRevisao, semPeriodo: true },
+            { id: "escrever", rotulo: "Escrever artigo", icone: PenLine, Componente: EscreverArtigo, semPeriodo: true },
+            { id: "publicados", rotulo: "Publicados", icone: LibraryBig, Componente: Publicados, semPeriodo: true },
+            { id: "pauta", rotulo: "Pauta", icone: ListOrdered, Componente: Pauta, semPeriodo: true },
+            { id: "rotina", rotulo: "Rotina automática", icone: Bot, Componente: Rotina, semPeriodo: true },
+        ],
     },
     {
         titulo: "Sistema",
@@ -242,7 +255,7 @@ export default function Painel() {
                             <Menu size={22} />
                         </button>
                         <h1 className="text-lg font-semibold mr-auto">{secao.rotulo}</h1>
-                        <div className="flex items-center gap-1 bg-zinc-900 rounded-full p-1">
+                        <div className={`flex items-center gap-1 bg-zinc-900 rounded-full p-1 ${secao.semPeriodo ? "hidden" : ""}`}>
                             {PERIODOS.map((p) => (
                                 <button
                                     key={p.dias}

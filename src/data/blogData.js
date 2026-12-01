@@ -1,230 +1,224 @@
-// 📝 Substitua esses dados pelos artigos reais
-// Cada post precisa de: id, category, title, description, date, readTime, image, author, authorRole, authorAvatar, content
+// Blog — RASCUNHOS. Os posts abaixo foram escritos a partir do Radar da
+// Reforma Tributária (edição de 01/12/2026), usando só itens confirmados em
+// fonte oficial. Ainda precisam da revisão da equipe antes de o blog ir ao ar.
+// Na Fase 1 viram arquivos em content/blog/ (ver docs/plano-blog.md).
+// Capas: public/blog/imagens/ (biblioteca, índice em imagens.json).
+//
+// Todo post é assinado pela Equipe Domingos (ver EQUIPE abaixo): não existe
+// campo de autor por post.
+
+export const EQUIPE = {
+    nome: 'Equipe Domingos',
+    papel: 'Domingos Assessoria · Itaí - SP',
+}
+
+export const AVISO_ARTIGO =
+    'Conteúdo informativo preparado pela Equipe Domingos. Cada caso tem particularidades — fale com a gente antes de tomar uma decisão.'
 
 export const categories = [
     'Todos',
-    'Tributário e Fiscal',
-    'Contabilidade',
+    'MEI e Simples Nacional',
+    'Reforma Tributária',
     'Departamento Pessoal',
-    'Gestão Empresarial',
-    'Legislação',
+    'Abertura de Empresas',
     'Agronegócio',
-    'Empreendedorismo',
+    'Gestão Financeira',
 ]
 
 export const blogPosts = [
     {
-        id: 'reforma-tributaria-2025',
-        category: 'Tributário e Fiscal',
-        title: 'Reforma Tributária 2025: O que muda para sua empresa',
-        description: 'Entenda as principais mudanças da reforma tributária e como sua empresa pode se preparar para as novas regras fiscais.',
-        date: '14/01/2025',
+        id: 'simples-nacional-desistir-ibs-cbs-fora-do-das',
+        category: 'Reforma Tributária',
+        title: 'Simples Nacional: até 20 de dezembro para desistir do IBS e da CBS fora do DAS',
+        description: 'Quem optou por pagar IBS e CBS pelo regime regular em 2027 ainda pode voltar atrás, mas só até 20/12/2026 e sem chance de arrependimento.',
+        date: '01/12/2026',
         readTime: '5 min',
-        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=500&fit=crop',
+        image: '/blog/imagens/simples-ibs-cbs-calculadora.webp',
+        credito: { autor: 'stevepb', link: 'https://pixabay.com/pt/photos/calculadora-c%C3%A1lculo-seguro-finan%C3%A7a-385506/', fonte: 'Pixabay' },
         featured: true,
-        author: 'Dr. Domingos Santos',
-        authorRole: 'Contador e Sócio Fundador',
-        authorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face',
+        fontes: [
+            { titulo: 'Receita Federal — Manual da opção pelo regime regular do IBS e da CBS no Simples Nacional', url: 'https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual%20op%C3%A7%C3%A3o%20regime%20regular%20IBS%20e%20CBS%20no%20Simples%20Nacional.pdf', consultadoEm: '01/12/2026' },
+            { titulo: 'Receita Federal — Simples Nacional 2027: entenda os novos prazos', url: 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade', consultadoEm: '01/12/2026' },
+            { titulo: 'Comitê Gestor do IBS — Opção pelo Simples Nacional ou pelo regime regular de CBS e IBS para 2027', url: 'https://www.cgibs.gov.br/embora-os-periodos-sejam-parecidos-tratam-de-escolhas-diferentes-por-isso-e-importante-entender-cada-situacao', consultadoEm: '01/12/2026' },
+        ],
         content: `
-A reforma tributária aprovada em 2024 traz mudanças significativas para empresas de todos os portes. 
-Neste artigo, explicamos os principais pontos e como se preparar.
+## Em resumo
 
-## O que muda com a reforma
+- Empresas do Simples Nacional puderam escolher, até 30/10/2026, pagar o IBS e a CBS fora do DAS (regime regular) no primeiro semestre de 2027.
+- Quem fez essa escolha pode cancelá-la de 03/11 até 20/12/2026.
+- O cancelamento é definitivo: depois de cancelar, não dá para optar de novo para o mesmo período.
+- 20/12/2026 cai num domingo. Não deixe para o último dia.
 
-A reforma tributária unifica cinco tributos (PIS, Cofins, IPI, ICMS e ISS) em dois novos: a CBS (federal) e o IBS (estadual e municipal), além de um Imposto Seletivo para produtos prejudiciais à saúde e ao meio ambiente.
+## Para quem é
 
-## Impacto para pequenas e médias empresas
+Microempresas e empresas de pequeno porte do Simples Nacional que pediram, entre setembro e outubro de 2026, para recolher o IBS e a CBS pelo regime regular a partir de janeiro de 2027.
 
-Para empresas do Simples Nacional, as mudanças são graduais e o regime especial é mantido. No entanto, é importante revisar o enquadramento tributário para garantir que ainda é o mais vantajoso.
+Quem não fez essa opção não precisa fazer nada: continua pagando tudo pelo DAS.
 
-## Como se preparar
+## Por que alguém escolheria o regime regular
 
-1. Faça uma revisão do planejamento tributário atual
-2. Analise se o regime tributário ainda é o mais adequado
-3. Consulte seu contador para simular os novos cenários
-4. Fique atento aos prazos de transição
+Pagando o IBS e a CBS fora do DAS, a empresa passa a gerar crédito integral desses tributos para quem compra dela. Isso costuma interessar a quem vende para outras empresas que aproveitam créditos.
 
-## Conclusão
+Em troca, a apuração fica mais trabalhosa e o valor pago pode mudar. Para quem vende principalmente para consumidor final, a vantagem costuma ser menor.
 
-A reforma tributária é uma oportunidade para reorganizar a gestão fiscal da sua empresa. Nossa equipe está preparada para auxiliar nessa transição.
+## Passo a passo para cancelar
+
+1. Converse com a equipe contábil e compare os dois cenários para o seu caso.
+2. Acesse o Portal do Simples Nacional com certificado digital ou código de acesso.
+3. No menu da Reforma Tributária, abra o serviço da opção pelo regime regular do IBS e da CBS.
+4. Solicite o cancelamento da opção.
+5. Guarde o comprovante do pedido.
+
+## Prazos
+
+- 30/10/2026: fim do prazo para fazer a opção pelo regime regular (primeiro semestre de 2027).
+- 03/11/2026 a 20/12/2026: prazo para cancelar a opção, em caráter irretratável.
+
+## Erros comuns
+
+- Confundir esta opção com a opção pelo próprio Simples Nacional. São escolhas diferentes, com regras e prazos próprios.
+- Cancelar sem comparar os números e depois descobrir que não dá mais para voltar.
+- Deixar para o fim de semana do prazo.
+
+## Perguntas frequentes
+
+### Se eu cancelar, saio do Simples Nacional?
+
+Não. O cancelamento só faz o IBS e a CBS voltarem a ser pagos dentro do DAS.
+
+### Posso cancelar e optar de novo depois?
+
+Não para o mesmo período. A Receita Federal informa que, uma vez cancelada, a opção não pode ser refeita para o mesmo período de apuração.
         `.trim(),
     },
     {
-        id: 'reducao-impostos-legalmente',
-        category: 'Tributário e Fiscal',
-        title: '5 estratégias para reduzir impostos legalmente',
-        description: 'Estratégias legais e eficazes para otimizar a carga tributária da sua empresa e aumentar a lucratividade.',
-        date: '09/01/2025',
-        readTime: '7 min',
-        image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=500&fit=crop',
+        id: 'cnpj-pessoa-fisica-autonomos-locadores-2027',
+        category: 'Reforma Tributária',
+        title: 'CNPJ para pessoa física: autônomos e locadores precisam se cadastrar a partir de 2027',
+        description: 'Profissionais liberais, autônomos e pessoas físicas com operações com imóveis vão precisar de CNPJ para emitir documentos fiscais do IBS e da CBS.',
+        date: '01/12/2026',
+        readTime: '5 min',
+        image: '/blog/imagens/cnpj-pessoa-fisica-casa-chaves.webp',
+        credito: { autor: 'OleksandrPidvalnyi', link: 'https://pixabay.com/pt/photos/im%C3%B3veis-casa-pr%C3%B3pria-compra-de-casa-6688945/', fonte: 'Pixabay' },
         featured: false,
-        author: 'Ricardo Almeida',
-        authorRole: 'Advogado Tributarista',
-        authorAvatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&fit=crop&crop=face',
+        fontes: [
+            { titulo: 'Receita Federal — CNPJ da Pessoa Física', url: 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica', consultadoEm: '01/12/2026' },
+            { titulo: 'Receita Federal — Emissão do CNPJ e de documentos fiscais por pessoas físicas começará em 1º de janeiro de 2027', url: 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/emissao-do-cnpj-e-de-documentos-fiscais-por-pessoas-fisicas-contribuintes-da-cbs-comecara-em-1o-de-janeiro-de-2027', consultadoEm: '01/12/2026' },
+            { titulo: 'Ministério da Fazenda — Receita prorroga obrigatoriedade de inscrição de pessoas físicas no CNPJ', url: 'https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/junho/receita-prorroga-obrigatoriedade-de-inscricao-de-pessoas-fisicas-no-cnpj-para-emissao-de-documentos-fiscais', consultadoEm: '01/12/2026' },
+        ],
         content: `
-Pagar menos impostos de forma legal é possível com planejamento tributário adequado. 
-Confira as principais estratégias utilizadas pelas empresas mais eficientes do mercado.
+## Em resumo
 
-## 1. Escolha do regime tributário correto
+- Com a Reforma Tributária, algumas pessoas físicas passam a ser contribuintes do IBS e da CBS.
+- A partir de 01/01/2027, elas precisam ter CNPJ para emitir os documentos fiscais desses tributos.
+- O cadastro já está aberto desde 30/11/2026, é gratuito e feito com a conta gov.br.
+- Ter esse CNPJ não transforma a pessoa física em empresa.
 
-Simples Nacional, Lucro Presumido ou Lucro Real — cada regime tem vantagens dependendo do faturamento e da atividade da empresa. Uma análise anual é essencial.
+## Para quem é
 
-## 2. Aproveitamento de créditos tributários
+Pessoas físicas que exercem atividade econômica sujeita ao IBS e à CBS, como:
 
-Muitas empresas pagam mais impostos do que deveriam por não aproveitar créditos de PIS, Cofins e ICMS disponíveis na legislação.
+- profissionais liberais e autônomos;
+- pessoas físicas com operações com imóveis acima dos limites da lei (por exemplo, quem tem vários imóveis alugados);
+- titulares de cartórios (serviços notariais e de registro).
 
-## 3. Planejamento de distribuição de lucros
+Nanoempreendedores e pessoas físicas que não são contribuintes estão dispensados até 31/12/2028, salvo se optarem pelo regime regular. O produtor rural pessoa física tem regra própria.
 
-A distribuição de lucros é isenta de IR para os sócios, diferente do pró-labore. Estruturar corretamente essa distribuição gera economia significativa.
+## Passo a passo
 
-## 4. Benefícios fiscais setoriais
+1. Confira com a equipe contábil se a sua atividade e o seu faturamento exigem o cadastro.
+2. Entre no Portal de Serviços da Receita Federal com a conta gov.br.
+3. Abra o serviço "CNPJ Pessoa Física com Atividade Econômica".
+4. Preencha os dados da atividade e envie o pedido.
+5. Depois do CNPJ, veja com a prefeitura se o cadastro municipal de autônomo também precisa ser atualizado.
 
-Existem dezenas de incentivos fiscais por setor e região. Verificar quais se aplicam ao seu negócio pode gerar economia imediata.
+## Prazos
 
-## 5. Revisão de classificações fiscais
+- Desde 30/11/2026: cadastro disponível, de forma voluntária.
+- 01/01/2027: início da obrigatoriedade do CNPJ e da emissão de documentos fiscais para quem é contribuinte.
+- Até 31/12/2028: dispensa para nanoempreendedores e não contribuintes.
 
-Produtos e serviços com NCM ou CNAE incorretos geram tributação maior que o necessário. Uma revisão pode gerar créditos retroativos.
+## Erros comuns
+
+- Achar que o cadastro abre uma empresa ou um MEI. Não abre.
+- Achar que muda o Imposto de Renda da pessoa física. O cadastro, sozinho, não altera o IRPF.
+- Deixar para janeiro e ficar sem conseguir emitir documento fiscal.
+
+## Perguntas frequentes
+
+### Vou virar pessoa jurídica?
+
+Não. A Receita Federal informa que a inscrição não transforma a pessoa física em pessoa jurídica.
+
+### Tem custo?
+
+A inscrição no CNPJ para pessoa física é gratuita.
         `.trim(),
     },
     {
-        id: 'esocial-checklist',
-        category: 'Departamento Pessoal',
-        title: 'eSocial: Checklist completo para sua empresa',
-        description: 'Confira o checklist completo para garantir que sua empresa esteja 100% em dia com as obrigações do eSocial.',
-        date: '04/01/2025',
-        readTime: '6 min',
-        image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=500&fit=crop',
+        id: 'mei-novo-teto-110-mil-2027',
+        category: 'MEI e Simples Nacional',
+        title: 'MEI: teto de faturamento sobe para R$ 110 mil em 2027',
+        description: 'Nova lei aumenta o limite do MEI, permite até dois empregados e perdoa dívidas federais antigas de quem pagar o DAS em dia.',
+        date: '01/12/2026',
+        readTime: '4 min',
+        image: '/blog/imagens/mei-maquininha-cartao.webp',
+        credito: { autor: 'Obsahovka', link: 'https://pixabay.com/pt/photos/frota-registros-eletr%C3%B4nicos-vendas-4762567/', fonte: 'Pixabay' },
         featured: false,
-        author: 'Juliana Martins',
-        authorRole: 'Gerente de Departamento Pessoal',
-        authorAvatar: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=80&h=80&fit=crop&crop=face',
+        fontes: [
+            { titulo: 'Planalto — Lula sanciona lei que amplia benefícios para MEIs', url: 'https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/10/lula-sanciona-lei-que-amplia-beneficios-para-meis-e-envia-ao-congresso-pec-sobre-tarifa-zero-no-transporte-coletivo', consultadoEm: '01/12/2026' },
+            { titulo: 'Ministério do Empreendedorismo — Sancionada lei que amplia medidas para MEIs', url: 'https://www.gov.br/memp/pt-br/assuntos/noticias/lula-sanciona-lei-que-amplia-beneficios-para-meis-e-envia-ao-congresso-pec-sobre-tarifa-zero-no-transporte-coletivo', consultadoEm: '01/12/2026' },
+            { titulo: 'Câmara dos Deputados — Sancionada lei que reajusta limite de enquadramento de MEIs', url: 'https://www.camara.leg.br/radio/radioagencia/1312940-sancionada-lei-que-reajusta-limite-de-enquadramento-de-meis-e-perdoa-dividas-dos-microempreendedores', consultadoEm: '01/12/2026' },
+        ],
         content: `
-O eSocial centralizou as obrigações trabalhistas, previdenciárias e fiscais das empresas. 
-Manter-se em dia evita multas e complicações com a Receita Federal e o Ministério do Trabalho.
+## Em resumo
 
-## Obrigações mensais do eSocial
+- O limite de faturamento do MEI passa de R$ 81 mil para R$ 110 mil por ano em 2027 e para R$ 140 mil em 2028.
+- O MEI poderá ter até dois empregados.
+- Dívidas federais do MEI vencidas até 13/10/2026 serão perdoadas, desde que o DAS seja pago em dia nos seis meses seguintes.
+- As regras vêm da Lei Complementar 238/2026, sancionada em 21/10/2026.
 
-- S-1200: Remuneração de trabalhadores
-- S-1210: Pagamentos de rendimentos do trabalho
-- S-1300: Contribuição sindical patronal
+## Para quem é
 
-## Obrigações por evento
+Microempreendedores individuais (MEI) e quem pensa em abrir um MEI em 2027.
 
-- S-2200: Cadastramento inicial do vínculo
-- S-2206: Alteração de contrato de trabalho
-- S-2230: Afastamento temporário
-- S-2299: Desligamento
+## O que muda
 
-## Prazos importantes
+### Limite de faturamento
 
-Os eventos periódicos devem ser enviados até o dia 15 do mês seguinte. Já os eventos não periódicos têm prazo específico para cada tipo de ocorrência.
+- 2026: continua R$ 81 mil por ano.
+- 2027: R$ 110 mil por ano.
+- 2028: R$ 140 mil por ano.
 
-## Penalidades por descumprimento
+### Empregados
 
-O não envio ou envio incorreto das informações pode gerar multas de R$ 402,53 a R$ 4.025,33 por trabalhador não informado.
-        `.trim(),
-    },
-    {
-        id: 'gestao-financeira-pme',
-        category: 'Gestão Empresarial',
-        title: 'Gestão financeira para pequenas e médias empresas',
-        description: 'Os principais indicadores financeiros que todo empresário precisa acompanhar para tomar decisões assertivas.',
-        date: '28/12/2024',
-        readTime: '8 min',
-        image: 'https://images.unsplash.com/photo-1551135049-8a33b5883817?w=800&h=500&fit=crop',
-        featured: false,
-        author: 'Dra. Fernanda Costa',
-        authorRole: 'Contadora e Consultora',
-        authorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face',
-        content: `
-A gestão financeira eficiente é o que separa empresas que crescem das que fecham nos primeiros anos. 
-Conheça os indicadores essenciais para monitorar sua empresa.
+O MEI poderá contratar até dois empregados, cada um recebendo um salário mínimo ou o piso da categoria.
 
-## Fluxo de caixa
+### Perdão de dívidas
 
-O fluxo de caixa mostra todas as entradas e saídas de dinheiro da empresa. Monitorá-lo diariamente evita surpresas e permite planejamento.
+As dívidas federais do MEI vencidas até 13/10/2026 serão perdoadas. A medida vale a partir de 01/01/2027, e para manter o benefício é preciso pagar o DAS em dia nos seis meses seguintes.
 
-## Capital de giro
+## Passo a passo
 
-O capital de giro é o dinheiro disponível para manter a operação do dia a dia. Sua fórmula básica: Ativo Circulante - Passivo Circulante.
+1. Confira quanto você faturou em 2026: o limite deste ano ainda é R$ 81 mil.
+2. Se tiver DAS atrasado, fale com a equipe contábil para organizar os pagamentos a partir de janeiro.
+3. Planeje 2027 já considerando o novo limite de R$ 110 mil.
+4. Se pensa em contratar, veja com a gente o custo de um ou dois empregados.
 
-## Margem de lucro
+## Erros comuns
 
-Existem três tipos: bruta, operacional e líquida. Cada uma revela um aspecto diferente da saúde financeira do negócio.
+- Achar que o novo limite já vale para 2026.
+- Perder o perdão das dívidas por atrasar o DAS no primeiro semestre de 2027.
 
-## Ponto de equilíbrio
+## Perguntas frequentes
 
-O ponto de equilíbrio indica o faturamento mínimo necessário para cobrir todos os custos sem gerar prejuízo.
-        `.trim(),
-    },
-    {
-        id: 'abertura-empresa-passo-a-passo',
-        category: 'Empreendedorismo',
-        title: 'Como abrir uma empresa: guia passo a passo em 2025',
-        description: 'Tudo que você precisa saber para abrir sua empresa corretamente, escolher o regime tributário ideal e evitar erros comuns.',
-        date: '20/12/2024',
-        readTime: '10 min',
-        image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=500&fit=crop',
-        featured: false,
-        author: 'Rafael Nunes',
-        authorRole: 'Especialista em Legalização',
-        authorAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face',
-        content: `
-Abrir uma empresa pode parecer complicado, mas com as orientações certas o processo é mais simples do que parece. 
-Confira nosso guia atualizado para 2025.
+### Quem faturou mais de R$ 81 mil em 2026 pode continuar MEI?
 
-## Passo 1: Escolha o tipo jurídico
+O novo limite só vale a partir de 2027. Quem passou do limite de 2026 deve falar com a equipe contábil antes da declaração anual.
 
-MEI, ME, EPP, LTDA ou SA — cada formato tem características específicas de tributação, responsabilidade e obrigações.
+### Preciso pedir o perdão das dívidas?
 
-## Passo 2: Defina a atividade (CNAE)
-
-O Código Nacional de Atividade Econômica define o que sua empresa pode fazer e impacta diretamente na tributação.
-
-## Passo 3: Escolha o regime tributário
-
-Simples Nacional é a opção mais comum para quem está começando, mas nem sempre é a mais vantajosa. Faça simulações antes de decidir.
-
-## Passo 4: Registre a empresa
-
-O processo envolve Junta Comercial, Receita Federal, Prefeitura e, dependendo da atividade, outros órgãos reguladores.
-
-## Passo 5: Obtenha licenças e alvarás
-
-Alvará de funcionamento, vigilância sanitária, corpo de bombeiros — cada atividade tem suas exigências específicas.
-        `.trim(),
-    },
-    {
-        id: 'produtor-rural-obrigacoes',
-        category: 'Agronegócio',
-        title: 'Obrigações fiscais do produtor rural em 2025',
-        description: 'Guia completo sobre ITR, DAE, CAFIR e todas as obrigações fiscais específicas para produtores rurais.',
-        date: '15/12/2024',
-        readTime: '6 min',
-        image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&h=500&fit=crop',
-        featured: false,
-        author: 'Dr. Domingos Santos',
-        authorRole: 'Contador e Sócio Fundador',
-        authorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face',
-        content: `
-O produtor rural tem obrigações fiscais específicas que diferem das empresas urbanas. 
-Conhecê-las é fundamental para evitar multas e aproveitar benefícios do setor.
-
-## ITR — Imposto Territorial Rural
-
-O ITR é de declaração obrigatória anual para todo imóvel rural. A alíquota varia conforme o grau de utilização e o tamanho da propriedade.
-
-## DAE — Documento de Arrecadação do eSocial
-
-Produtores rurais pessoa física que contratam trabalhadores precisam recolher contribuições previdenciárias via DAE.
-
-## CAFIR — Cadastro de Imóveis Rurais
-
-Todo imóvel rural deve estar cadastrado no CAFIR da Receita Federal, com informações atualizadas sobre área, localização e proprietário.
-
-## Benefícios fiscais do agronegócio
-
-O setor rural tem diversas isenções e reduções de alíquotas. Conhecê-las pode gerar economia significativa no pagamento de impostos.
+A lei prevê o perdão das dívidas vencidas até 13/10/2026, com a condição de manter o DAS em dia por seis meses. Confira com a equipe como fica o seu caso.
         `.trim(),
     },
 ]

@@ -1,0 +1,55 @@
+[
+  {
+    "arquivo": "simples-ibs-cbs-calculadora.webp",
+    "categoria": "Reforma Tributária",
+    "palavrasChave": [
+      "impostos",
+      "calculadora",
+      "simples nacional",
+      "ibs",
+      "cbs"
+    ],
+    "alt": "Calculadora, caneta e planilhas sobre a mesa",
+    "credito": {
+      "autor": "stevepb",
+      "link": "https://pixabay.com/pt/photos/calculadora-c%C3%A1lculo-seguro-finan%C3%A7a-385506/",
+      "fonte": "Pixabay",
+      "licenca": "Pixabay Content License"
+    }
+  },
+  {
+    "arquivo": "cnpj-pessoa-fisica-casa-chaves.webp",
+    "categoria": "Reforma Tributária",
+    "palavrasChave": [
+      "imóveis",
+      "aluguel",
+      "locador",
+      "cnpj",
+      "pessoa física"
+    ],
+    "alt": "Miniatura de casa de madeira com contrato e chaves",
+    "credito": {
+      "autor": "OleksandrPidvalnyi",
+      "link": "https://pixabay.com/pt/photos/im%C3%B3veis-casa-pr%C3%B3pria-compra-de-casa-6688945/",
+      "fonte": "Pixabay",
+      "licenca": "Pixabay Content License"
+    }
+  },
+  {
+    "arquivo": "mei-maquininha-cartao.webp",
+    "categoria": "MEI e Simples Nacional",
+    "palavrasChave": [
+      "mei",
+      "vendas",
+      "comércio",
+      "faturamento"
+    ],
+    "alt": "Maquininha de cartão e caixa com dinheiro",
+    "credito": {
+      "autor": "Obsahovka",
+      "link": "https://pixabay.com/pt/photos/frota-registros-eletr%C3%B4nicos-vendas-4762567/",
+      "fonte": "Pixabay",
+      "licenca": "Pixabay Content License"
+    }
+  }
+]
