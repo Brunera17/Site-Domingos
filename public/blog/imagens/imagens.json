@@ -51,5 +51,35 @@
       "fonte": "Pixabay",
       "licenca": "Pixabay Content License"
     }
+  },
+  {
+    "arquivo": "escritorio-equipe.webp",
+    "categoria": "Geral",
+    "palavrasChave": [],
+    "alt": "Equipe da Domingos Assessoria reunida em frente ao escritório"
+  },
+  {
+    "arquivo": "escritorio-area-de-trabalho.webp",
+    "categoria": "Geral",
+    "palavrasChave": [],
+    "alt": "Área de trabalho do escritório com a equipe nos computadores"
+  },
+  {
+    "arquivo": "escritorio-recepcao.webp",
+    "categoria": "Geral",
+    "palavrasChave": [],
+    "alt": "Recepção do escritório da Domingos Assessoria"
+  },
+  {
+    "arquivo": "escritorio-lobby.webp",
+    "categoria": "Geral",
+    "palavrasChave": [],
+    "alt": "Lobby do escritório com a marca Domingos na parede"
+  },
+  {
+    "arquivo": "escritorio-nova-sede.webp",
+    "categoria": "Geral",
+    "palavrasChave": [],
+    "alt": "Projeto da nova sede da Domingos Assessoria"
   }
 ]

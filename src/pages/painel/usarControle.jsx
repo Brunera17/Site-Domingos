@@ -1,20 +1,19 @@
 // Carrega /api/painel/controle e oferece `acao()` para as seções do grupo
-// "Controle do blog". Sem o endpoint, as seções mostram "em construção".
+// "Controle do blog".
 
 import { useCallback, useEffect, useState } from "react";
 import { CircleDashed } from "lucide-react";
 import { Cartao } from "./componentes";
+import { chamarControle, estadoDaResposta, mensagemDeErro } from "./apiControle";
 
-export function EmConstrucao({ titulo = "Em construção" }) {
+export function EmConstrucao({ titulo = "Controle do blog indisponível", texto }) {
     return (
         <Cartao>
             <div className="flex items-start gap-3 text-sm text-zinc-300">
                 <CircleDashed className="text-amber-500 shrink-0 mt-0.5" size={18} />
                 <div>
                     <p className="font-semibold">{titulo}</p>
-                    <p className="text-zinc-400 mt-1">
-                        Esta área passa a funcionar quando o blog e a rotina automática forem ativados (Fase 4 do plano).
-                    </p>
+                    <p className="text-zinc-400 mt-1">{texto || "Não foi possível carregar agora. Tente atualizar a página."}</p>
                 </div>
             </div>
         </Cartao>
@@ -23,41 +22,34 @@ export function EmConstrucao({ titulo = "Em construção" }) {
 
 function useControle() {
     const [controle, setControle] = useState(null);
-    const [estado, setEstado] = useState("carregando"); // carregando | pronto | indisponivel
-    const [aviso, setAviso] = useState("");
+    const [estado, setEstado] = useState({ tipo: "carregando" });
+    const [aviso, setAviso] = useState(null);
 
-    const carregar = useCallback(async () => {
-        try {
-            const r = await fetch("/api/painel/controle", { credentials: "same-origin" });
-            if (!r.ok) throw new Error();
-            setControle(await r.json());
-            setEstado("pronto");
-        } catch {
-            setEstado("indisponivel");
-        }
+    const aplicar = useCallback((resposta) => {
+        if (resposta.ok) setControle(resposta.json);
+        setEstado(estadoDaResposta(resposta));
     }, []);
 
-    useEffect(() => {
-        carregar();
-    }, [carregar]);
+    const carregar = useCallback(async () => aplicar(await chamarControle()), [aplicar]);
 
+    useEffect(() => {
+        let ativo = true;
+        chamarControle().then((resposta) => ativo && aplicar(resposta));
+        return () => {
+            ativo = false;
+        };
+    }, [aplicar]);
+
+    // Executa uma ação; devolve o JSON de sucesso (ou null) e mostra o aviso.
     const acao = useCallback(
         async (corpo, confirmacao) => {
-            if (confirmacao && !window.confirm(confirmacao)) return;
-            setAviso("");
-            try {
-                const r = await fetch("/api/painel/controle", {
-                    method: "POST",
-                    credentials: "same-origin",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(corpo),
-                });
-                const json = await r.json().catch(() => ({}));
-                setAviso(r.ok ? json.mensagem || "Feito." : json.error || "Não foi possível concluir.");
-                if (r.ok) carregar();
-            } catch {
-                setAviso("Falha de conexão.");
-            }
+            if (confirmacao && !window.confirm(confirmacao)) return null;
+            setAviso({ tipo: "info", texto: "Enviando…" });
+            const { ok, json } = await chamarControle(corpo);
+            const avisos = json?.avisos?.length ? ` Avisos: ${json.avisos.join(" · ")}` : "";
+            setAviso(ok ? { tipo: "ok", texto: `${json.mensagem || "Feito."}${avisos}` } : { tipo: "erro", texto: mensagemDeErro(json) });
+            if (ok) carregar();
+            return ok ? json : null;
         },
         [carregar]
     );
@@ -65,13 +57,15 @@ function useControle() {
     return { controle, estado, aviso, acao };
 }
 
+const CORES_AVISO = { ok: "text-emerald-400", erro: "text-red-400", info: "text-zinc-400" };
+
 export function ComControle({ children }) {
     const ctx = useControle();
-    if (ctx.estado === "carregando") return <p className="text-zinc-400 text-sm">Carregando…</p>;
-    if (ctx.estado === "indisponivel") return <EmConstrucao />;
+    if (ctx.estado.tipo === "carregando") return <p className="text-zinc-400 text-sm">Carregando…</p>;
+    if (ctx.estado.tipo === "erro") return <EmConstrucao titulo={ctx.estado.titulo} texto={ctx.estado.texto} />;
     return (
         <div className="space-y-4">
-            {ctx.aviso && <p className="text-sm text-amber-400">{ctx.aviso}</p>}
+            {ctx.aviso && <p className={`text-sm ${CORES_AVISO[ctx.aviso.tipo]}`} role="status">{ctx.aviso.texto}</p>}
             {children(ctx)}
         </div>
     );

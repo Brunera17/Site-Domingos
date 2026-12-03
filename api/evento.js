@@ -8,6 +8,7 @@ import { excedeuLimite } from './_lib/seguranca.js'
 //   sessao   → primeira página da visita (região, aparelho, origem, horário)
 //   pagina   → cada página vista
 //   whatsapp / telefone / email → clique num botão de contato
+//   leitura  → leitura completa de um artigo do blog (75% do texto e 30 s)
 const CLIQUES = new Set(['whatsapp', 'telefone', 'email'])
 
 export default async function handler(req, res) {
@@ -41,9 +42,16 @@ export default async function handler(req, res) {
             `hora:${horaLocal()}`,
         )
         if (caminho) campos.push(`entrada:${caminho}`)
+        // Quem entrou no site por um artigo do blog: de onde veio.
+        const artigo = caminho?.match(/^\/blog\/([a-z0-9-]+)$/)?.[1]
+        if (artigo) campos.push(`blog_origem:${artigo}|${fonte}`)
         extras = comandoCoordenada(local.cidade, local.coord)
     } else if (tipo === 'pagina' && caminho) {
         campos.push('t:paginas', `pagina:${caminho}`)
+    } else if (tipo === 'leitura') {
+        // normalizarPagina só devolve /blog/<slug> de artigos que existem.
+        const artigo = caminho?.match(/^\/blog\/([a-z0-9-]+)$/)?.[1]
+        if (artigo) campos.push(`blog_leitura:${artigo}`)
     } else if (CLIQUES.has(tipo)) {
         campos.push(...camposDeContato(tipo, localDaRequisicao(req.headers)))
         if (caminho) campos.push(`clique_pagina:${caminho}`)

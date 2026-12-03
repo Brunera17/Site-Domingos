@@ -123,3 +123,36 @@ function ativarCliques() {
         { capture: true }
     )
 }
+
+// Leitura completa de um artigo do blog: a pessoa rolou até 75% do texto e
+// ficou pelo menos 30 segundos na página. Conta uma vez por visita ao artigo.
+// Devolve uma função que desliga a observação (para usar no useEffect).
+export function observarLeitura(caminho, elemento, { segundos = 30, fracao = 0.75 } = {}) {
+    if (desligado(caminho) || !elemento || typeof window === 'undefined') return () => {}
+    let tempoOk = false
+    let rolagemOk = false
+    let enviado = false
+    const tentar = () => {
+        if (enviado || !tempoOk || !rolagemOk) return
+        enviado = true
+        enviar({ tipo: 'leitura', pagina: caminho })
+    }
+    const aoRolar = () => {
+        const r = elemento.getBoundingClientRect()
+        const lido = window.innerHeight - r.top
+        if (r.height > 0 && lido / r.height >= fracao) {
+            rolagemOk = true
+            tentar()
+        }
+    }
+    const timer = setTimeout(() => {
+        tempoOk = true
+        tentar()
+    }, segundos * 1000)
+    window.addEventListener('scroll', aoRolar, { passive: true })
+    aoRolar()
+    return () => {
+        clearTimeout(timer)
+        window.removeEventListener('scroll', aoRolar)
+    }
+}

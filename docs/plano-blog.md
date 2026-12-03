@@ -1,7 +1,7 @@
 # Plano de implementação: Blog com artigos recorrentes + Painel de Controle
 
-Status: Fases 1 e 2 concluídas, Fase 3 configurada; protótipo do painel (Fase 4) só com dados de exemplo.
-Data: 01/12/2026
+Status: Fases 1 e 2 concluídas, Fase 3 configurada, Fase 4 implementada (o controle passa a funcionar quando `GITHUB_TOKEN_BLOG` estiver na Vercel).
+Data: 03/12/2026
 
 ## 1. Objetivo
 
@@ -276,7 +276,7 @@ Endpoints novos:
 
 | Rota | Autenticação | Uso |
 |---|---|---|
-| `GET /api/painel/blog` | cookie do painel | dados da seção Blog |
+| `GET /api/painel/dados` (campo `blog`) | cookie do painel | dados da seção Blog (sem endpoint separado) |
 | `GET /api/painel/controle` | cookie do painel | fila, publicados, pauta, rotina (via GitHub) |
 | `POST /api/painel/controle` | cookie do painel + rate limit + confirmação do lado do cliente | publicar, pedir ajuste, recusar, despublicar, editar pauta |
 | `GET /api/blog/resumo` | `Authorization: Bearer ROTINA_BLOG_TOKEN` | resumo agregado (90 dias) para a rotina; somente leitura, sem cidades |
@@ -286,7 +286,7 @@ Novas variáveis na Vercel:
 | Variável | Conteúdo |
 |---|---|
 | `GITHUB_TOKEN_BLOG` | token *fine-grained* restrito a `brunera17/site-domingos`, permissões **Contents: read/write** e **Pull requests: read/write**, com validade de 1 ano |
-| `GITHUB_REPO` | `brunera17/site-domingos` |
+| `GITHUB_REPO` | opcional; padrão `Brunera17/Site-Domingos` |
 | `ROTINA_BLOG_TOKEN` | segredo aleatório, também cadastrado como credencial do ambiente da rotina |
 | `PIXABAY_API_KEY` | chave da API do Pixabay, usada só pelo servidor para a busca de imagens no painel (ver 4.4c) |
 
@@ -295,6 +295,13 @@ Segurança do controle:
 - O merge só acontece com a CI verde.
 - Toda escrita usa o rate limit que já existe (`excedeuLimite`) e fica no registro de segurança.
 - Recomendado: proteção de branch na `main` exigindo a CI, o que vale também para merges feitos pelo painel.
+
+#### 4.9 Como ficou implementado (03/12/2026)
+- Servidor: `api/painel/controle.js` (GET com fila, publicados, pauta, rotina e biblioteca de imagens; `?editar=pr:N|slug` para o editor; POST com as ações), `api/_lib/blogControle.js` (regras), `api/_lib/github.js` (cliente REST, mais GraphQL só para tirar o PR do rascunho), `api/_lib/blogMetricas.js` (seção Blog) e `api/blog/resumo.js` (resumo para a rotina).
+- Métricas novas: evento `leitura` (30 s na página e 75% do texto rolado) e origem da visita por artigo.
+- Sem `GITHUB_TOKEN_BLOG`, as telas de controle mostram o aviso "Controle do blog não configurado" e a análise continua funcionando.
+- Textos do painel vão em PR com a label `blog-auto` e a marca `<!-- origem: painel -->`; publicar exige a CI verde e faz *squash merge*.
+- Imagens: biblioteca do site, busca no Pixabay ou envio do computador (até 3 MB, convertido para WebP 1200×630).
 
 ### Fase 5 — Lançamento
 
