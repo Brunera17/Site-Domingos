@@ -183,7 +183,7 @@ O escritório já produz o **Radar da Reforma Tributária**, e terá outros rada
 
 1. Ler `GUIA-EDITORIAL.md`, `MODELO.md`, `pauta.json` e a lista de posts publicados.
 1b. Ler as edições do **Radar da Reforma Tributária** dos últimos 7 dias e atualizar a pauta conforme a seção 4.3b: incluir temas novos com `origem: "radar"`, promover para `fila` os que estavam `aguardando-confirmacao` e já têm ato oficial, e criar itens `atualizacao` quando um prazo de artigo publicado mudar.
-2. Ler o resumo de desempenho (`GET https://domingosassessoria.com.br/api/blog/resumo`, ver 4.4 do painel) para pesar a escolha. Por exemplo: priorizar categorias que geram contato e evitar temas que não tiveram leitura.
+2. Ler o resumo de desempenho (`GET https://www.domingosassessoria.com.br/api/blog/resumo`, ver 4.4 do painel) para pesar a escolha. Por exemplo: priorizar categorias que geram contato e evitar temas que não tiveram leitura.
 3. Escolher o próximo tema `fila` de maior prioridade (prazos próximos do Radar primeiro). Se a fila estiver vazia, propor um tema do calendário fiscal do mês seguinte e marcar `"origem": "rotina"`.
 4. Pesquisar só em fontes oficiais e registrar cada uma em `fontes` com a data da consulta.
 5. Escrever o Markdown, gerar a capa e atualizar `pauta.json` (status `em-producao`, slug).

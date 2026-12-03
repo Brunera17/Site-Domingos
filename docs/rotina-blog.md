@@ -42,7 +42,7 @@ A rotina **nunca** faz merge, nunca publica e nunca mexe em arquivos fora de
 ## 3. Escolher o tema
 
 1. Primeiro, temas `atualizacao`. Depois, temas `fila` por prioridade (`alta` → `media` → `baixa`) e, dentro da mesma prioridade, pelo prazo mais próximo.
-2. Consulte o desempenho dos artigos com `curl -s https://domingosassessoria.com.br/api/blog/resumo` (exatamente assim, sem pipes nem outras opções). A senha não aparece no comando: o ambiente acrescenta o cabeçalho `Authorization` sozinho, a partir do segredo de rede cadastrado para esse domínio.
+2. Consulte o desempenho dos artigos com `curl -s https://www.domingosassessoria.com.br/api/blog/resumo` (exatamente assim, sem pipes nem outras opções). A senha não aparece no comando: o ambiente acrescenta o cabeçalho `Authorization` sozinho, a partir do segredo de rede cadastrado para esse domínio.
    - A resposta traz, dos últimos 90 dias, os totais, as categorias ordenadas por contatos e vistas, os números de cada artigo e os artigos sem leitura.
    - Use esses números só para **desempatar** temas da mesma prioridade, priorizando as categorias que geram mais contatos. Prazo e prioridade continuam valendo antes.
    - Um artigo antigo com muitas vistas e nenhuma leitura é um bom candidato a tema `atualizacao`. Registre isso no resumo da execução, mas não crie o tema sozinho.
