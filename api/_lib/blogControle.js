@@ -401,8 +401,12 @@ export async function publicar({ pr }) {
     const p = await prDoBlogAberto(pr)
     const ci = await github.statusCi(p.head.sha)
     if (ci !== 'ok') throw new ErroControle(409, ci === 'rodando' ? 'As verificações ainda estão rodando. Tente em alguns minutos.' : 'As verificações falharam: corrija antes de publicar.')
+    const data = (await artigoDoPr(p).catch(() => null))?.artigo?.publicadoEm
     if (p.draft) await github.marcarPronto(p.node_id)
     await github.merge(p.number, p.head.sha)
+    if (data && data > hojeBrasilia()) {
+        return { mensagem: `Aprovado e agendado: o artigo aparece no site em ${data.split('-').reverse().join('/')}.` }
+    }
     return { mensagem: 'Publicado. O site atualiza em alguns minutos.' }
 }
 
@@ -475,7 +479,7 @@ export async function acaoPauta({ acao, id, tema, categoria, slug }) {
         const t = p.temas.find((x) => x.id === id)
         if (!t) throw new ErroControle(404, 'Tema não encontrado.')
         if (acao === 'descartar') {
-            if (t.status !== 'fila') throw new ErroControle(409, 'Só dá para descartar temas que estão na fila.')
+            if (!['fila', 'atualizacao'].includes(t.status)) throw new ErroControle(409, 'Só dá para descartar temas na fila ou pedidos de atualização.')
             t.status = 'descartado'
             return
         }
