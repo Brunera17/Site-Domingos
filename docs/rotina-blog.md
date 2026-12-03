@@ -42,7 +42,11 @@ A rotina **nunca** faz merge, nunca publica e nunca mexe em arquivos fora de
 ## 3. Escolher o tema
 
 1. Primeiro, temas `atualizacao`. Depois, temas `fila` por prioridade (`alta` → `media` → `baixa`) e, dentro da mesma prioridade, pelo prazo mais próximo.
-2. Se existir `GET https://domingosassessoria.com.br/api/blog/resumo` (Fase 4 do plano), use os números para desempatar: categorias que geram contato primeiro. Se não existir, ignore.
+2. Consulte o desempenho dos artigos com `curl -s https://domingosassessoria.com.br/api/blog/resumo` (exatamente assim, sem pipes nem outras opções). A senha não aparece no comando: o ambiente acrescenta o cabeçalho `Authorization` sozinho, a partir do segredo de rede cadastrado para esse domínio.
+   - A resposta traz, dos últimos 90 dias, os totais, as categorias ordenadas por contatos e vistas, os números de cada artigo e os artigos sem leitura.
+   - Use esses números só para **desempatar** temas da mesma prioridade, priorizando as categorias que geram mais contatos. Prazo e prioridade continuam valendo antes.
+   - Um artigo antigo com muitas vistas e nenhuma leitura é um bom candidato a tema `atualizacao`. Registre isso no resumo da execução, mas não crie o tema sozinho.
+   - Se a resposta for 401, 403, 429 ou a rede recusar, siga sem os números e diga no resumo da execução que o desempenho não estava disponível.
 3. Se a fila estiver vazia, proponha um tema do calendário fiscal do mês seguinte, com `origem: "rotina"`.
 4. Crie o branch de trabalho a partir de `origin/main`: `git checkout -b blog/<data-da-execução>-<slug>` (ex.: `blog/2026-12-08-simples-fim-regime-caixa`). Um branch por execução; nunca reaproveite branch de execução anterior. Se a execução só mexer na pauta, use `blog/<data-da-execução>-pauta`.
 5. Marque o tema escolhido como `em-producao` na pauta.
