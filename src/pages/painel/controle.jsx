@@ -357,6 +357,7 @@ const STATUS_PAUTA = {
     "aguardando-confirmacao": ["Aguardando ato oficial", "ambar"],
     publicado: ["Publicado", "verde"],
     descartado: ["Descartado", "vermelho"],
+    atualizacao: ["Atualizar artigo", "ambar"],
 };
 const PRIORIDADES = { alta: "Alta", media: "Média", baixa: "Baixa" };
 
@@ -423,15 +424,16 @@ export function Pauta() {
                     <Cartao titulo="Pauta">
                         <ul className="divide-y divide-zinc-800">
                             {controle.pauta.map((p, i) => {
-                                const [rotulo, cor] = STATUS_PAUTA[p.status];
+                                const [rotulo, cor] = STATUS_PAUTA[p.status] || [p.status, "zinc"];
                                 const naFila = p.status === "fila";
+                                const descartavel = naFila || p.status === "atualizacao";
                                 return (
                                     <li key={p.id} className="flex flex-wrap items-center gap-3 py-3">
                                         <span className="text-zinc-500 text-sm tabular-nums w-6">{i + 1}.</span>
                                         <div className="flex-1 min-w-[200px]">
                                             <p className="text-sm">{p.tema}</p>
                                             <p className="text-xs text-zinc-500 mt-0.5">
-                                                {p.categoria} · prioridade {PRIORIDADES[p.prioridade].toLowerCase()}
+                                                {p.categoria} · prioridade {(PRIORIDADES[p.prioridade] || p.prioridade || "—").toLowerCase()}
                                                 {p.radar?.prazo && <span className="text-amber-400"> · prazo {p.radar.prazo}</span>}
                                             </p>
                                             <p className="text-xs text-zinc-500 mt-1 flex flex-wrap items-center gap-2">
@@ -447,7 +449,7 @@ export function Pauta() {
                                             <button disabled={!naFila} onClick={() => acao({ acao: "descer", id: p.id })} className="p-1.5 rounded text-zinc-400 hover:bg-zinc-800 disabled:opacity-20" aria-label="Descer">
                                                 <ArrowDown size={16} />
                                             </button>
-                                            <button disabled={!naFila} onClick={() => acao({ acao: "descartar", id: p.id }, `Descartar o tema "${p.tema}"?`)} className="p-1.5 rounded text-red-400 hover:bg-red-500/10 disabled:opacity-20" aria-label="Descartar">
+                                            <button disabled={!descartavel} onClick={() => acao({ acao: "descartar", id: p.id }, `Descartar o tema "${p.tema}"?`)} className="p-1.5 rounded text-red-400 hover:bg-red-500/10 disabled:opacity-20" aria-label="Descartar">
                                                 <Trash2 size={16} />
                                             </button>
                                         </div>

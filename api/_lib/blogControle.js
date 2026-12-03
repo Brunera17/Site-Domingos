@@ -479,7 +479,7 @@ export async function acaoPauta({ acao, id, tema, categoria, slug }) {
         const t = p.temas.find((x) => x.id === id)
         if (!t) throw new ErroControle(404, 'Tema não encontrado.')
         if (acao === 'descartar') {
-            if (t.status !== 'fila') throw new ErroControle(409, 'Só dá para descartar temas que estão na fila.')
+            if (!['fila', 'atualizacao'].includes(t.status)) throw new ErroControle(409, 'Só dá para descartar temas na fila ou pedidos de atualização.')
             t.status = 'descartado'
             return
         }
