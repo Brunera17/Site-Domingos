@@ -50,6 +50,8 @@ A rotina **nunca** faz merge, nunca publica e nunca mexe em arquivos fora de
 ## 4. Pesquisar e escrever
 
 1. Confirme cada fato, prazo e valor **na fonte oficial** (domínios `gov.br`, `leg.br`, `jus.br`, `mp.br`). Use a busca na web só para chegar às fontes oficiais.
+   - Abra as fontes com `curl -sL -A "Mozilla/5.0" <url>` no terminal. O leitor de páginas (WebFetch) não passa pela rede do ambiente e falha nos sites do governo. Hosts liberados: `www.gov.br`, `www8.receita.fazenda.gov.br`, `normas.receita.fazenda.gov.br`, `www.planalto.gov.br`, `www.in.gov.br` e `www.cgibs.gov.br`. O Planalto costuma não responder fora do Brasil; nesse caso use a mesma norma publicada no DOU (`www.in.gov.br`) ou na Receita.
+   - Se a fonte oficial existe mas a rede não deixa abrir, **não mexa na pauta** e encerre sem PR. No resumo, diga qual host falhou.
 2. Se não achar fonte oficial para o ponto principal, **não escreva**: volte o tema para `aguardando-confirmacao` com o motivo em `observacoes` e encerre (sem PR; diga no resumo).
 3. Escreva `content/blog/<publicadoEm>-<slug>.md` seguindo `_MODELO.md` e o guia (estrutura, tom, 700 a 1.400 palavras, sem campo de autor).
    - `publicadoEm`: a data da execução + 7 dias (dá uma semana para a revisão). Se o prazo do tema vencer antes disso, use a data da execução + 2 dias e destaque a urgência no PR. Nunca uma data passada.
