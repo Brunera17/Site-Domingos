@@ -2,6 +2,15 @@
   "_sobre": "Fila de temas do blog. A rotina escreve o próximo tema 'fila' de maior prioridade (prazos próximos primeiro). Regras em content/blog/_GUIA-EDITORIAL.md. Status: fila, aguardando-confirmacao, em-producao, publicado, descartado, atualizacao. Origem: equipe, radar, rotina.",
   "temas": [
     {
+      "id": "atualizar-simples-nacional-fim-regime-de-caixa-8ifgq",
+      "tema": "Atualizar: Simples Nacional: regime de caixa acaba e o que falta receber entra no DAS de dezembro",
+      "categoria": "MEI e Simples Nacional",
+      "prioridade": "alta",
+      "status": "atualizacao",
+      "origem": "equipe",
+      "slug": "simples-nacional-fim-regime-de-caixa"
+    },
+    {
       "id": "simples-desistencia-ibs-cbs",
       "tema": "Simples Nacional: prazo para desistir do IBS e da CBS fora do DAS",
       "categoria": "Reforma Tributária",
@@ -9,7 +18,12 @@
       "status": "publicado",
       "slug": "simples-nacional-desistir-ibs-cbs-fora-do-das",
       "origem": "radar",
-      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "oficial", "prazo": "2026-12-20" }
+      "radar": {
+        "area": "REFORMA_TRIBUTARIA",
+        "edicao": "2026-12-01",
+        "confirmacao": "oficial",
+        "prazo": "2026-12-20"
+      }
     },
     {
       "id": "cnpj-pessoa-fisica",
@@ -19,7 +33,12 @@
       "status": "publicado",
       "slug": "cnpj-pessoa-fisica-autonomos-locadores-2027",
       "origem": "radar",
-      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "oficial", "prazo": "2027-01-01" },
+      "radar": {
+        "area": "REFORMA_TRIBUTARIA",
+        "edicao": "2026-12-01",
+        "confirmacao": "oficial",
+        "prazo": "2027-01-01"
+      },
       "observacoes": "No Radar como confirmação secundária; atos oficiais conferidos na Receita Federal e no Ministério da Fazenda."
     },
     {
@@ -30,7 +49,12 @@
       "status": "publicado",
       "slug": "mei-novo-teto-110-mil-2027",
       "origem": "radar",
-      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "oficial", "prazo": "2027-01-01" },
+      "radar": {
+        "area": "REFORMA_TRIBUTARIA",
+        "edicao": "2026-12-01",
+        "confirmacao": "oficial",
+        "prazo": "2027-01-01"
+      },
       "observacoes": "Conferir o texto publicado da LC 238/2026 antes do lançamento."
     },
     {
@@ -41,7 +65,12 @@
       "status": "em-producao",
       "slug": "simples-nacional-fim-regime-de-caixa",
       "origem": "radar",
-      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "a-verificar", "prazo": "2026-12-20" },
+      "radar": {
+        "area": "REFORMA_TRIBUTARIA",
+        "edicao": "2026-12-01",
+        "confirmacao": "a-verificar",
+        "prazo": "2026-12-20"
+      },
       "observacoes": "Resolução CGSN 196/2026: reconhecimento de receita pelo faturamento e transição do regime de caixa. Conferir no Portal do Simples Nacional."
     },
     {
@@ -51,7 +80,12 @@
       "prioridade": "alta",
       "status": "fila",
       "origem": "radar",
-      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "a-verificar", "prazo": "2027-01-01" }
+      "radar": {
+        "area": "REFORMA_TRIBUTARIA",
+        "edicao": "2026-12-01",
+        "confirmacao": "a-verificar",
+        "prazo": "2027-01-01"
+      }
     },
     {
       "id": "imposto-seletivo-2027",
@@ -60,7 +94,12 @@
       "prioridade": "baixa",
       "status": "fila",
       "origem": "radar",
-      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "a-verificar", "prazo": "2027-02-02" },
+      "radar": {
+        "area": "REFORMA_TRIBUTARIA",
+        "edicao": "2026-12-01",
+        "confirmacao": "a-verificar",
+        "prazo": "2027-02-02"
+      },
       "observacoes": "MP 1.399/2026. Só vale artigo se houver impacto claro para os clientes do escritório."
     },
     {
@@ -70,7 +109,12 @@
       "prioridade": "media",
       "status": "aguardando-confirmacao",
       "origem": "radar",
-      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "secundaria", "prazo": "2026-12-15" },
+      "radar": {
+        "area": "REFORMA_TRIBUTARIA",
+        "edicao": "2026-12-01",
+        "confirmacao": "secundaria",
+        "prazo": "2026-12-15"
+      },
       "observacoes": "Esperar a resolução do Senado (ou o prazo vencer) antes de escrever."
     },
     {
@@ -80,7 +124,12 @@
       "prioridade": "media",
       "status": "aguardando-confirmacao",
       "origem": "radar",
-      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "projecao", "prazo": "2026-12-31" },
+      "radar": {
+        "area": "REFORMA_TRIBUTARIA",
+        "edicao": "2026-12-01",
+        "confirmacao": "projecao",
+        "prazo": "2026-12-31"
+      },
       "observacoes": "No Radar é leitura doutrinária a validar. Só escrever com orientação oficial."
     },
     {
@@ -90,7 +139,11 @@
       "prioridade": "baixa",
       "status": "descartado",
       "origem": "radar",
-      "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "secundaria" },
+      "radar": {
+        "area": "REFORMA_TRIBUTARIA",
+        "edicao": "2026-12-01",
+        "confirmacao": "secundaria"
+      },
       "observacoes": "Sem decisão do STF. Não publicar expectativa de adiamento; o calendário oficial continua valendo."
     }
   ]
