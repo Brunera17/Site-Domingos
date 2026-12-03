@@ -401,8 +401,12 @@ export async function publicar({ pr }) {
     const p = await prDoBlogAberto(pr)
     const ci = await github.statusCi(p.head.sha)
     if (ci !== 'ok') throw new ErroControle(409, ci === 'rodando' ? 'As verificações ainda estão rodando. Tente em alguns minutos.' : 'As verificações falharam: corrija antes de publicar.')
+    const data = (await artigoDoPr(p).catch(() => null))?.artigo?.publicadoEm
     if (p.draft) await github.marcarPronto(p.node_id)
     await github.merge(p.number, p.head.sha)
+    if (data && data > hojeBrasilia()) {
+        return { mensagem: `Aprovado e agendado: o artigo aparece no site em ${data.split('-').reverse().join('/')}.` }
+    }
     return { mensagem: 'Publicado. O site atualiza em alguns minutos.' }
 }
 

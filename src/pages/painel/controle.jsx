@@ -274,7 +274,12 @@ function LinhaPublicado({ p, acao, imagens }) {
                     {p.titulo} <ExternalLink size={12} className="text-zinc-500" />
                 </a>
                 <p className="text-xs text-zinc-500 mt-1">
-                    Publicado em {p.publicadoEm} · {numero(p.vistas)} vistas · {numero(p.contatos)} contatos
+                    {p.agendado ? (
+                        <span className="text-amber-400 font-medium">Agendado: aparece no site em {p.publicadoEm}</span>
+                    ) : (
+                        <>Publicado em {p.publicadoEm}</>
+                    )}{" "}
+                    · {numero(p.vistas)} vistas · {numero(p.contatos)} contatos
                     {p.credito && ` · Foto: ${p.credito.autor} / ${p.credito.fonte}`}
                 </p>
             </div>
@@ -292,7 +297,12 @@ function LinhaPublicado({ p, acao, imagens }) {
                     <Images size={14} /> Trocar imagem
                 </button>
                 <button
-                    onClick={() => acao({ acao: "atualizar", slug: p.slug })}
+                    onClick={() =>
+                        acao(
+                            { acao: "atualizar", slug: p.slug },
+                            `Pedir à rotina para revisar e atualizar "${p.titulo}" na próxima execução?`
+                        )
+                    }
                     className="text-xs text-zinc-300 hover:text-white px-2 py-1.5 rounded hover:bg-zinc-800"
                 >
                     Pedir à rotina

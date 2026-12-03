@@ -6,7 +6,7 @@
 
 import { agruparDia, chaveDia, ultimosDias } from '../_lib/analytics.js'
 import {
-    acaoPauta, buscarImagens, despublicar, ErroControle, gravarArtigo, lerParaEditar, lerPauta, montarFila,
+    acaoPauta, buscarImagens, despublicar, ErroControle, gravarArtigo, hojeBrasilia, lerParaEditar, lerPauta, montarFila,
     montarRotina, pedirAjuste, publicar, recusar, trocarCapa,
 } from '../_lib/blogControle.js'
 import { calcularBlog } from '../_lib/blogMetricas.js'
@@ -43,8 +43,10 @@ async function visaoGeral() {
         imagensDaBiblioteca(),
         metricas30Dias().catch(() => ({})),
     ])
+    const hoje = hojeBrasilia()
     const publicados = INDICE.filter((a) => !a.rascunho)
         .map((a) => ({
+            agendado: a.publicadoEm > hoje,
             slug: a.slug,
             titulo: a.titulo,
             categoria: a.categoria,
