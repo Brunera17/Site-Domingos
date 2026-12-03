@@ -38,7 +38,8 @@
       "tema": "Simples Nacional: fim do regime de caixa e o novo PGDAS-D",
       "categoria": "MEI e Simples Nacional",
       "prioridade": "alta",
-      "status": "fila",
+      "status": "em-producao",
+      "slug": "simples-nacional-fim-regime-de-caixa",
       "origem": "radar",
       "radar": { "area": "REFORMA_TRIBUTARIA", "edicao": "2026-12-01", "confirmacao": "a-verificar", "prazo": "2026-12-20" },
       "observacoes": "Resolução CGSN 196/2026: reconhecimento de receita pelo faturamento e transição do regime de caixa. Conferir no Portal do Simples Nacional."
