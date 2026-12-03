@@ -1,15 +1,4 @@
 {
-  "extraKnownMarketplaces": {
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    }
-  },
-  "enabledPlugins": {
-    "ponytail@ponytail": true
-  },
   "permissions": {
     "allow": [
       "Bash(curl -sL -A \"Mozilla/5.0\" https://www.gov.br/*)",
