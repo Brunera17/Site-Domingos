@@ -35,5 +35,17 @@ export default [
             "link": "https://pixabay.com/pt/photos/calculadora-c%C3%A1lculo-seguro-finan%C3%A7a-385506/",
             "fonte": "Pixabay"
         }
+    },
+    {
+        "slug": "simples-nacional-fim-regime-de-caixa",
+        "titulo": "Simples Nacional: regime de caixa acaba e o que falta receber entra no DAS de dezembro",
+        "categoria": "MEI e Simples Nacional",
+        "publicadoEm": "2026-12-10",
+        "capa": "/blog/imagens/simples-nacional-fim-regime-de-caixa-uvv3a.webp",
+        "credito": {
+            "autor": "Frantisek_Krejci",
+            "link": "https://pixabay.com/pt/photos/pobreza-preto-e-branco-emo%C3%A7%C3%A3o-4561704/",
+            "fonte": "Pixabay"
+        }
     }
 ]
