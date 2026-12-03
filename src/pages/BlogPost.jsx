@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { observarLeitura } from '../utils/rastreamento'
 import { Calendar, Clock, ArrowLeft, ArrowRight, Tag, Share2, ExternalLink, Info } from 'lucide-react'
 import { artigos, buscarArtigo, formatarData, EQUIPE, AVISO_ARTIGO } from '../data/blog'
 import { BLOG_PUBLICO, SITE_URL } from '../data/empresa'
@@ -9,6 +11,13 @@ import SEOHead from '../components/seo/SEOHead'
 export default function BlogPost() {
     const { id } = useParams()
     const post = buscarArtigo(id)
+    const texto = useRef(null)
+
+    // Leitura completa (75% do texto + 30 s) para as métricas do painel.
+    useEffect(() => {
+        if (!post) return undefined
+        return observarLeitura(`/blog/${post.slug}`, texto.current)
+    }, [post])
 
     if (!post) {
         return (
@@ -99,7 +108,7 @@ export default function BlogPost() {
                     {/* Corpo do artigo */}
                     {/* Texto convertido de Markdown no build (scripts/lib/blog.js);
                         HTML escrito à mão no arquivo é mostrado como texto. */}
-                    <article className="artigo" dangerouslySetInnerHTML={{ __html: post.html }} />
+                    <article ref={texto} className="artigo" dangerouslySetInnerHTML={{ __html: post.html }} />
 
                     {/* Fontes oficiais */}
                     {post.fontes?.length > 0 && (

@@ -126,18 +126,21 @@ function ItemFila({ item, acao, imagens }) {
                 <CapaEscolhida url={item.capa} aoTrocar={() => setSeletor(true)} compacta />
                 <div className="flex-1 min-w-[240px]">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-                                                {item.autoria === "equipe" ? <Selo cor="azul">escrito pela equipe</Selo> : <Selo><Bot size={12} /> rotina</Selo>}
+                        {item.autoria === "equipe" ? <Selo cor="azul">escrito pela equipe</Selo> : <Selo><Bot size={12} /> rotina</Selo>}
+                        {item.rascunho && <Selo cor="ambar">rascunho</Selo>}
                         <span>·</span>
                         <span>{item.categoria}</span>
                         <span>·</span>
                         <span>escrito em {item.criadoEm}</span>
+                        <span>·</span>
+                        <a href={item.url} target="_blank" rel="noopener noreferrer" className="hover:text-zinc-200 underline">PR #{item.pr}</a>
                     </div>
                     <h3 className="text-lg font-semibold mt-1">{item.titulo}</h3>
                     <p className="text-sm text-zinc-400 mt-1">{item.resumo}</p>
                     <div className="flex flex-wrap items-center gap-2 mt-3">
                         <SeloCi ci={item.ci} />
-                        <Selo>{item.palavras} palavras</Selo>
-                        <Selo>{item.fontes} fontes oficiais</Selo>
+                        {item.slug && <Selo>{item.palavras} palavras</Selo>}
+                        {item.slug && <Selo>{item.fontes} fontes oficiais</Selo>}
                     </div>
                     {item.duvidas?.length > 0 && (
                         <div className="mt-3 text-sm bg-amber-500/5 border border-amber-500/20 rounded-lg p-3">
@@ -213,8 +216,8 @@ function ItemFila({ item, acao, imagens }) {
                     valor={item.capa}
                     aoFechar={() => setSeletor(false)}
                     termoInicial={item.titulo}
-                    aoEscolher={(url, credito) => {
-                        acao({ acao: "trocar-capa", pr: item.pr, imagem: url, credito });
+                    aoEscolher={(esc) => {
+                        acao({ acao: "trocar-capa", pr: item.pr, imagem: esc.imagem });
                         setSeletor(false);
                     }}
                 />
@@ -307,9 +310,9 @@ function LinhaPublicado({ p, acao, imagens }) {
                     valor={p.capa}
                     termoInicial={p.titulo}
                     aoFechar={() => setSeletor(false)}
-                    aoEscolher={(url, credito) => {
+                    aoEscolher={(esc) => {
                         acao(
-                            { acao: "trocar-capa", slug: p.slug, imagem: url, credito },
+                            { acao: "trocar-capa", slug: p.slug, imagem: esc.imagem },
                             `Trocar a imagem de "${p.titulo}"? A troca passa pela fila de revisão antes de ir para o site.`
                         );
                         setSeletor(false);
@@ -451,6 +454,12 @@ export function Pauta() {
 
 // ── Controle: Rotina ────────────────────────────────────────────────────────
 
+function IconeStatus({ status, tamanho }) {
+    if (status === "ok") return <CheckCircle2 size={tamanho} className="text-emerald-400" />;
+    if (status === "aberto") return <Clock size={tamanho} className="text-amber-400" />;
+    return <XCircle size={tamanho} className="text-red-400" />;
+}
+
 export function Rotina() {
     return (
         <ComControle>
@@ -465,12 +474,18 @@ export function Rotina() {
                                 <p className="text-xs text-zinc-500 mt-1">{r.frequencia}</p>
                             </Cartao>
                             <Cartao>
-                                <p className="text-sm text-zinc-400">Última execução</p>
-                                <p className="text-2xl font-bold mt-1 flex items-center gap-2">
-                                    {r.ultima.status === "ok" ? <CheckCircle2 className="text-emerald-400" /> : <XCircle className="text-red-400" />}
-                                    {r.ultima.em}
-                                </p>
-                                <p className="text-xs text-zinc-500 mt-1">{r.ultima.resultado}</p>
+                                <p className="text-sm text-zinc-400">Último artigo da rotina</p>
+                                {r.ultima ? (
+                                    <>
+                                        <p className="text-2xl font-bold mt-1 flex items-center gap-2">
+                                            <IconeStatus status={r.ultima.status} />
+                                            {r.ultima.em}
+                                        </p>
+                                        <p className="text-xs text-zinc-500 mt-1">{r.ultima.resultado}</p>
+                                    </>
+                                ) : (
+                                    <p className="text-sm text-zinc-400 mt-2">A rotina ainda não abriu nenhum PR.</p>
+                                )}
                             </Cartao>
                             <Cartao>
                                 <p className="text-sm text-zinc-400">Temas na fila</p>
@@ -478,16 +493,21 @@ export function Rotina() {
                                 <p className="text-xs text-zinc-500 mt-1">≈ {controle.pauta.filter((p) => p.status === "fila").length} semanas de conteúdo</p>
                             </Cartao>
                         </div>
-                        <Cartao titulo="Histórico">
-                            <ul className="divide-y divide-zinc-800 text-sm">
-                                {r.historico.map((h) => (
-                                    <li key={h.em} className="flex flex-wrap items-center gap-3 py-2.5">
-                                        {h.status === "ok" ? <CheckCircle2 size={16} className="text-emerald-400" /> : <XCircle size={16} className="text-red-400" />}
-                                        <span className="text-zinc-400 w-36">{h.em}</span>
-                                        <span className="flex-1">{h.resultado}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                        <Cartao titulo="Histórico" descricao="Últimos PRs do blog, da rotina e da equipe.">
+                            {r.historico.length === 0 ? (
+                                <p className="text-sm text-zinc-400">Nenhum PR do blog ainda.</p>
+                            ) : (
+                                <ul className="divide-y divide-zinc-800 text-sm">
+                                    {r.historico.map((h, i) => (
+                                        <li key={`${h.em}-${i}`} className="flex flex-wrap items-center gap-3 py-2.5">
+                                            <IconeStatus status={h.status} tamanho={16} />
+                                            <span className="text-zinc-400 w-36">{h.em}</span>
+                                            <span className="flex-1">{h.resultado}</span>
+                                            <Selo>{h.autoria === "equipe" ? "equipe" : "rotina"}</Selo>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                         </Cartao>
                         <p className="text-xs text-zinc-500">
                             Pausar ou mudar o horário da rotina é feito na conta do Claude, não por aqui.

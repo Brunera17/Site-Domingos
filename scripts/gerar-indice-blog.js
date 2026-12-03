@@ -1,4 +1,5 @@
-// Gera api/_lib/blogSlugs.js: a lista de endereços de artigos que existem.
+// Gera api/_lib/blogSlugs.js: a lista de artigos que existem (endereço,
+// título, categoria, data, capa). Usada pelas métricas e pelo painel.
 // O registro de visitas (api/_lib/analytics.js) só conta /blog/<slug> que
 // estejam nessa lista, para ninguém encher o painel com endereços inventados.
 //
@@ -21,7 +22,15 @@ export function moduloIndice(indice) {
 
 export function indiceAtual() {
     return lerTodos(ROOT)
-        .map((a) => ({ slug: a.slug, categoria: a.categoria }))
+        .map((a) => ({
+            slug: a.slug,
+            titulo: a.titulo,
+            categoria: a.categoria,
+            publicadoEm: a.publicadoEm,
+            capa: a.capa,
+            ...(a.credito ? { credito: a.credito } : {}),
+            ...(a.rascunho ? { rascunho: true } : {}),
+        }))
         .sort((a, b) => a.slug.localeCompare(b.slug))
 }
 

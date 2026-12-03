@@ -12,7 +12,7 @@ A rotina **nunca** faz merge, nunca publica e nunca mexe em arquivos fora de
 
 ## 0. Preparação
 
-1. Trabalhe no repositório `brunera17/site-domingos`, a partir do `main` atualizado, no branch que a sessão indicar.
+1. No repositório `brunera17/site-domingos`: `git fetch origin` e `git checkout --detach origin/main` (o branch de trabalho é criado no passo 3, quando o tema estiver escolhido).
 2. Rode `npm ci`.
 3. Leia `content/blog/_GUIA-EDITORIAL.md`, `content/blog/_MODELO.md`, `content/blog/pauta.json` e a lista de artigos em `content/blog/`.
 
@@ -22,7 +22,11 @@ A rotina **nunca** faz merge, nunca publica e nunca mexe em arquivos fora de
 2. Se algum tiver comentário de pessoa da equipe pedindo ajuste e ainda não atendido, faça o ajuste **nesse PR** (no branch dele), rode as verificações do passo 6, responda no PR o que foi mudado e **encerre a execução** sem escrever artigo novo.
 3. Se houver 2 ou mais PRs `blog-auto` abertos sem revisão, não escreva outro: avise no resumo da execução que a fila de revisão está cheia e encerre.
 
-## 2. Atualizar a pauta com os Radares
+## 2. Atualizar a pauta
+
+**Sempre** (com ou sem Radar): temas `em-producao` cujo artigo já está no `main` (o PR foi aprovado) passam a `publicado`.
+
+**Radares:** a leitura de artefatos do Claude exige aprovação de uma pessoa. Em execução **automática** (agendada), **pule** os itens 1 e 2 abaixo e siga com a pauta atual; a pauta é alimentada pelos Radares em sessão acompanhada (ver "Atualizar a pauta pelo Radar" no fim deste arquivo). Em execução **acompanhada**, faça os itens abaixo.
 
 1. Para cada variável de ambiente `RADAR_<AREA>_URL`, leia o artefato do Claude com a ferramenta de artefatos (ação `read`). Leia o Radar inteiro, inclusive a agenda de prazos.
 2. Aplique as regras da seção "Radar como fonte de pauta" do guia:
@@ -32,7 +36,6 @@ A rotina **nunca** faz merge, nunca publica e nunca mexe em arquivos fora de
    - prazo de artigo publicado que mudou → tema `atualizacao` com o `slug` do artigo;
    - projeção de mercado → não entra.
 3. Não duplique temas: compare com os `tema`/`slug` já existentes na pauta.
-3b. Temas `em-producao` cujo artigo já está no `main` (o PR foi aprovado) passam a `publicado`.
 4. **Nunca** copie para o repositório o link do Radar, a "Leitura contábil", a "Ação recomendada" ou orientações internas.
 5. Se nenhuma variável `RADAR_*_URL` existir ou a leitura falhar, siga só com a pauta atual e registre isso no resumo.
 
@@ -41,21 +44,25 @@ A rotina **nunca** faz merge, nunca publica e nunca mexe em arquivos fora de
 1. Primeiro, temas `atualizacao`. Depois, temas `fila` por prioridade (`alta` → `media` → `baixa`) e, dentro da mesma prioridade, pelo prazo mais próximo.
 2. Se existir `GET https://domingosassessoria.com.br/api/blog/resumo` (Fase 4 do plano), use os números para desempatar: categorias que geram contato primeiro. Se não existir, ignore.
 3. Se a fila estiver vazia, proponha um tema do calendário fiscal do mês seguinte, com `origem: "rotina"`.
-4. Marque o tema escolhido como `em-producao` na pauta.
+4. Crie o branch de trabalho a partir de `origin/main`: `git checkout -b blog/<data-da-execução>-<slug>` (ex.: `blog/2026-12-08-simples-fim-regime-caixa`). Um branch por execução; nunca reaproveite branch de execução anterior. Se a execução só mexer na pauta, use `blog/<data-da-execução>-pauta`.
+5. Marque o tema escolhido como `em-producao` na pauta.
 
 ## 4. Pesquisar e escrever
 
 1. Confirme cada fato, prazo e valor **na fonte oficial** (domínios `gov.br`, `leg.br`, `jus.br`, `mp.br`). Use a busca na web só para chegar às fontes oficiais.
+   - Abra as fontes com `curl -sL -A "Mozilla/5.0" <url>` no terminal. O leitor de páginas (WebFetch) não passa pela rede do ambiente e falha nos sites do governo. Hosts liberados: `www.gov.br`, `www8.receita.fazenda.gov.br`, `normas.receita.fazenda.gov.br`, `www.planalto.gov.br`, `www.in.gov.br` e `www.cgibs.gov.br`. O Planalto costuma não responder fora do Brasil; nesse caso use a mesma norma publicada no DOU (`www.in.gov.br`) ou na Receita.
+   - Use exatamente esse formato de comando (`curl -sL -A "Mozilla/5.0" https://<host>/...`), sem pipes nem outras opções: é o que `.claude/settings.json` autoriza sem aprovação manual.
+   - Se a fonte oficial existe mas a rede não deixa abrir, **não mexa na pauta** e encerre sem PR. No resumo, diga qual host falhou.
 2. Se não achar fonte oficial para o ponto principal, **não escreva**: volte o tema para `aguardando-confirmacao` com o motivo em `observacoes` e encerre (sem PR; diga no resumo).
 3. Escreva `content/blog/<publicadoEm>-<slug>.md` seguindo `_MODELO.md` e o guia (estrutura, tom, 700 a 1.400 palavras, sem campo de autor).
-   - `publicadoEm`: a próxima terça-feira, ou antes do prazo do tema se ele vencer antes disso.
+   - `publicadoEm`: a data da execução + 7 dias (dá uma semana para a revisão). Se o prazo do tema vencer antes disso, use a data da execução + 2 dias e destaque a urgência no PR. Nunca uma data passada.
    - Para atualização: edite o arquivo existente, mude `atualizadoEm` e as fontes.
-4. Na pauta: `status: "publicado"` só depois do merge (a equipe ou o painel faz isso); deixe `em-producao` e preencha `slug`.
+4. Na pauta: deixe o tema `em-producao` e preencha `slug` agora (o `slug` acompanha o tema desde `em-producao`). Ele passa a `publicado` na execução seguinte ao merge (passo 2).
 
 ## 5. Capa
 
-1. Procure na biblioteca (`public/blog/imagens/imagens.json`) uma foto da mesma categoria que não seja a capa dos 3 artigos mais recentes.
-2. Se não houver, busque no Pixabay: `npm run blog:buscar-imagem -- "termos em português"`. Escolha foto horizontal de objetos, documentos ou lugares, sem rostos em destaque. Se `PIXABAY_API_KEY` não existir, use a biblioteca mesmo repetindo e avise no PR.
+1. Procure na biblioteca (`public/blog/imagens/imagens.json`) uma foto da mesma categoria que não seja a capa dos 3 artigos mais recentes. Enquanto a biblioteca for pequena, isso quase nunca acha foto: vá direto ao item 2.
+2. Se não houver, busque no Pixabay: `npm run blog:buscar-imagem -- "termos em português"`. Escolha foto horizontal de objetos, documentos ou lugares, sem rostos em destaque. Se `PIXABAY_API_KEY` não existir, reutilize a foto da biblioteca usada há mais tempo (da mesma categoria, se houver) e avise no PR que a capa precisa ser trocada.
 3. Gere a capa: `npm run blog:capa -- --origem <url-ou-arquivo> --nome <slug> --categoria "<categoria>" --alt "<descrição>" [--autor … --link … --fonte Pixabay]`.
 4. Copie `capa` (e `credito`, se a foto for do Pixabay) para o cabeçalho do artigo.
 
@@ -83,3 +90,7 @@ A rotina **nunca** faz merge, nunca publica e nunca mexe em arquivos fora de
 ## 8. Resumo da execução
 
 Termine com um resumo curto: o que mudou na pauta, qual artigo foi escrito (ou por que não), link do PR e qualquer problema (Radar inacessível, sem chave do Pixabay, CI vermelha).
+
+## Atualizar a pauta pelo Radar (sessão acompanhada)
+
+Como a leitura dos Radares exige aprovação, ela é feita numa sessão com alguém da equipe presente, quando houver edição nova relevante (ex.: uma vez por semana, antes da rotina). Peça ao Claude: "atualize a pauta do blog pelo Radar". Ele lê os `RADAR_<AREA>_URL`, aplica o passo 2 acima e abre um PR com a label `blog-auto` alterando só `content/blog/pauta.json`.

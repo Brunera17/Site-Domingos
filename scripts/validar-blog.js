@@ -83,17 +83,23 @@ export function validarArtigo(texto, arquivo, ctx = {}) {
     }
     if (!CATEGORIAS.includes(a.categoria)) erros.push(`categoria "${a.categoria}" não existe (veja src/data/categoriasBlog.js)`)
 
-    for (const secao of SECOES_OBRIGATORIAS) {
+    // Rascunho (rascunho: true) não vai ao ar: só as regras de segurança e de
+    // formato valem; estrutura, tamanho e quantidade de fontes ficam para
+    // quando ele deixar de ser rascunho.
+    const rascunho = a.rascunho
+
+    for (const secao of rascunho ? [] : SECOES_OBRIGATORIAS) {
         if (!titulos.some((t) => t.startsWith(secao.toLowerCase()))) erros.push(`falta a seção "## ${secao}"`)
     }
-    if (!titulos.some((t) => t.startsWith('prazos'))) avisos.push('sem seção "## Prazos" (recomendada)')
+    if (!rascunho && !titulos.some((t) => t.startsWith('prazos'))) avisos.push('sem seção "## Prazos" (recomendada)')
 
-    if (a.palavras < MIN_PALAVRAS_ERRO) erros.push(`só ${a.palavras} palavras (mínimo ${MIN_PALAVRAS_ERRO})`)
+    if (rascunho) avisos.push('rascunho: estrutura e tamanho não conferidos')
+    else if (a.palavras < MIN_PALAVRAS_ERRO) erros.push(`só ${a.palavras} palavras (mínimo ${MIN_PALAVRAS_ERRO})`)
     else if (a.palavras < MIN_PALAVRAS) avisos.push(`${a.palavras} palavras (recomendado ${MIN_PALAVRAS} a ${MAX_PALAVRAS})`)
     else if (a.palavras > MAX_PALAVRAS) avisos.push(`${a.palavras} palavras (recomendado até ${MAX_PALAVRAS})`)
 
-    if (a.fontes.length === 0) erros.push('nenhuma fonte oficial em "fontes"')
-    else if (a.fontes.length < 2) avisos.push('só 1 fonte (recomendado pelo menos 2)')
+    if (a.fontes.length === 0 && !rascunho) erros.push('nenhuma fonte oficial em "fontes"')
+    else if (a.fontes.length < 2 && !rascunho) avisos.push('só 1 fonte (recomendado pelo menos 2)')
     for (const f of a.fontes) {
         if (!f.titulo) erros.push(`fonte sem título: ${f.url}`)
         if (!dominioOficial(f.url)) erros.push(`fonte não é https de domínio oficial (${DOMINIOS_OFICIAIS.join(', ')}): ${f.url}`)
@@ -106,7 +112,9 @@ export function validarArtigo(texto, arquivo, ctx = {}) {
     if (/<\/?[a-z][a-z0-9-]*(\s[^>]*)?>/i.test(semCodigo)) erros.push('o texto tem HTML escrito à mão (use só Markdown)')
     for (const m of semCodigo.matchAll(/\]\((http:\/\/[^)\s]+)\)/g)) erros.push(`link sem https: ${m[1]}`)
 
-    if (!a.capa) erros.push('sem "capa"')
+    if (!a.capa) {
+        if (!rascunho) erros.push('sem "capa"')
+    }
     else {
         if (!a.capa.startsWith('/')) erros.push(`capa deve começar com "/": ${a.capa}`)
         else if (ctx.raiz && !existsSync(path.join(ctx.raiz, 'public', a.capa))) erros.push(`arquivo da capa não existe em public${a.capa}`)
@@ -117,7 +125,7 @@ export function validarArtigo(texto, arquivo, ctx = {}) {
     if (a.publicadoEm > somarDias(hoje, DIAS_FUTURO)) erros.push(`publicação mais de ${DIAS_FUTURO} dias no futuro (${a.publicadoEm})`)
     if (a.atualizadoEm < a.publicadoEm) erros.push('"atualizadoEm" anterior a "publicadoEm"')
 
-    if (a.faq.length < 2) avisos.push(`${a.faq.length} pergunta(s) frequente(s) (recomendado pelo menos 2)`)
+    if (!rascunho && a.faq.length < 2) avisos.push(`${a.faq.length} pergunta(s) frequente(s) (recomendado pelo menos 2)`)
     if (a.titulo.length > 90) avisos.push(`título com ${a.titulo.length} caracteres (recomendado até 90)`)
     if (a.resumo.length > 200) avisos.push(`resumo com ${a.resumo.length} caracteres (recomendado até 200)`)
 
@@ -174,7 +182,8 @@ function principal() {
             console.log(`\nimagens.json\n  ✖ arquivo não existe: ${img.arquivo}`)
             totalErros++
         }
-        if (!CATEGORIAS.includes(img.categoria) || !img.alt) {
+        // Imagens também podem ser "Geral" (fotos do escritório, sem tema).
+        if (!(CATEGORIAS.includes(img.categoria) || img.categoria === 'Geral') || !img.alt) {
             console.log(`\nimagens.json\n  ✖ ${img.arquivo}: precisa de "categoria" válida e "alt"`)
             totalErros++
         }

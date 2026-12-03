@@ -2,6 +2,7 @@ import {
     agruparDia, CHAVE_COORDENADAS, chaveDia, ESCRITORIO, FAIXAS_DISTANCIA, paresDoHash,
     ranking, SEM_LOCALIZACAO, ultimosDias,
 } from '../_lib/analytics.js'
+import { calcularBlog } from '../_lib/blogMetricas.js'
 import { autenticado } from '../_lib/painelAuth.js'
 import { isRedisConfigured, pipeline } from '../_lib/redis.js'
 import { ultimosAcessosPainel } from '../_lib/seguranca.js'
@@ -132,6 +133,7 @@ export default async function handler(req, res) {
             distancias: porDistancia(atual, totais(atual).sessoes),
             escritorio: ESCRITORIO,
             seguranca: { acessos: await ultimosAcessosPainel(50) },
+            blog: calcularBlog(grupos, listaDias, periodo),
         })
     } catch (error) {
         console.error('Falha ao ler métricas:', error)

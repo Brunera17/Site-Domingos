@@ -40,7 +40,7 @@ async function main() {
         falhar('Uso: npm run blog:capa -- --origem <arquivo|URL> --nome <nome> --categoria "<categoria>" --alt "<descrição>" [--autor --link --fonte]')
     }
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.nome)) falhar('--nome só com letras minúsculas, números e hífens')
-    if (!CATEGORIAS.includes(a.categoria)) falhar(`--categoria deve ser uma de: ${CATEGORIAS.join(', ')}`)
+    if (!CATEGORIAS.includes(a.categoria) && a.categoria !== 'Geral') falhar(`--categoria deve ser "Geral" ou uma de: ${CATEGORIAS.join(', ')}`)
     const credito = a.autor || a.link || a.fonte ? { autor: a.autor, link: a.link, fonte: a.fonte } : null
     if (credito && !(credito.autor && credito.link && credito.fonte)) falhar('crédito incompleto: informe --autor, --link e --fonte')
 

@@ -51,7 +51,7 @@ Os Radares do escritório (links em variáveis `RADAR_<AREA>_URL`, nunca no cód
 
 ## Pauta (`content/blog/pauta.json`)
 
-- Cada tema: `id`, `tema`, `categoria`, `prioridade` (alta, media, baixa), `status` (fila, aguardando-confirmacao, em-producao, publicado, descartado, atualizacao), `origem` (equipe, radar, rotina), `slug` quando publicado, `radar` (`area`, `edicao`, `confirmacao`, `prazo`) quando vier do Radar, `observacoes`.
+- Cada tema: `id`, `tema`, `categoria`, `prioridade` (alta, media, baixa), `status` (fila, aguardando-confirmacao, em-producao, publicado, descartado, atualizacao), `origem` (equipe, radar, rotina), `slug` a partir de `em-producao` (e em `publicado`/`atualizacao`), `radar` (`area`, `edicao`, `confirmacao`, `prazo`) quando vier do Radar, `observacoes`.
 - Categorias válidas: `src/data/categoriasBlog.js`.
 - Não repetir tema publicado nos últimos 6 meses.
 

@@ -5,13 +5,14 @@
 //   • escolher a capa na biblioteca de fotos ou enviar uma foto nova.
 // Todo artigo continua assinado só pela "Equipe Domingos".
 //
-// PROTÓTIPO DE INTERFACE: usa /api/painel/controle, que ainda não existe.
+// Tudo é gravado pelo servidor (/api/painel/controle) como PR com a label
+// blog-auto: nada vai ao ar sem alguém clicar em Publicar na fila de revisão.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Check, Images, Plus, Save, Search, Send, Trash2, Upload, X } from "lucide-react";
 import { Cartao } from "./componentes";
-import { ComControle } from "./usarControle";
+import { ComControle, EmConstrucao } from "./usarControle";
 
 export const MODELO_ARTIGO = `## Em resumo
 
@@ -40,7 +41,7 @@ export const MODELO_ARTIGO = `## Em resumo
 // ── Seletor de imagem de capa ───────────────────────────────────────────────
 
 // Banco de imagens externo usado na busca. Hoje é o Pixabay; para trocar de
-// banco, muda só isto e o adaptador do servidor (api/_lib/bancoImagens.js).
+// banco, muda só isto e buscarImagens em api/_lib/blogControle.js.
 const BANCO_IMAGENS = { id: "pixabay", nome: "Pixabay", site: "https://pixabay.com" };
 
 // Busca pelo backend (/api/painel/controle, acao "buscar-imagens"): a chave
@@ -61,12 +62,12 @@ function BuscaBancoImagens({ escolhida, aoMarcar, termoInicial }) {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ acao: "buscar-imagens", termo }),
             });
-            if (!r.ok) throw new Error();
-            const json = await r.json();
+            const json = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(json.error);
             setFotos(json.fotos || []);
             setEstado("");
-        } catch {
-            setEstado("erro");
+        } catch (e) {
+            setEstado(e.message || "Não foi possível buscar agora.");
         }
     }
 
@@ -87,7 +88,7 @@ function BuscaBancoImagens({ escolhida, aoMarcar, termoInicial }) {
                 Prefira objetos, documentos e lugares. Fotos com rostos de desconhecidos podem parecer que são a equipe.
             </p>
             {estado === "buscando" && <p className="text-sm text-zinc-400 mt-4">Buscando…</p>}
-            {estado === "erro" && <p className="text-sm text-red-400 mt-4">Não foi possível buscar agora.</p>}
+            {estado && estado !== "buscando" && <p className="text-sm text-red-400 mt-4">{estado}</p>}
             {fotos && fotos.length === 0 && <p className="text-sm text-zinc-400 mt-4">Nada encontrado. Tente outro termo.</p>}
             {fotos?.length > 0 && (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mt-4">
@@ -97,7 +98,13 @@ function BuscaBancoImagens({ escolhida, aoMarcar, termoInicial }) {
                             url={f.url}
                             nome={`${f.autor} · ${BANCO_IMAGENS.nome}`}
                             ativa={escolhida?.url === f.url}
-                            aoClicar={() => aoMarcar({ url: f.url, credito: { autor: f.autor, link: f.link, fonte: BANCO_IMAGENS.nome } })}
+                            aoClicar={() =>
+                                aoMarcar({
+                                    url: f.url,
+                                    imagem: { pixabay: { url: f.original, autor: f.autor, link: f.link } },
+                                    credito: { autor: f.autor, link: f.link, fonte: BANCO_IMAGENS.nome },
+                                })
+                            }
                         />
                     ))}
                 </div>
@@ -135,17 +142,27 @@ export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar, termoInici
     const [aba, setAba] = useState("propria");
     const [enviadas, setEnviadas] = useState([]);
     const [escolhida, setEscolhida] = useState(valor ? { url: valor } : null);
+    const [erro, setErro] = useState("");
     const arquivo = useRef(null);
     const todas = [...enviadas, ...imagens];
 
+    // A foto vai junto com o artigo; o servidor converte para WebP 1200×630 e
+    // grava em public/blog/imagens/ no mesmo PR.
     function enviar(e) {
         const f = e.target.files?.[0];
         if (!f) return;
-        // No backend: POST /api/painel/controle { acao: "enviar-imagem" }, que
-        // converte para WebP 1200×630 e grava em public/blog/imagens/.
-        const nova = { id: `nova-${Date.now()}`, url: URL.createObjectURL(f), nome: f.name, nova: true };
-        setEnviadas((l) => [nova, ...l]);
-        setEscolhida({ url: nova.url });
+        if (f.size > 3 * 1024 * 1024) {
+            setErro("A foto passa de 3 MB. Reduza o tamanho e tente de novo.");
+            return;
+        }
+        setErro("");
+        const leitor = new FileReader();
+        leitor.onload = () => {
+            const nova = { id: `nova-${Date.now()}`, url: leitor.result, nome: f.name, nova: true };
+            setEnviadas((l) => [nova, ...l]);
+            setEscolhida({ url: nova.url, imagem: { upload: leitor.result } });
+        };
+        leitor.readAsDataURL(f);
     }
 
     const abas = [
@@ -188,9 +205,10 @@ export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar, termoInici
                                 className="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-zinc-700 hover:border-amber-500 py-5 text-sm text-zinc-300"
                             >
                                 <Upload size={18} /> Enviar foto do computador ou celular
-                                <span className="text-zinc-500">(JPG, PNG ou WebP · até 8 MB)</span>
+                                <span className="text-zinc-500">(JPG, PNG ou WebP · até 3 MB)</span>
                             </button>
                             <input ref={arquivo} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={enviar} />
+                            {erro && <p className="text-sm text-red-400 mt-2">{erro}</p>}
 
                             <p className="text-xs uppercase tracking-wider text-zinc-500 mt-6 mb-3">Biblioteca de fotos</p>
                             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -201,7 +219,9 @@ export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar, termoInici
                                         nome={`${img.nova ? "Enviada agora · " : ""}${img.nome}`}
                                         selo={img.credito ? img.credito.fonte : null}
                                         ativa={escolhida?.url === img.url}
-                                        aoClicar={() => setEscolhida({ url: img.url, credito: img.credito })}
+                                        aoClicar={() =>
+                                            setEscolhida(img.nova ? { url: img.url, imagem: { upload: img.url } } : { url: img.url, imagem: { biblioteca: img.url }, credito: img.credito })
+                                        }
                                     />
                                 ))}
                             </div>
@@ -213,13 +233,13 @@ export function SeletorImagem({ imagens, valor, aoEscolher, aoFechar, termoInici
 
                 <div className="flex items-center justify-between gap-2 px-5 py-4 border-t border-zinc-800">
                     <p className="text-xs text-zinc-500 truncate">
-                        {escolhida?.credito ? `Foto: ${escolhida.credito.autor} / ${escolhida.credito.fonte}` : ""}
+                        {escolhida?.credito ? `Foto: ${escolhida.credito.autor} / ${escolhida.credito.fonte}` : imagens.length === 0 ? "A biblioteca ainda está vazia: envie uma foto ou busque no banco." : ""}
                     </p>
                     <div className="flex gap-2 shrink-0">
                         <button onClick={aoFechar} className="rounded-lg px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800">Cancelar</button>
                         <button
-                            disabled={!escolhida}
-                            onClick={() => aoEscolher(escolhida.url, escolhida.credito || null)}
+                            disabled={!escolhida?.imagem}
+                            onClick={() => aoEscolher(escolhida)}
                             className="rounded-lg bg-amber-500 text-black font-semibold px-4 py-2 text-sm disabled:opacity-40"
                         >
                             Usar esta imagem
@@ -252,6 +272,12 @@ export function CapaEscolhida({ url, aoTrocar, compacta = false }) {
 
 const VAZIA = { titulo: "", categoria: "", resumo: "", conteudo: MODELO_ARTIGO, capa: "", fontes: [{ titulo: "", url: "" }], publicarEm: "" };
 
+// O que vai para o servidor: só os campos do artigo (a capa nova vai em `imagem`).
+function paraEnvio(c) {
+    const { titulo, categoria, resumo, conteudo, publicarEm, fontes } = c;
+    return { titulo, categoria, resumo, conteudo, publicarEm, fontes: fontes.filter((f) => f.titulo || f.url) };
+}
+
 function Campo({ rotulo, ajuda, children }) {
     return (
         <label className="block text-sm">
@@ -264,7 +290,7 @@ function Campo({ rotulo, ajuda, children }) {
 
 const entrada = "w-full rounded-lg bg-zinc-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-amber-500";
 
-function Formulario({ controle, acao, inicial, origem }) {
+function Formulario({ controle, acao, inicial, origem, pr, slug }) {
     const [c, setC] = useState(() => ({ ...VAZIA, categoria: controle.categorias[0], ...inicial }));
     const [seletor, setSeletor] = useState(false);
     const mudar = (campo) => (e) => setC((x) => ({ ...x, [campo]: e.target.value }));
@@ -276,7 +302,18 @@ function Formulario({ controle, acao, inicial, origem }) {
         .join(" ")
         .split(/\s+/)
         .filter((p) => /\p{L}/u.test(p)).length;
-    const pronto = c.titulo.trim() && c.resumo.trim() && c.capa && palavras >= 150;
+    const pronto = c.titulo.trim() && c.resumo.trim() && (c.capa || c.imagem) && palavras >= 150;
+    const enviarComo = (tipo, confirmacao) =>
+        acao(
+            {
+                acao: tipo,
+                artigo: paraEnvio(c),
+                ...(c.imagem ? { imagem: c.imagem } : {}),
+                ...(pr ? { pr: Number(pr) } : {}),
+                ...(slug ? { slug } : {}),
+            },
+            confirmacao
+        );
 
     return (
         <div className="grid gap-6 xl:grid-cols-[1fr_320px] items-start">
@@ -293,8 +330,8 @@ function Formulario({ controle, acao, inicial, origem }) {
                                     {controle.categorias.map((x) => <option key={x}>{x}</option>)}
                                 </select>
                             </Campo>
-                            <Campo rotulo="Publicar em" ajuda="Vazio = assim que for aprovada">
-                                <input type="date" value={c.publicarEm} onChange={mudar("publicarEm")} className={entrada} />
+                            <Campo rotulo="Publicar em" ajuda={slug ? "Artigo já publicado: a data original é mantida" : "Vazio = data de hoje; uma data futura agenda o artigo"}>
+                                <input type="date" value={c.publicarEm} onChange={mudar("publicarEm")} className={entrada} disabled={Boolean(slug)} />
                             </Campo>
                         </div>
                         <Campo rotulo="Resumo" ajuda="Uma ou duas frases. Aparece no card do blog e no Google.">
@@ -349,14 +386,14 @@ function Formulario({ controle, acao, inicial, origem }) {
                     </p>
                     <div className="space-y-2">
                         <button
-                            onClick={() => acao({ acao: "salvar-rascunho", artigo: c })}
+                            onClick={() => enviarComo("salvar-rascunho")}
                             className="w-full flex items-center justify-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-sm hover:bg-zinc-800"
                         >
                             <Save size={16} /> Salvar rascunho
                         </button>
                         <button
                             disabled={!pronto}
-                            onClick={() => acao({ acao: "enviar-revisao", artigo: c }, "Enviar para a fila de revisão? Ele ganha uma prévia antes de ir para o site.")}
+                            onClick={() => enviarComo("enviar-revisao", "Enviar para a fila de revisão? Ele ganha uma prévia antes de ir para o site.")}
                             className="w-full flex items-center justify-center gap-2 rounded-lg bg-amber-500 text-black font-semibold px-3 py-2 text-sm disabled:opacity-40"
                         >
                             <Send size={16} /> Enviar para revisão
@@ -374,8 +411,8 @@ function Formulario({ controle, acao, inicial, origem }) {
                     valor={c.capa}
                     aoFechar={() => setSeletor(false)}
                     termoInicial={c.titulo}
-                    aoEscolher={(url, credito) => {
-                        setC((x) => ({ ...x, capa: url, credito }));
+                    aoEscolher={(esc) => {
+                        setC((x) => ({ ...x, capa: esc.url, credito: esc.credito || null, imagem: esc.imagem }));
                         setSeletor(false);
                     }}
                 />
@@ -384,23 +421,43 @@ function Formulario({ controle, acao, inicial, origem }) {
     );
 }
 
+// Carrega o texto completo de um artigo (PR da fila ou publicado) para editar.
+function useArtigoParaEditar(pr, slug) {
+    const chave = pr ? `pr:${pr}` : slug;
+    const [estado, setEstado] = useState({ chave: null });
+    useEffect(() => {
+        if (!chave) return undefined;
+        let ativo = true;
+        fetch(`/api/painel/controle?editar=${encodeURIComponent(chave)}`, { credentials: "same-origin" })
+            .then(async (r) => ({ ok: r.ok, json: await r.json().catch(() => ({})) }))
+            .catch(() => ({ ok: false, json: { error: "Falha de conexão." } }))
+            .then(({ ok, json }) => ativo && setEstado({ chave, artigo: ok ? json : null, erro: ok ? "" : json.error }));
+        return () => {
+            ativo = false;
+        };
+    }, [chave]);
+    if (!chave) return { pronto: true, artigo: null };
+    return estado.chave === chave ? { pronto: true, ...estado } : { pronto: false };
+}
+
 export function EscreverArtigo() {
     const [params] = useSearchParams();
     const slug = params.get("slug");
     const pr = params.get("pr");
+    const carregado = useArtigoParaEditar(pr, slug);
     return (
         <ComControle>
             {({ controle, acao }) => {
-                const existente =
-                    (slug && controle.publicados.find((p) => p.slug === slug)) ||
-                    (pr && controle.fila.find((f) => String(f.pr) === pr)) ||
-                    null;
-                const origem = existente
+                if (!carregado.pronto) return <p className="text-zinc-400 text-sm">Carregando o artigo…</p>;
+                if (carregado.erro) return <EmConstrucao titulo="Não foi possível abrir o artigo" texto={carregado.erro} />;
+                const a = carregado.artigo;
+                const origem = a
                     ? slug
-                        ? `Editando "${existente.titulo}", que já está no ar. A alteração passa pela fila de revisão antes de substituir a versão publicada.`
-                        : `Editando o texto que a rotina escreveu: "${existente.titulo}".`
+                        ? `Editando "${a.titulo}", que já está no ar. A alteração passa pela fila de revisão antes de substituir a versão publicada.`
+                        : `Editando o texto do PR #${pr}: "${a.titulo}". As mudanças entram no mesmo PR.`
                     : "Novo artigo escrito pela equipe. Ele segue o mesmo caminho da rotina: fila de revisão, prévia e Publicar.";
-                return <Formulario key={slug || pr || "nova"} controle={controle} acao={acao} inicial={existente || {}} origem={origem} />;
+                const inicial = a ? { ...a, fontes: a.fontes?.length ? a.fontes : VAZIA.fontes } : {};
+                return <Formulario key={slug || pr || "nova"} controle={controle} acao={acao} inicial={inicial} origem={origem} pr={pr} slug={slug} />;
             }}
         </ComControle>
     );
