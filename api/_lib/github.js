@@ -1,6 +1,7 @@
 // Cliente mínimo da API do GitHub para o Painel de Controle do blog (só no
 // servidor). Usa um token fine-grained restrito ao repositório do site
-// (GITHUB_TOKEN_BLOG: Contents e Pull requests de leitura e escrita).
+// (GITHUB_TOKEN_BLOG: Contents, Pull requests e Issues de leitura e escrita;
+// Checks de leitura, para saber se a CI passou).
 // Nunca é chamado do navegador.
 
 const API = 'https://api.github.com'

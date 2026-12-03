@@ -285,7 +285,7 @@ Novas variáveis na Vercel:
 
 | Variável | Conteúdo |
 |---|---|
-| `GITHUB_TOKEN_BLOG` | token *fine-grained* restrito a `brunera17/site-domingos`, permissões **Contents: read/write** e **Pull requests: read/write**, com validade de 1 ano |
+| `GITHUB_TOKEN_BLOG` | token *fine-grained* restrito a `brunera17/site-domingos`, permissões **Contents**, **Pull requests** e **Issues** (read/write) e **Checks** (read), com validade de 1 ano |
 | `GITHUB_REPO` | opcional; padrão `Brunera17/Site-Domingos` |
 | `ROTINA_BLOG_TOKEN` | segredo aleatório, também cadastrado como credencial do ambiente da rotina |
 | `PIXABAY_API_KEY` | chave da API do Pixabay, usada só pelo servidor para a busca de imagens no painel (ver 4.4c) |
