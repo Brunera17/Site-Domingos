@@ -7,7 +7,7 @@
       "Bash(curl -sL -A \"Mozilla/5.0\" https://www.planalto.gov.br/*)",
       "Bash(curl -sL -A \"Mozilla/5.0\" https://www.in.gov.br/*)",
       "Bash(curl -sL -A \"Mozilla/5.0\" https://www.cgibs.gov.br/*)",
-      "Bash(curl -s https://domingosassessoria.com.br/api/blog/resumo)"
+      "Bash(curl -s https://www.domingosassessoria.com.br/api/blog/resumo)"
     ]
   }
 }
