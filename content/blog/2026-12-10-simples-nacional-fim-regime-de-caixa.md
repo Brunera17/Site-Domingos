@@ -4,19 +4,19 @@ titulo: "Simples Nacional: regime de caixa acaba e o que falta receber entra no 
 resumo: A partir de 2027 o Simples Nacional só apura pela competência. Quem usou o regime de caixa em 2026 inclui na apuração de dezembro tudo o que ainda não recebeu.
 categoria: MEI e Simples Nacional
 publicadoEm: 2026-12-10
-capa: /blog/imagens/mei-maquininha-cartao.webp
+capa: /blog/imagens/simples-nacional-fim-regime-de-caixa-uvv3a.webp
 credito:
-  autor: Obsahovka
-  link: https://pixabay.com/pt/photos/frota-registros-eletr%C3%B4nicos-vendas-4762567/
+  autor: Frantisek_Krejci
+  link: https://pixabay.com/pt/photos/pobreza-preto-e-branco-emo%C3%A7%C3%A3o-4561704/
   fonte: Pixabay
 fontes:
-  - titulo: "Receita Federal — Comitê Gestor do Simples Nacional publica novas regras para o Simples Nacional e para a transição da Reforma Tributária"
+  - titulo: Receita Federal — Comitê Gestor do Simples Nacional publica novas regras para o Simples Nacional e para a transição da Reforma Tributária
     url: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria
     consultadoEm: 2026-12-03
-  - titulo: "Receita Federal — Regime de caixa deixa de ser utilizado na apuração do Simples Nacional"
+  - titulo: Receita Federal — Regime de caixa deixa de ser utilizado na apuração do Simples Nacional
     url: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/regime-de-caixa-deixa-de-ser-utilizado-na-apuracao-do-simples-nacional
     consultadoEm: 2026-12-03
-  - titulo: "Receita Federal — PGDAS-D é atualizado para atender à Reforma Tributária a partir de novembro de 2026"
+  - titulo: Receita Federal — PGDAS-D é atualizado para atender à Reforma Tributária a partir de novembro de 2026
     url: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/pgdas-d-e-atualizado-para-atender-a-reforma-tributaria-a-partir-de-novembro-de-2026
     consultadoEm: 2026-12-03
 ---
