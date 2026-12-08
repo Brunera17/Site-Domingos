@@ -4,6 +4,7 @@ titulo: "Simples Nacional: regime de caixa acaba e o que falta receber entra no 
 resumo: A partir de 2027 o Simples Nacional só apura pela competência. Quem usou o regime de caixa em 2026 inclui na apuração de dezembro tudo o que ainda não recebeu.
 categoria: MEI e Simples Nacional
 publicadoEm: 2026-12-10
+atualizadoEm: 2026-12-10
 capa: /blog/imagens/simples-nacional-fim-regime-de-caixa-uvv3a.webp
 credito:
   autor: Frantisek_Krejci
@@ -12,13 +13,16 @@ credito:
 fontes:
   - titulo: Receita Federal — Comitê Gestor do Simples Nacional publica novas regras para o Simples Nacional e para a transição da Reforma Tributária
     url: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria
-    consultadoEm: 2026-12-03
+    consultadoEm: 2026-12-08
   - titulo: Receita Federal — Regime de caixa deixa de ser utilizado na apuração do Simples Nacional
     url: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/regime-de-caixa-deixa-de-ser-utilizado-na-apuracao-do-simples-nacional
-    consultadoEm: 2026-12-03
+    consultadoEm: 2026-12-08
   - titulo: Receita Federal — PGDAS-D é atualizado para atender à Reforma Tributária a partir de novembro de 2026
     url: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/pgdas-d-e-atualizado-para-atender-a-reforma-tributaria-a-partir-de-novembro-de-2026
-    consultadoEm: 2026-12-03
+    consultadoEm: 2026-12-08
+  - titulo: Receita Federal — Agenda Tributária, dia 21/12/2026
+    url: https://www.gov.br/receitafederal/pt-br/assuntos/agenda-tributaria/2026/Dezembro/dia-21-12-2026
+    consultadoEm: 2026-12-08
 ---
 
 ## Em resumo
@@ -57,15 +61,17 @@ Na prática, o DAS de dezembro de 2026 pode vir bem mais alto que o normal, porq
 ## Passo a passo
 
 1. Converse com a equipe contábil para confirmar se a sua empresa apurou pelo regime de caixa em 2026.
-2. Levante tudo o que está a receber: boletos, duplicatas, parcelas de cartão, crediário, contratos de serviço e valores de convênios ou de órgãos públicos.
-3. Separe o que se refere a vendas e serviços feitos até 31/12/2026. Só esses entram na regra de transição.
-4. Confira se as notas fiscais emitidas batem com esse levantamento.
-5. Com a equipe, estime o valor do DAS de dezembro e programe o caixa para pagá-lo em janeiro.
-6. Guarde o controle das parcelas recebidas em 2027 que já foram tributadas em dezembro, para não oferecê-las de novo.
-7. A partir de janeiro de 2027, organize a emissão de notas sabendo que cada venda conta no mês em que é faturada.
+2. Antes de tudo, pague em dia o DAS de novembro, que vence em 21/12/2026. É a primeira apuração no PGDAS-D atualizado, com a folha de salários dos últimos 12 meses.
+3. Levante tudo o que está a receber: boletos, duplicatas, parcelas de cartão, crediário, contratos de serviço e valores de convênios ou de órgãos públicos.
+4. Separe o que se refere a vendas e serviços feitos até 31/12/2026. Só esses entram na regra de transição.
+5. Confira se as notas fiscais emitidas batem com esse levantamento.
+6. Com a equipe, estime o valor do DAS de dezembro e programe o caixa para pagá-lo em janeiro.
+7. Guarde o controle das parcelas recebidas em 2027 que já foram tributadas em dezembro, para não oferecê-las de novo.
+8. A partir de janeiro de 2027, organize a emissão de notas sabendo que cada venda conta no mês em que é faturada.
 
 ## Prazos
 
+- 21/12/2026: vencimento do DAS da apuração de novembro de 2026 (o dia 20 cai num domingo).
 - 01/01/2027: fim do regime de caixa; todas as apurações passam a ser pelo regime de competência.
 - 31/12/2026: data de corte dos valores a receber que entram na apuração de dezembro de 2026.
 - Janeiro de 2027: pagamento do DAS da apuração de dezembro de 2026, no vencimento normal do Simples Nacional.

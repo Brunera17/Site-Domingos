@@ -6,7 +6,7 @@
       "tema": "Atualizar: Simples Nacional: regime de caixa acaba e o que falta receber entra no DAS de dezembro",
       "categoria": "MEI e Simples Nacional",
       "prioridade": "alta",
-      "status": "atualizacao",
+      "status": "em-producao",
       "origem": "equipe",
       "slug": "simples-nacional-fim-regime-de-caixa"
     },
@@ -62,7 +62,7 @@
       "tema": "Simples Nacional: fim do regime de caixa e o novo PGDAS-D",
       "categoria": "MEI e Simples Nacional",
       "prioridade": "alta",
-      "status": "em-producao",
+      "status": "publicado",
       "slug": "simples-nacional-fim-regime-de-caixa",
       "origem": "radar",
       "radar": {
